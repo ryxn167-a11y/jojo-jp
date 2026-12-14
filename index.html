@@ -1401,6 +1401,2040 @@
     })();
 
     // =========================================================================
+    // 4.5 DATA BLOCK — phrases, slot frames, kana charts, scenario missions
+    // (Restored: the original file referenced these arrays without defining
+    //  them, which broke init, drills, phrasebook, kana chart and missions.)
+    // DATA-BLOCK-START
+    const CATEGORIES = [
+      {
+        "id": "all",
+        "label": "全部"
+      },
+      {
+        "id": "greetings",
+        "label": "招呼禮貌"
+      },
+      {
+        "id": "transport",
+        "label": "交通"
+      },
+      {
+        "id": "restaurant",
+        "label": "餐廳居酒屋"
+      },
+      {
+        "id": "shopping",
+        "label": "購物便利店"
+      },
+      {
+        "id": "hotel",
+        "label": "住宿"
+      },
+      {
+        "id": "help",
+        "label": "問路求助"
+      }
+    ];
+    const PHRASES = [
+      {
+        "id": "g01",
+        "cat": "greetings",
+        "jp": "すみません",
+        "furi": "すみません",
+        "romaji": "sumimasen",
+        "zh": "唔好意思（叫人／借過）",
+        "tip": "萬用開場白，叫店員、借過、問嘢之前講呢句就啱。"
+      },
+      {
+        "id": "g02",
+        "cat": "greetings",
+        "jp": "ありがとうございます",
+        "furi": "ありがとうございます",
+        "romaji": "arigatou gozaimasu",
+        "zh": "多謝晒",
+        "tip": "正式少少嘅多謝，對店員講最穩陣。"
+      },
+      {
+        "id": "g03",
+        "cat": "greetings",
+        "jp": "お願いします",
+        "furi": "おねがいします",
+        "romaji": "onegai shimasu",
+        "zh": "唔該／拜託你",
+        "tip": "落單、俾錢、請人幫手都用得，尾音拉輕啲。"
+      },
+      {
+        "id": "g04",
+        "cat": "greetings",
+        "jp": "大丈夫です",
+        "furi": "だいじょうぶです",
+        "romaji": "daijoubu desu",
+        "zh": "唔使喇／冇問題",
+        "tip": "拒絕膠袋、加熱、推銷時講，笑住講唔會失禮。"
+      },
+      {
+        "id": "g05",
+        "cat": "greetings",
+        "jp": "すみません、もう一度お願いします",
+        "furi": "すみません、もういちど おねがいします",
+        "romaji": "sumimasen, mou ichido onegai shimasu",
+        "zh": "唔好意思，麻煩再講一次",
+        "tip": "聽唔明唔好亂點頭，講呢句對方會講慢啲。"
+      },
+      {
+        "id": "g06",
+        "cat": "greetings",
+        "jp": "ゆっくりお願いします",
+        "furi": "ゆっくり おねがいします",
+        "romaji": "yukkuri onegai shimasu",
+        "zh": "麻煩講慢啲",
+        "tip": "加埋手勢放慢，對方即刻明。"
+      },
+      {
+        "id": "g07",
+        "cat": "greetings",
+        "jp": "日本語が少しだけ分かります",
+        "furi": "にほんごが すこしだけ わかります",
+        "romaji": "nihongo ga sukoshi dake wakarimasu",
+        "zh": "我識少少日文",
+        "tip": "講完對方通常會用簡單啲嘅字眼。"
+      },
+      {
+        "id": "g08",
+        "cat": "greetings",
+        "jp": "英語は話せますか？",
+        "furi": "えいごは はなせますか",
+        "romaji": "eigo wa hanasemasu ka",
+        "zh": "你識唔識講英文？",
+        "tip": "問之前先講すみません，禮貌好多。"
+      },
+      {
+        "id": "t01",
+        "cat": "transport",
+        "jp": "〜駅はどこですか？",
+        "furi": "えきは どこですか",
+        "romaji": "eki wa doko desu ka",
+        "zh": "邊度有車站？",
+        "tip": "前面加站名，例如「天神駅はどこですか」。"
+      },
+      {
+        "id": "t02",
+        "cat": "transport",
+        "jp": "この電車は博多に行きますか？",
+        "furi": "このでんしゃは はかたに いきますか",
+        "romaji": "kono densha wa Hakata ni ikimasu ka",
+        "zh": "呢班車去唔去博多？",
+        "tip": "換地名就用得，問月台職員最快。"
+      },
+      {
+        "id": "t03",
+        "cat": "transport",
+        "jp": "切符はどこで買えますか？",
+        "furi": "きっぷは どこで かえますか",
+        "romaji": "kippu wa doko de kaemasu ka",
+        "zh": "車飛喺邊買？",
+        "tip": "而家多數用IC卡，唔肯定就問呢句。"
+      },
+      {
+        "id": "t04",
+        "cat": "transport",
+        "jp": "ICカードにチャージしたいです",
+        "furi": "アイシーカードに チャージしたいです",
+        "romaji": "IC kaado ni chaaji shitai desu",
+        "zh": "我想增值張IC卡",
+        "tip": "便利店同車站機都增值到。"
+      },
+      {
+        "id": "t05",
+        "cat": "transport",
+        "jp": "ここで降ります",
+        "furi": "ここで おります",
+        "romaji": "koko de orimasu",
+        "zh": "我喺呢度落車",
+        "tip": "巴士落車前講，或者撳鐘。"
+      },
+      {
+        "id": "t06",
+        "cat": "transport",
+        "jp": "次の停留所で降ります",
+        "furi": "つぎの ていりゅうじょで おります",
+        "romaji": "tsugi no teiryuujo de orimasu",
+        "zh": "我下一站落車",
+        "tip": "的士都用得，司機即刻知。"
+      },
+      {
+        "id": "t07",
+        "cat": "transport",
+        "jp": "空港までいくらですか？",
+        "furi": "くうこうまで いくらですか",
+        "romaji": "kuukou made ikura desu ka",
+        "zh": "去機場幾錢？",
+        "tip": "搭的士之前問定，心中有數。"
+      },
+      {
+        "id": "t08",
+        "cat": "transport",
+        "jp": "乗り換えはどこですか？",
+        "furi": "のりかえは どこですか",
+        "romaji": "norikae wa doko desu ka",
+        "zh": "喺邊度轉車？",
+        "tip": "加地名更清楚，例如「博多への乗り換え」。"
+      },
+      {
+        "id": "r01",
+        "cat": "restaurant",
+        "jp": "一人です",
+        "furi": "ひとりです",
+        "romaji": "hitori desu",
+        "zh": "一位",
+        "tip": "入餐廳店員問幾位，答呢句就夠。"
+      },
+      {
+        "id": "r02",
+        "cat": "restaurant",
+        "jp": "メニューをお願いします",
+        "furi": "メニューを おねがいします",
+        "romaji": "menyuu wo onegai shimasu",
+        "zh": "唔該俾餐牌我",
+        "tip": "坐低未有餐牌就講。"
+      },
+      {
+        "id": "r03",
+        "cat": "restaurant",
+        "jp": "これをください",
+        "furi": "これを ください",
+        "romaji": "kore wo kudasai",
+        "zh": "唔該要呢個",
+        "tip": "指住餐牌講，唔識讀都冇問題。"
+      },
+      {
+        "id": "r04",
+        "cat": "restaurant",
+        "jp": "おすすめは何ですか？",
+        "furi": "おすすめは なんですか",
+        "romaji": "osusume wa nan desu ka",
+        "zh": "有咩推介？",
+        "tip": "居酒屋問店員推介，通常唔會伏。"
+      },
+      {
+        "id": "r05",
+        "cat": "restaurant",
+        "jp": "辛くないのはありますか？",
+        "furi": "からくないのは ありますか",
+        "romaji": "karakunai no wa arimasu ka",
+        "zh": "有冇唔辣嘅？",
+        "tip": "怕辣必備，拉麵店都用得。"
+      },
+      {
+        "id": "r06",
+        "cat": "restaurant",
+        "jp": "水をください",
+        "furi": "みずを ください",
+        "romaji": "mizu wo kudasai",
+        "zh": "唔該俾杯水我",
+        "tip": "日本餐廳水通常免費，開口就有。"
+      },
+      {
+        "id": "r07",
+        "cat": "restaurant",
+        "jp": "お会計お願いします",
+        "furi": "おかいけい おねがいします",
+        "romaji": "okaikei onegai shimasu",
+        "zh": "唔該埋單",
+        "tip": "舉手講呢句，或者去收銀講。"
+      },
+      {
+        "id": "r08",
+        "cat": "restaurant",
+        "jp": "別々に払えますか？",
+        "furi": "べつべつに はらえますか",
+        "romaji": "betsubetsu ni haraemasu ka",
+        "zh": "可唔可以分開俾？",
+        "tip": "同朋友AA時用，有啲店唔接受。"
+      },
+      {
+        "id": "s01",
+        "cat": "shopping",
+        "jp": "いくらですか？",
+        "furi": "いくらですか",
+        "romaji": "ikura desu ka",
+        "zh": "幾錢？",
+        "tip": "指住件貨問，簡單直接。"
+      },
+      {
+        "id": "s02",
+        "cat": "shopping",
+        "jp": "袋はいりません",
+        "furi": "ふくろは いりません",
+        "romaji": "fukuro wa irimasen",
+        "zh": "唔使膠袋",
+        "tip": "便利店膠袋要收錢，唔使就講。"
+      },
+      {
+        "id": "s03",
+        "cat": "shopping",
+        "jp": "温めてください",
+        "furi": "あたためて ください",
+        "romaji": "atatamete kudasai",
+        "zh": "唔該幫我叮熱",
+        "tip": "便利店買便當，店員問要唔要加熱就答呢句。"
+      },
+      {
+        "id": "s04",
+        "cat": "shopping",
+        "jp": "免税できますか？",
+        "furi": "めんぜい できますか",
+        "romaji": "menzei dekimasu ka",
+        "zh": "可唔可以免稅？",
+        "tip": "記得帶護照，買滿額先免到。"
+      },
+      {
+        "id": "s05",
+        "cat": "shopping",
+        "jp": "試着できますか？",
+        "furi": "しちゃく できますか",
+        "romaji": "shichaku dekimasu ka",
+        "zh": "可唔可以試身？",
+        "tip": "買衫褲鞋之前問。"
+      },
+      {
+        "id": "s06",
+        "cat": "shopping",
+        "jp": "カードで払えますか？",
+        "furi": "カードで はらえますか",
+        "romaji": "kaado de haraemasu ka",
+        "zh": "可唔可以碌卡？",
+        "tip": "細舖未必收卡，先問穩陣。"
+      },
+      {
+        "id": "s07",
+        "cat": "shopping",
+        "jp": "もう少し大きいのはありますか？",
+        "furi": "もうすこし おおきいのは ありますか",
+        "romaji": "mou sukoshi ookii no wa arimasu ka",
+        "zh": "有冇大一個碼？",
+        "tip": "細碼就換「小さいの」。"
+      },
+      {
+        "id": "s08",
+        "cat": "shopping",
+        "jp": "これ、見てるだけです",
+        "furi": "これ、みてるだけです",
+        "romaji": "kore, miteru dake desu",
+        "zh": "我睇下咋",
+        "tip": "店員太熱情時，笑住講就得。"
+      },
+      {
+        "id": "h01",
+        "cat": "hotel",
+        "jp": "チェックインお願いします",
+        "furi": "チェックイン おねがいします",
+        "romaji": "chekkuin onegai shimasu",
+        "zh": "唔該，辦理入住",
+        "tip": "去到前台講，順手俾護照。"
+      },
+      {
+        "id": "h02",
+        "cat": "hotel",
+        "jp": "予約しています",
+        "furi": "よやく しています",
+        "romaji": "yoyaku shite imasu",
+        "zh": "我有訂房",
+        "tip": "跟住講自己個名。"
+      },
+      {
+        "id": "h03",
+        "cat": "hotel",
+        "jp": "荷物を預かってもらえますか？",
+        "furi": "にもつを あずかって もらえますか",
+        "romaji": "nimotsu wo azukatte moraemasu ka",
+        "zh": "可唔可以寄存行李？",
+        "tip": "未到入住時間或者退房後都用得。"
+      },
+      {
+        "id": "h04",
+        "cat": "hotel",
+        "jp": "朝ごはんは何時からですか？",
+        "furi": "あさごはんは なんじからですか",
+        "romaji": "asagohan wa nanji kara desu ka",
+        "zh": "早餐幾點開始？",
+        "tip": "入住時順便問埋。"
+      },
+      {
+        "id": "h05",
+        "cat": "hotel",
+        "jp": "Wi-Fiのパスワードを教えてください",
+        "furi": "ワイファイの パスワードを おしえてください",
+        "romaji": "Wi-Fi no pasuwaado wo oshiete kudasai",
+        "zh": "唔該話我知Wi-Fi密碼",
+        "tip": "房入面通常有張卡寫住，搵唔到就問。"
+      },
+      {
+        "id": "h06",
+        "cat": "hotel",
+        "jp": "タオルをもう一枚お願いします",
+        "furi": "タオルを もういちまい おねがいします",
+        "romaji": "taoru wo mou ichimai onegai shimasu",
+        "zh": "唔該俾多條毛巾我",
+        "tip": "打去前台或者當面講都得。"
+      },
+      {
+        "id": "h07",
+        "cat": "hotel",
+        "jp": "チェックアウトは何時ですか？",
+        "furi": "チェックアウトは なんじですか",
+        "romaji": "chekkuauto wa nanji desu ka",
+        "zh": "幾點要退房？",
+        "tip": "瞓過龍之前問清楚。"
+      },
+      {
+        "id": "h08",
+        "cat": "hotel",
+        "jp": "部屋の鍵を忘れました",
+        "furi": "へやの かぎを わすれました",
+        "romaji": "heya no kagi wo wasuremashita",
+        "zh": "我唔記得帶房匙",
+        "tip": "去前台講，佢會核對身份。"
+      },
+      {
+        "id": "d01",
+        "cat": "help",
+        "jp": "トイレはどこですか？",
+        "furi": "トイレは どこですか",
+        "romaji": "toire wa doko desu ka",
+        "zh": "廁所喺邊？",
+        "tip": "旅行救命句，邊度都用得。"
+      },
+      {
+        "id": "d02",
+        "cat": "help",
+        "jp": "ここに行きたいです",
+        "furi": "ここに いきたいです",
+        "romaji": "koko ni ikitai desu",
+        "zh": "我想去呢度",
+        "tip": "俾地圖或者地址對方睇住講。"
+      },
+      {
+        "id": "d03",
+        "cat": "help",
+        "jp": "道に迷いました",
+        "furi": "みちに まよいました",
+        "romaji": "michi ni mayoimashita",
+        "zh": "我蕩失路",
+        "tip": "講完俾目的地對方睇。"
+      },
+      {
+        "id": "d04",
+        "cat": "help",
+        "jp": "助けてください",
+        "furi": "たすけて ください",
+        "romaji": "tasukete kudasai",
+        "zh": "救命／幫下我",
+        "tip": "真係有事先大聲講。"
+      },
+      {
+        "id": "d05",
+        "cat": "help",
+        "jp": "病院はどこですか？",
+        "furi": "びょういんは どこですか",
+        "romaji": "byouin wa doko desu ka",
+        "zh": "醫院喺邊？",
+        "tip": "唔舒服就唔好死撐。"
+      },
+      {
+        "id": "d06",
+        "cat": "help",
+        "jp": "財布をなくしました",
+        "furi": "さいふを なくしました",
+        "romaji": "saifu wo nakushimashita",
+        "zh": "我唔見咗銀包",
+        "tip": "去交番（派出所）講。"
+      },
+      {
+        "id": "d07",
+        "cat": "help",
+        "jp": "写真を撮ってもらえますか？",
+        "furi": "しゃしんを とってもらえますか",
+        "romaji": "shashin wo totte moraemasu ka",
+        "zh": "可唔可以幫我影張相？",
+        "tip": "俾部手機對方，笑住講。"
+      },
+      {
+        "id": "d08",
+        "cat": "help",
+        "jp": "もう一度言ってください",
+        "furi": "もういちど いってください",
+        "romaji": "mou ichido itte kudasai",
+        "zh": "唔該再講一次",
+        "tip": "聽唔清地址、價錢時用。"
+      }
+    ];
+    const SLOT_FRAMES = [
+      {
+        "label": "〜ください",
+        "suffixJp": "をください",
+        "suffixRomaji": " wo kudasai",
+        "zhTemplate": "唔該俾{zh}我",
+        "slots": [
+          {
+            "jp": "水",
+            "zh": "水",
+            "romaji": "mizu"
+          },
+          {
+            "jp": "メニュー",
+            "zh": "餐牌",
+            "romaji": "menyuu"
+          },
+          {
+            "jp": "袋",
+            "zh": "膠袋",
+            "romaji": "fukuro"
+          },
+          {
+            "jp": "箸",
+            "zh": "筷子",
+            "romaji": "hashi"
+          },
+          {
+            "jp": "領収書",
+            "zh": "收據",
+            "romaji": "ryoushuusho"
+          },
+          {
+            "jp": "ビール",
+            "zh": "啤酒",
+            "romaji": "biiru"
+          }
+        ]
+      },
+      {
+        "label": "〜はどこですか",
+        "suffixJp": "はどこですか",
+        "suffixRomaji": " wa doko desu ka",
+        "zhTemplate": "{zh}喺邊度？",
+        "slots": [
+          {
+            "jp": "トイレ",
+            "zh": "廁所",
+            "romaji": "toire"
+          },
+          {
+            "jp": "駅",
+            "zh": "車站",
+            "romaji": "eki"
+          },
+          {
+            "jp": "出口",
+            "zh": "出口",
+            "romaji": "deguchi"
+          },
+          {
+            "jp": "コンビニ",
+            "zh": "便利店",
+            "romaji": "konbini"
+          },
+          {
+            "jp": "薬局",
+            "zh": "藥房",
+            "romaji": "yakkyoku"
+          },
+          {
+            "jp": "バス停",
+            "zh": "巴士站",
+            "romaji": "basutei"
+          }
+        ]
+      },
+      {
+        "label": "〜をお願いします",
+        "suffixJp": "をお願いします",
+        "suffixRomaji": " wo onegai shimasu",
+        "zhTemplate": "唔該，{zh}",
+        "slots": [
+          {
+            "jp": "お会計",
+            "zh": "埋單",
+            "romaji": "okaikei"
+          },
+          {
+            "jp": "チェックイン",
+            "zh": "辦理入住",
+            "romaji": "chekkuin"
+          },
+          {
+            "jp": "タクシー",
+            "zh": "叫的士",
+            "romaji": "takushii"
+          },
+          {
+            "jp": "生ビール",
+            "zh": "生啤",
+            "romaji": "nama biiru"
+          },
+          {
+            "jp": "水",
+            "zh": "俾杯水",
+            "romaji": "mizu"
+          },
+          {
+            "jp": "予約",
+            "zh": "訂位",
+            "romaji": "yoyaku"
+          }
+        ]
+      },
+      {
+        "label": "〜はいくらですか",
+        "suffixJp": "はいくらですか",
+        "suffixRomaji": " wa ikura desu ka",
+        "zhTemplate": "{zh}幾錢？",
+        "slots": [
+          {
+            "jp": "これ",
+            "zh": "呢個",
+            "romaji": "kore"
+          },
+          {
+            "jp": "切符",
+            "zh": "車飛",
+            "romaji": "kippu"
+          },
+          {
+            "jp": "入場料",
+            "zh": "入場費",
+            "romaji": "nyuujouryou"
+          },
+          {
+            "jp": "空港まで",
+            "zh": "去機場",
+            "romaji": "kuukou made"
+          },
+          {
+            "jp": "朝ごはん",
+            "zh": "早餐",
+            "romaji": "asagohan"
+          },
+          {
+            "jp": "一日券",
+            "zh": "一日券",
+            "romaji": "ichinichiken"
+          }
+        ]
+      }
+    ];
+    const KANA_SEION = [
+      {
+        "h": "あ",
+        "k": "ア",
+        "r": "a",
+        "hook": "張大口嗌「啊」",
+        "word": "あさ",
+        "wordZh": "朝早"
+      },
+      {
+        "h": "い",
+        "k": "イ",
+        "r": "i",
+        "hook": "兩支筷子企直",
+        "word": "いえ",
+        "wordZh": "屋企"
+      },
+      {
+        "h": "う",
+        "k": "ウ",
+        "r": "u",
+        "hook": "有帽嘅「烏」龜",
+        "word": "うみ",
+        "wordZh": "海"
+      },
+      {
+        "h": "え",
+        "k": "エ",
+        "r": "e",
+        "hook": "工字加一撇",
+        "word": "えき",
+        "wordZh": "車站"
+      },
+      {
+        "h": "お",
+        "k": "オ",
+        "r": "o",
+        "hook": "有圈圈嘅「噢」",
+        "word": "おちゃ",
+        "wordZh": "茶"
+      },
+      {
+        "h": "か",
+        "k": "カ",
+        "r": "ka",
+        "hook": "力字加撇，咖喱嘅「咖」",
+        "word": "かばん",
+        "wordZh": "袋"
+      },
+      {
+        "h": "き",
+        "k": "キ",
+        "r": "ki",
+        "hook": "鑰匙形狀",
+        "word": "きっぷ",
+        "wordZh": "車飛"
+      },
+      {
+        "h": "く",
+        "k": "ク",
+        "r": "ku",
+        "hook": "雀仔個嘴",
+        "word": "くうこう",
+        "wordZh": "機場"
+      },
+      {
+        "h": "け",
+        "k": "ケ",
+        "r": "ke",
+        "hook": "企喺度嘅人",
+        "word": "けいたい",
+        "wordZh": "手機"
+      },
+      {
+        "h": "こ",
+        "k": "コ",
+        "r": "ko",
+        "hook": "兩條橫線",
+        "word": "ここ",
+        "wordZh": "呢度"
+      },
+      {
+        "h": "さ",
+        "k": "サ",
+        "r": "sa",
+        "hook": "三字加鈎",
+        "word": "さかな",
+        "wordZh": "魚"
+      },
+      {
+        "h": "し",
+        "k": "シ",
+        "r": "shi",
+        "hook": "釣魚鈎",
+        "word": "しお",
+        "wordZh": "鹽"
+      },
+      {
+        "h": "す",
+        "k": "ス",
+        "r": "su",
+        "hook": "有圈嘅「素」",
+        "word": "すし",
+        "wordZh": "壽司"
+      },
+      {
+        "h": "せ",
+        "k": "セ",
+        "r": "se",
+        "hook": "世字簡化版",
+        "word": "せん",
+        "wordZh": "一千"
+      },
+      {
+        "h": "そ",
+        "k": "ソ",
+        "r": "so",
+        "hook": "閃電形狀",
+        "word": "そら",
+        "wordZh": "天空"
+      },
+      {
+        "h": "た",
+        "k": "タ",
+        "r": "ta",
+        "hook": "他字少咗偏旁",
+        "word": "たべもの",
+        "wordZh": "食物"
+      },
+      {
+        "h": "ち",
+        "k": "チ",
+        "r": "chi",
+        "hook": "千字加鈎",
+        "word": "ちず",
+        "wordZh": "地圖"
+      },
+      {
+        "h": "つ",
+        "k": "ツ",
+        "r": "tsu",
+        "hook": "海嘯個浪",
+        "word": "つぎ",
+        "wordZh": "下一站"
+      },
+      {
+        "h": "て",
+        "k": "テ",
+        "r": "te",
+        "hook": "手掌形狀",
+        "word": "てんき",
+        "wordZh": "天氣"
+      },
+      {
+        "h": "と",
+        "k": "ト",
+        "r": "to",
+        "hook": "門字加點",
+        "word": "とけい",
+        "wordZh": "鐘錶"
+      },
+      {
+        "h": "な",
+        "k": "ナ",
+        "r": "na",
+        "hook": "有十字有圈",
+        "word": "なつ",
+        "wordZh": "夏天"
+      },
+      {
+        "h": "に",
+        "k": "ニ",
+        "r": "ni",
+        "hook": "二字加撇",
+        "word": "にほん",
+        "wordZh": "日本"
+      },
+      {
+        "h": "ぬ",
+        "k": "ヌ",
+        "r": "nu",
+        "hook": "有圈嘅「奴」",
+        "word": "ぬるい",
+        "wordZh": "微溫"
+      },
+      {
+        "h": "ね",
+        "k": "ネ",
+        "r": "ne",
+        "hook": "貓尾捲住",
+        "word": "ねこ",
+        "wordZh": "貓"
+      },
+      {
+        "h": "の",
+        "k": "ノ",
+        "r": "no",
+        "hook": "一個大圈",
+        "word": "のみもの",
+        "wordZh": "飲品"
+      },
+      {
+        "h": "は",
+        "k": "ハ",
+        "r": "ha",
+        "hook": "有圈嘅「波」少咗水",
+        "word": "はし",
+        "wordZh": "筷子／橋"
+      },
+      {
+        "h": "ひ",
+        "k": "ヒ",
+        "r": "hi",
+        "hook": "笑口形狀",
+        "word": "ひる",
+        "wordZh": "中午"
+      },
+      {
+        "h": "ふ",
+        "k": "フ",
+        "r": "fu",
+        "hook": "富士山形狀",
+        "word": "ふね",
+        "wordZh": "船"
+      },
+      {
+        "h": "へ",
+        "k": "ヘ",
+        "r": "he",
+        "hook": "山坡形狀",
+        "word": "へや",
+        "wordZh": "房間"
+      },
+      {
+        "h": "ほ",
+        "k": "ホ",
+        "r": "ho",
+        "hook": "有十字有圈",
+        "word": "ほてる",
+        "wordZh": "酒店"
+      },
+      {
+        "h": "ま",
+        "k": "マ",
+        "r": "ma",
+        "hook": "有圈嘅「末」",
+        "word": "まち",
+        "wordZh": "市鎮"
+      },
+      {
+        "h": "み",
+        "k": "ミ",
+        "r": "mi",
+        "hook": "三條斜線",
+        "word": "みず",
+        "wordZh": "水"
+      },
+      {
+        "h": "む",
+        "k": "ム",
+        "r": "mu",
+        "hook": "有圈嘅牛叫聲",
+        "word": "むら",
+        "wordZh": "村"
+      },
+      {
+        "h": "め",
+        "k": "メ",
+        "r": "me",
+        "hook": "眼睛形狀",
+        "word": "めにゅー",
+        "wordZh": "餐牌"
+      },
+      {
+        "h": "も",
+        "k": "モ",
+        "r": "mo",
+        "hook": "釣鈎加兩橫",
+        "word": "もの",
+        "wordZh": "物件"
+      },
+      {
+        "h": "や",
+        "k": "ヤ",
+        "r": "ya",
+        "hook": "箭頭形狀",
+        "word": "やま",
+        "wordZh": "山"
+      },
+      null,
+      {
+        "h": "ゆ",
+        "k": "ユ",
+        "r": "yu",
+        "hook": "魚鈎形狀",
+        "word": "ゆき",
+        "wordZh": "雪"
+      },
+      null,
+      {
+        "h": "よ",
+        "k": "ヨ",
+        "r": "yo",
+        "hook": "有圈嘅「與」",
+        "word": "よる",
+        "wordZh": "夜晚"
+      },
+      {
+        "h": "ら",
+        "k": "ラ",
+        "r": "ra",
+        "hook": "拉麵蒸氣",
+        "word": "らーめん",
+        "wordZh": "拉麵"
+      },
+      {
+        "h": "り",
+        "k": "リ",
+        "r": "ri",
+        "hook": "兩條直線",
+        "word": "りょこう",
+        "wordZh": "旅行"
+      },
+      {
+        "h": "る",
+        "k": "ル",
+        "r": "ru",
+        "hook": "有圈嘅「留」",
+        "word": "るす",
+        "wordZh": "唔喺屋企"
+      },
+      {
+        "h": "れ",
+        "k": "レ",
+        "r": "re",
+        "hook": "禮字右邊",
+        "word": "れすとらん",
+        "wordZh": "餐廳"
+      },
+      {
+        "h": "ろ",
+        "k": "ロ",
+        "r": "ro",
+        "hook": "冇圈嘅る",
+        "word": "ろく",
+        "wordZh": "六"
+      },
+      {
+        "h": "わ",
+        "k": "ワ",
+        "r": "wa",
+        "hook": "有圈嘅「和」少咗口",
+        "word": "わたし",
+        "wordZh": "我"
+      },
+      null,
+      null,
+      null,
+      {
+        "h": "を",
+        "k": "ヲ",
+        "r": "wo",
+        "hook": "複雜版嘅お",
+        "word": "ほんを",
+        "wordZh": "（受詞助詞）"
+      },
+      {
+        "h": "ん",
+        "k": "ン",
+        "r": "n",
+        "hook": "一個彎鈎",
+        "word": "ほん",
+        "wordZh": "書"
+      },
+      null,
+      null,
+      null,
+      null
+    ];
+    const KANA_DAKUTEN = [
+      {
+        "h": "が",
+        "k": "ガ",
+        "r": "ga",
+        "hook": "か加兩點變濁音",
+        "word": "がっこう",
+        "wordZh": "學校"
+      },
+      {
+        "h": "ぎ",
+        "k": "ギ",
+        "r": "gi",
+        "hook": "き加兩點",
+        "word": "ぎんこう",
+        "wordZh": "銀行"
+      },
+      {
+        "h": "ぐ",
+        "k": "グ",
+        "r": "gu",
+        "hook": "く加兩點",
+        "word": "ぐあい",
+        "wordZh": "身體狀況"
+      },
+      {
+        "h": "げ",
+        "k": "ゲ",
+        "r": "ge",
+        "hook": "け加兩點",
+        "word": "げんき",
+        "wordZh": "精神／健康"
+      },
+      {
+        "h": "ご",
+        "k": "ゴ",
+        "r": "go",
+        "hook": "こ加兩點",
+        "word": "ごはん",
+        "wordZh": "飯"
+      },
+      {
+        "h": "ざ",
+        "k": "ザ",
+        "r": "za",
+        "hook": "さ加兩點",
+        "word": "ざっし",
+        "wordZh": "雜誌"
+      },
+      {
+        "h": "じ",
+        "k": "ジ",
+        "r": "ji",
+        "hook": "し加兩點",
+        "word": "じかん",
+        "wordZh": "時間"
+      },
+      {
+        "h": "ず",
+        "k": "ズ",
+        "r": "zu",
+        "hook": "す加兩點",
+        "word": "ずっと",
+        "wordZh": "一直"
+      },
+      {
+        "h": "ぜ",
+        "k": "ゼ",
+        "r": "ze",
+        "hook": "せ加兩點",
+        "word": "ぜんぶ",
+        "wordZh": "全部"
+      },
+      {
+        "h": "ぞ",
+        "k": "ゾ",
+        "r": "zo",
+        "hook": "そ加兩點",
+        "word": "ぞう",
+        "wordZh": "大象"
+      },
+      {
+        "h": "だ",
+        "k": "ダ",
+        "r": "da",
+        "hook": "た加兩點",
+        "word": "だいじょうぶ",
+        "wordZh": "冇問題"
+      },
+      {
+        "h": "ぢ",
+        "k": "ヂ",
+        "r": "ji",
+        "hook": "ち加兩點，讀ji",
+        "word": "ちぢむ",
+        "wordZh": "縮細"
+      },
+      {
+        "h": "づ",
+        "k": "ヅ",
+        "r": "zu",
+        "hook": "つ加兩點，讀zu",
+        "word": "つづく",
+        "wordZh": "繼續"
+      },
+      {
+        "h": "で",
+        "k": "デ",
+        "r": "de",
+        "hook": "て加兩點",
+        "word": "でんしゃ",
+        "wordZh": "電車"
+      },
+      {
+        "h": "ど",
+        "k": "ド",
+        "r": "do",
+        "hook": "と加兩點",
+        "word": "どこ",
+        "wordZh": "邊度"
+      },
+      {
+        "h": "ば",
+        "k": "バ",
+        "r": "ba",
+        "hook": "は加兩點",
+        "word": "ばす",
+        "wordZh": "巴士"
+      },
+      {
+        "h": "び",
+        "k": "ビ",
+        "r": "bi",
+        "hook": "ひ加兩點",
+        "word": "びーる",
+        "wordZh": "啤酒"
+      },
+      {
+        "h": "ぶ",
+        "k": "ブ",
+        "r": "bu",
+        "hook": "ふ加兩點",
+        "word": "ぶたにく",
+        "wordZh": "豬肉"
+      },
+      {
+        "h": "べ",
+        "k": "ベ",
+        "r": "be",
+        "hook": "へ加兩點",
+        "word": "べんり",
+        "wordZh": "方便"
+      },
+      {
+        "h": "ぼ",
+        "k": "ボ",
+        "r": "bo",
+        "hook": "ほ加兩點",
+        "word": "ぼうし",
+        "wordZh": "帽"
+      },
+      {
+        "h": "ぱ",
+        "k": "パ",
+        "r": "pa",
+        "hook": "は加小圈變p音",
+        "word": "ぱん",
+        "wordZh": "麵包"
+      },
+      {
+        "h": "ぴ",
+        "k": "ピ",
+        "r": "pi",
+        "hook": "ひ加小圈",
+        "word": "ぴかぴか",
+        "wordZh": "閃令令"
+      },
+      {
+        "h": "ぷ",
+        "k": "プ",
+        "r": "pu",
+        "hook": "ふ加小圈",
+        "word": "ぷりん",
+        "wordZh": "布甸"
+      },
+      {
+        "h": "ぺ",
+        "k": "ペ",
+        "r": "pe",
+        "hook": "へ加小圈",
+        "word": "ぺらぺら",
+        "wordZh": "流利"
+      },
+      {
+        "h": "ぽ",
+        "k": "ポ",
+        "r": "po",
+        "hook": "ほ加小圈",
+        "word": "ぽけっと",
+        "wordZh": "衫袋"
+      }
+    ];
+    const KANA_YOON = [
+      {
+        "h": "きゃ",
+        "k": "キャ",
+        "r": "kya",
+        "hook": "き加細ゃ",
+        "word": "きゃく",
+        "wordZh": "客人"
+      },
+      {
+        "h": "きゅ",
+        "k": "キュ",
+        "r": "kyu",
+        "hook": "き加細ゅ",
+        "word": "きゅう",
+        "wordZh": "九"
+      },
+      {
+        "h": "きょ",
+        "k": "キョ",
+        "r": "kyo",
+        "hook": "き加細ょ",
+        "word": "きょう",
+        "wordZh": "今日"
+      },
+      {
+        "h": "しゃ",
+        "k": "シャ",
+        "r": "sha",
+        "hook": "し加細ゃ，讀sha",
+        "word": "しゃしん",
+        "wordZh": "相片"
+      },
+      {
+        "h": "しゅ",
+        "k": "シュ",
+        "r": "shu",
+        "hook": "し加細ゅ",
+        "word": "しゅみ",
+        "wordZh": "興趣"
+      },
+      {
+        "h": "しょ",
+        "k": "ショ",
+        "r": "sho",
+        "hook": "し加細ょ",
+        "word": "しょくじ",
+        "wordZh": "用餐"
+      },
+      {
+        "h": "ちゃ",
+        "k": "チャ",
+        "r": "cha",
+        "hook": "ち加細ゃ，讀cha",
+        "word": "ちゃわん",
+        "wordZh": "茶碗"
+      },
+      {
+        "h": "ちゅ",
+        "k": "チュ",
+        "r": "chu",
+        "hook": "ち加細ゅ",
+        "word": "ちゅうい",
+        "wordZh": "注意"
+      },
+      {
+        "h": "ちょ",
+        "k": "チョ",
+        "r": "cho",
+        "hook": "ち加細ょ",
+        "word": "ちょっと",
+        "wordZh": "少少／唔好意思"
+      },
+      {
+        "h": "にゃ",
+        "k": "ニャ",
+        "r": "nya",
+        "hook": "に加細ゃ",
+        "word": "にゃん",
+        "wordZh": "貓叫聲"
+      },
+      {
+        "h": "にゅ",
+        "k": "ニュ",
+        "r": "nyu",
+        "hook": "に加細ゅ",
+        "word": "にゅうじょう",
+        "wordZh": "入場"
+      },
+      {
+        "h": "にょ",
+        "k": "ニョ",
+        "r": "nyo",
+        "hook": "に加細ょ",
+        "word": "にょろにょろ",
+        "wordZh": "扭扭擰擰"
+      },
+      {
+        "h": "ひゃ",
+        "k": "ヒャ",
+        "r": "hya",
+        "hook": "ひ加細ゃ",
+        "word": "ひゃく",
+        "wordZh": "一百"
+      },
+      {
+        "h": "ひゅ",
+        "k": "ヒュ",
+        "r": "hyu",
+        "hook": "ひ加細ゅ",
+        "word": "ひゅっと",
+        "wordZh": "呼一聲"
+      },
+      {
+        "h": "ひょ",
+        "k": "ヒョ",
+        "r": "hyo",
+        "hook": "ひ加細ょ",
+        "word": "ひょう",
+        "wordZh": "票／表"
+      },
+      {
+        "h": "みゃ",
+        "k": "ミャ",
+        "r": "mya",
+        "hook": "み加細ゃ",
+        "word": "みゃく",
+        "wordZh": "脈搏"
+      },
+      {
+        "h": "みゅ",
+        "k": "ミュ",
+        "r": "myu",
+        "hook": "み加細ゅ",
+        "word": "みゅーじっく",
+        "wordZh": "音樂"
+      },
+      {
+        "h": "みょ",
+        "k": "ミョ",
+        "r": "myo",
+        "hook": "み加細ょ",
+        "word": "みょうじ",
+        "wordZh": "姓氏"
+      },
+      {
+        "h": "りゃ",
+        "k": "リャ",
+        "r": "rya",
+        "hook": "り加細ゃ",
+        "word": "りゃくず",
+        "wordZh": "簡圖"
+      },
+      {
+        "h": "りゅ",
+        "k": "リュ",
+        "r": "ryu",
+        "hook": "り加細ゅ",
+        "word": "りゅう",
+        "wordZh": "龍"
+      },
+      {
+        "h": "りょ",
+        "k": "リョ",
+        "r": "ryo",
+        "hook": "り加細ょ",
+        "word": "りょこう",
+        "wordZh": "旅行"
+      },
+      {
+        "h": "ぎゃ",
+        "k": "ギャ",
+        "r": "gya",
+        "hook": "ぎ加細ゃ",
+        "word": "ぎゃく",
+        "wordZh": "相反"
+      },
+      {
+        "h": "ぎゅ",
+        "k": "ギュ",
+        "r": "gyu",
+        "hook": "ぎ加細ゅ",
+        "word": "ぎゅうにく",
+        "wordZh": "牛肉"
+      },
+      {
+        "h": "ぎょ",
+        "k": "ギョ",
+        "r": "gyo",
+        "hook": "ぎ加細ょ",
+        "word": "ぎょうざ",
+        "wordZh": "餃子"
+      },
+      {
+        "h": "じゃ",
+        "k": "ジャ",
+        "r": "ja",
+        "hook": "じ加細ゃ，讀ja",
+        "word": "じゃあ",
+        "wordZh": "咁就／再見"
+      },
+      {
+        "h": "じゅ",
+        "k": "ジュ",
+        "r": "ju",
+        "hook": "じ加細ゅ",
+        "word": "じゅんび",
+        "wordZh": "準備"
+      },
+      {
+        "h": "じょ",
+        "k": "ジョ",
+        "r": "jo",
+        "hook": "じ加細ょ",
+        "word": "じょうず",
+        "wordZh": "叻／擅長"
+      },
+      {
+        "h": "びゃ",
+        "k": "ビャ",
+        "r": "bya",
+        "hook": "び加細ゃ",
+        "word": "びゃくや",
+        "wordZh": "白夜"
+      },
+      {
+        "h": "びゅ",
+        "k": "ビュ",
+        "r": "byu",
+        "hook": "び加細ゅ",
+        "word": "びゅー",
+        "wordZh": "景觀"
+      },
+      {
+        "h": "びょ",
+        "k": "ビョ",
+        "r": "byo",
+        "hook": "び加細ょ",
+        "word": "びょういん",
+        "wordZh": "醫院"
+      },
+      {
+        "h": "ぴゃ",
+        "k": "ピャ",
+        "r": "pya",
+        "hook": "ぴ加細ゃ",
+        "word": "ぴゃっと",
+        "wordZh": "彈起"
+      },
+      {
+        "h": "ぴゅ",
+        "k": "ピュ",
+        "r": "pyu",
+        "hook": "ぴ加細ゅ",
+        "word": "ぴゅあ",
+        "wordZh": "純粹"
+      },
+      {
+        "h": "ぴょ",
+        "k": "ピョ",
+        "r": "pyo",
+        "hook": "ぴ加細ょ",
+        "word": "ぴょんぴょん",
+        "wordZh": "跳跳下"
+      }
+    ];
+    const MISSIONS = [
+      {
+        "id": "konbini",
+        "loc": "便利店",
+        "title": "便利店買便當",
+        "desc": "買便當加飲品，應付店員連環問：加熱？膠袋？點俾錢？",
+        "steps": [
+          {
+            "role": "店員",
+            "jp": "いらっしゃいませ。温めますか？",
+            "romaji": "irasshaimase. atatamemasu ka",
+            "zh": "歡迎光臨。要唔要加熱？",
+            "choices": [
+              {
+                "jp": "はい、お願いします",
+                "romaji": "hai, onegai shimasu",
+                "ok": true,
+                "fb": "啱！想加熱就答「はい、お願いします」，簡單又禮貌。"
+              },
+              {
+                "jp": "温めてくださいません",
+                "romaji": "atatamete kudasaimasen",
+                "ok": false,
+                "fb": "中伏！呢句文法唔通，店員會一頭霧水。"
+              },
+              {
+                "jp": "大丈夫です",
+                "romaji": "daijoubu desu",
+                "ok": false,
+                "fb": "呢句係「唔使喇」，咁你個便當就凍住食喇。"
+              }
+            ]
+          },
+          {
+            "role": "店員",
+            "jp": "袋はご利用ですか？",
+            "romaji": "fukuro wa goriyou desu ka",
+            "zh": "需要膠袋嗎？",
+            "choices": [
+              {
+                "jp": "袋をください",
+                "romaji": "fukuro wo kudasai",
+                "ok": true,
+                "fb": "啱！要膠袋就直接講，記得膠袋要收幾円。"
+              },
+              {
+                "jp": "袋はどこですか？",
+                "romaji": "fukuro wa doko desu ka",
+                "ok": false,
+                "fb": "你問緊膠袋喺邊，店員會指俾你睇，唔係俾你。"
+              },
+              {
+                "jp": "袋が好きです",
+                "romaji": "fukuro ga suki desu",
+                "ok": false,
+                "fb": "表白式答法：「我鍾意膠袋」，店員會呆咗。"
+              }
+            ]
+          },
+          {
+            "role": "店員",
+            "jp": "お支払いはどうなさいますか？",
+            "romaji": "oshiharai wa dou nasaimasu ka",
+            "zh": "請問點俾錢？",
+            "choices": [
+              {
+                "jp": "カードでお願いします",
+                "romaji": "kaado de onegai shimasu",
+                "ok": true,
+                "fb": "啱！碌卡、俾現金、IC卡都係呢個句式換字就得。"
+              },
+              {
+                "jp": "いくらですか？",
+                "romaji": "ikura desu ka",
+                "ok": false,
+                "fb": "呢句係問幾錢，唔係答點俾，店員會再問多次。"
+              },
+              {
+                "jp": "お金がありません",
+                "romaji": "okane ga arimasen",
+                "ok": false,
+                "fb": "講呢句店員真係會收返啲嘢㗎，唔好亂講。"
+              }
+            ]
+          },
+          {
+            "role": "店員",
+            "jp": "ありがとうございました。",
+            "romaji": "arigatou gozaimashita",
+            "zh": "多謝惠顧。",
+            "choices": [
+              {
+                "jp": "ありがとうございます",
+                "romaji": "arigatou gozaimasu",
+                "ok": true,
+                "fb": "啱！回一句多謝，拎嘢走人，完美收尾。"
+              },
+              {
+                "jp": "いらっしゃいませ",
+                "romaji": "irasshaimase",
+                "ok": false,
+                "fb": "呢句係店員講嘅「歡迎光臨」，你講返轉頭好怪。"
+              },
+              {
+                "jp": "すみません、トイレはどこですか？",
+                "romaji": "sumimasen, toire wa doko desu ka",
+                "ok": false,
+                "fb": "文法冇錯，但而家係埋單走人，唔係問廁所嘅時候。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "izakaya",
+        "loc": "居酒屋",
+        "title": "居酒屋落單",
+        "desc": "一個人入居酒屋：入座、叫生啤、問推介、埋單。",
+        "steps": [
+          {
+            "role": "店員",
+            "jp": "いらっしゃいませ。何名様ですか？",
+            "romaji": "irasshaimase. nanmei-sama desu ka",
+            "zh": "歡迎光臨。幾位？",
+            "choices": [
+              {
+                "jp": "一人です",
+                "romaji": "hitori desu",
+                "ok": true,
+                "fb": "啱！一位就答「一人です」，唔使加其他嘢。"
+              },
+              {
+                "jp": "一人お願いします",
+                "romaji": "hitori onegai shimasu",
+                "ok": false,
+                "fb": "意思估到，但講法唔自然，店員要諗一諗先明。"
+              },
+              {
+                "jp": "私は一人ぼっちです",
+                "romaji": "watashi wa hitoribocchi desu",
+                "ok": false,
+                "fb": "呢句係「我好孤單」，講完全場靜晒。"
+              }
+            ]
+          },
+          {
+            "role": "店員",
+            "jp": "お飲み物はいかがですか？",
+            "romaji": "onomimono wa ikaga desu ka",
+            "zh": "飲品要啲乜？",
+            "choices": [
+              {
+                "jp": "生ビールをください",
+                "romaji": "nama biiru wo kudasai",
+                "ok": true,
+                "fb": "啱！「生ビール」即係生啤，居酒屋開場必叫。"
+              },
+              {
+                "jp": "ビールが飲みたいです",
+                "romaji": "biiru ga nomitai desu",
+                "ok": false,
+                "fb": "文法啱但似細路扭計，落單用「ください」先自然。"
+              },
+              {
+                "jp": "水はどこですか？",
+                "romaji": "mizu wa doko desu ka",
+                "ok": false,
+                "fb": "你問緊水喺邊，唔係落單，店員會指水壺俾你。"
+              }
+            ]
+          },
+          {
+            "role": "店員",
+            "jp": "ご注文はお決まりですか？",
+            "romaji": "gochuumon wa okimari desu ka",
+            "zh": "諗好食乜未？",
+            "choices": [
+              {
+                "jp": "おすすめは何ですか？",
+                "romaji": "osusume wa nan desu ka",
+                "ok": true,
+                "fb": "啱！問推介最穩陣，店員通常介紹招牌菜。"
+              },
+              {
+                "jp": "全部ください",
+                "romaji": "zenbu kudasai",
+                "ok": false,
+                "fb": "「全部都要」好霸氣，但埋單嗰陣你會喊。"
+              },
+              {
+                "jp": "メニューが読めません",
+                "romaji": "menyuu ga yomemasen",
+                "ok": false,
+                "fb": "講事實冇用，問推介或者指住餐牌講「これをください」。"
+              }
+            ]
+          },
+          {
+            "role": "店員",
+            "jp": "他にご注文はありますか？",
+            "romaji": "hoka ni gochuumon wa arimasu ka",
+            "zh": "仲要加單嗎？",
+            "choices": [
+              {
+                "jp": "お会計お願いします",
+                "romaji": "okaikei onegai shimasu",
+                "ok": true,
+                "fb": "啱！食飽就埋單，呢句係標準講法。"
+              },
+              {
+                "jp": "お金をお願いします",
+                "romaji": "okane wo onegai shimasu",
+                "ok": false,
+                "fb": "呢句變咗「唔該俾錢我」，店員以為你打劫。"
+              },
+              {
+                "jp": "もう食べられません",
+                "romaji": "mou taberaremasen",
+                "ok": false,
+                "fb": "意思係食唔落，但店員唔知你想埋單定唞陣。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "station",
+        "loc": "車站",
+        "title": "車站問路轉車",
+        "desc": "喺大站蕩失路：問月台、確認班車、買飛。",
+        "steps": [
+          {
+            "role": "站員",
+            "jp": "どうされましたか？",
+            "romaji": "dou saremashita ka",
+            "zh": "有咩可以幫你？",
+            "choices": [
+              {
+                "jp": "博多行きの電車はどこですか？",
+                "romaji": "Hakata-iki no densha wa doko desu ka",
+                "ok": true,
+                "fb": "啱！「〜行き」即係去邊度嘅車，問月台一擊即中。"
+              },
+              {
+                "jp": "博多が好きです",
+                "romaji": "Hakata ga suki desu",
+                "ok": false,
+                "fb": "表白冇用，站員唔會因為咁帶你去月台。"
+              },
+              {
+                "jp": "電車をください",
+                "romaji": "densha wo kudasai",
+                "ok": false,
+                "fb": "「唔該俾架電車我」——你買唔起㗎。"
+              }
+            ]
+          },
+          {
+            "role": "站員",
+            "jp": "3番ホームから出ますよ。",
+            "romaji": "sanban hoomu kara demasu yo",
+            "zh": "喺3號月台開出。",
+            "choices": [
+              {
+                "jp": "ありがとうございます",
+                "romaji": "arigatou gozaimasu",
+                "ok": true,
+                "fb": "啱！聽明就多謝，唔好企喺度阻住人。"
+              },
+              {
+                "jp": "もう一度お願いします",
+                "romaji": "mou ichido onegai shimasu",
+                "ok": false,
+                "fb": "聽唔明先講呢句；聽明咗就唔使再問，浪費時間。"
+              },
+              {
+                "jp": "3番ホームをください",
+                "romaji": "sanban hoomu wo kudasai",
+                "ok": false,
+                "fb": "月台唔係賣嘅，唔好乜都加「ください」。"
+              }
+            ]
+          },
+          {
+            "role": "站員",
+            "jp": "切符はお持ちですか？",
+            "romaji": "kippu wa omochi desu ka",
+            "zh": "你有車飛未？",
+            "choices": [
+              {
+                "jp": "ICカードがあります",
+                "romaji": "IC kaado ga arimasu",
+                "ok": true,
+                "fb": "啱！有IC卡就直接嘟入閘，唔使買飛。"
+              },
+              {
+                "jp": "切符はどこですか？",
+                "romaji": "kippu wa doko desu ka",
+                "ok": false,
+                "fb": "你反問張飛喺邊，站員會以為你唔見咗飛。"
+              },
+              {
+                "jp": "持っていません、帰ります",
+                "romaji": "motte imasen, kaerimasu",
+                "ok": false,
+                "fb": "冇飛就買，唔使即刻打道回府咁灰。"
+              }
+            ]
+          },
+          {
+            "role": "站員",
+            "jp": "次の電車は10時5分発です。",
+            "romaji": "tsugi no densha wa juuji gofun hatsu desu",
+            "zh": "下一班車10點05分開。",
+            "choices": [
+              {
+                "jp": "分かりました、ありがとうございます",
+                "romaji": "wakarimashita, arigatou gozaimasu",
+                "ok": true,
+                "fb": "啱！「分かりました」即係明晒，加多謝完美。"
+              },
+              {
+                "jp": "10時5分をください",
+                "romaji": "juuji gofun wo kudasai",
+                "ok": false,
+                "fb": "時間唔係貨品，唔好乜都「ください」。"
+              },
+              {
+                "jp": "遅いですね",
+                "romaji": "osoi desu ne",
+                "ok": false,
+                "fb": "嫌人慢冇用，日本電車已經好準時。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hotel",
+        "loc": "酒店",
+        "title": "酒店入住",
+        "desc": "到酒店check-in：報名、寄存行李、問早餐同退房時間。",
+        "steps": [
+          {
+            "role": "前台",
+            "jp": "いらっしゃいませ。ご予約のお名前を教えてください。",
+            "romaji": "irasshaimase. goyoyaku no onamae wo oshiete kudasai",
+            "zh": "歡迎光臨。請講訂房個名。",
+            "choices": [
+              {
+                "jp": "予約しています。ライアンです",
+                "romaji": "yoyaku shite imasu. Raian desu",
+                "ok": true,
+                "fb": "啱！講有訂房加自己名，再俾護照，搞掂。"
+              },
+              {
+                "jp": "名前はありません",
+                "romaji": "namae wa arimasen",
+                "ok": false,
+                "fb": "冇名點check-in？前台會以為你嚟搞事。"
+              },
+              {
+                "jp": "部屋をください",
+                "romaji": "heya wo kudasai",
+                "ok": false,
+                "fb": "太直接喇，好似買房咁，應該先講訂咗房。"
+              }
+            ]
+          },
+          {
+            "role": "前台",
+            "jp": "お部屋の準備まで少しお待ちください。",
+            "romaji": "oheya no junbi made sukoshi omachi kudasai",
+            "zh": "房間準備中，請等一等。",
+            "choices": [
+              {
+                "jp": "荷物を預かってもらえますか？",
+                "romaji": "nimotsu wo azukatte moraemasu ka",
+                "ok": true,
+                "fb": "啱！等房嗰陣寄存行李，先去附近行下。"
+              },
+              {
+                "jp": "早くしてください",
+                "romaji": "hayaku shite kudasai",
+                "ok": false,
+                "fb": "催人好失禮，日本酒店通常準時俾房。"
+              },
+              {
+                "jp": "部屋はどこですか？",
+                "romaji": "heya wa doko desu ka",
+                "ok": false,
+                "fb": "房未準備好，問喺邊都冇用。"
+              }
+            ]
+          },
+          {
+            "role": "前台",
+            "jp": "朝食は7時から9時までです。",
+            "romaji": "choushoku wa shichiji kara kuji made desu",
+            "zh": "早餐7點至9點。",
+            "choices": [
+              {
+                "jp": "分かりました。Wi-Fiのパスワードは？",
+                "romaji": "wakarimashita. Wi-Fi no pasuwaado wa",
+                "ok": true,
+                "fb": "啱！順便問埋Wi-Fi，返房即刻上網。"
+              },
+              {
+                "jp": "朝ごはんをください",
+                "romaji": "asagohan wo kudasai",
+                "ok": false,
+                "fb": "而家未到早餐時間，講呢句前台會呆咗。"
+              },
+              {
+                "jp": "7時は早いですね",
+                "romaji": "shichiji wa hayai desu ne",
+                "ok": false,
+                "fb": "抱怨冇用，唔食早餐可以瞓晏啲。"
+              }
+            ]
+          },
+          {
+            "role": "前台",
+            "jp": "チェックアウトは11時です。",
+            "romaji": "chekkuauto wa juuichiji desu",
+            "zh": "11點退房。",
+            "choices": [
+              {
+                "jp": "ありがとうございます",
+                "romaji": "arigatou gozaimasu",
+                "ok": true,
+                "fb": "啱！記住11點退房，多謝一聲拎匙上房。"
+              },
+              {
+                "jp": "11時をください",
+                "romaji": "juuichiji wo kudasai",
+                "ok": false,
+                "fb": "又係乜都「ください」，時間唔係買嘅。"
+              },
+              {
+                "jp": "帰りません",
+                "romaji": "kaerimasen",
+                "ok": false,
+                "fb": "「我唔走」——酒店會收你多晚錢㗎。"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "shopping",
+        "loc": "藥妝店",
+        "title": "購物免稅",
+        "desc": "藥妝店掃貨：搵貨、問免稅、俾錢拎袋。",
+        "steps": [
+          {
+            "role": "店員",
+            "jp": "何かお探しですか？",
+            "romaji": "nanika osagashi desu ka",
+            "zh": "你搵緊啲乜？",
+            "choices": [
+              {
+                "jp": "目薬はどこですか？",
+                "romaji": "megusuri wa doko desu ka",
+                "ok": true,
+                "fb": "啱！直接講想搵嘅嘢加「はどこですか」。"
+              },
+              {
+                "jp": "何も探していません",
+                "romaji": "nanimo sagashite imasen",
+                "ok": false,
+                "fb": "講完店員就走開，你自己慢慢搵啦。"
+              },
+              {
+                "jp": "お金を探しています",
+                "romaji": "okane wo sagashite imasu",
+                "ok": false,
+                "fb": "「我搵緊錢」——店員會叫保安。"
+              }
+            ]
+          },
+          {
+            "role": "店員",
+            "jp": "こちらが人気商品です。",
+            "romaji": "kochira ga ninki shouhin desu",
+            "zh": "呢款係人氣商品。",
+            "choices": [
+              {
+                "jp": "いくらですか？",
+                "romaji": "ikura desu ka",
+                "ok": true,
+                "fb": "啱！買之前問價，心中有數先唔會超支。"
+              },
+              {
+                "jp": "全部買います",
+                "romaji": "zenbu kaimasu",
+                "ok": false,
+                "fb": "掃晒全店？你個喼裝唔落㗎。"
+              },
+              {
+                "jp": "人気がありません",
+                "romaji": "ninki ga arimasen",
+                "ok": false,
+                "fb": "呢句係話件貨冇人氣，當面講好尷尬。"
+              }
+            ]
+          },
+          {
+            "role": "店員",
+            "jp": "免税は5000円以上からです。",
+            "romaji": "menzei wa gosen-en ijou kara desu",
+            "zh": "買滿5000円先免稅。",
+            "choices": [
+              {
+                "jp": "パスポートがあります",
+                "romaji": "pasupooto ga arimasu",
+                "ok": true,
+                "fb": "啱！免稅要護照，有帶就講呢句俾佢睇。"
+              },
+              {
+                "jp": "免税をください",
+                "romaji": "menzei wo kudasai",
+                "ok": false,
+                "fb": "免稅唔係貨品，要買滿額加護照先得。"
+              },
+              {
+                "jp": "5000円をください",
+                "romaji": "gosen-en wo kudasai",
+                "ok": false,
+                "fb": "「唔該俾5000円我」——又變打劫。"
+              }
+            ]
+          },
+          {
+            "role": "店員",
+            "jp": "袋にお入れしますか？",
+            "romaji": "fukuro ni oire shimasu ka",
+            "zh": "要唔要入袋？",
+            "choices": [
+              {
+                "jp": "はい、お願いします",
+                "romaji": "hai, onegai shimasu",
+                "ok": true,
+                "fb": "啱！要袋就答呢句，藥妝買得多梗係要袋。"
+              },
+              {
+                "jp": "袋が好きです",
+                "romaji": "fukuro ga suki desu",
+                "ok": false,
+                "fb": "又表白膠袋，店員唔知俾唔俾好。"
+              },
+              {
+                "jp": "いりません、全部手で持ちます",
+                "romaji": "irimasen, zenbu te de mochimasu",
+                "ok": false,
+                "fb": "文法啱，但買咁多嘢用手拎，你會後悔。"
+              }
+            ]
+          }
+        ]
+      }
+    ];
+    // DATA-BLOCK-END
+
+    // =========================================================================
     // 5. STATE & LOCAL PERSISTENCE (localStorage auto-save + Backup/Restore)
     // =========================================================================
     const STORAGE_KEY = 'jojo_jp_progress_v1';
@@ -2265,8 +4299,10 @@
     let blRound = 0, blCombo = 1, blScore = 0, blCur = null, blTimerInt = null, blTime = 10;
     document.getElementById('blind-start-btn').addEventListener('click', () => {
       blRound = 0; blCombo = 1; blScore = 0;
-      document.getElementById('blind-arena').classList.remove('hidden');
+      const arena = document.getElementById('blind-arena');
+      arena.classList.remove('hidden');
       nextBlindQ();
+      arena.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     function nextBlindQ() {
       clearInterval(blTimerInt);
@@ -2293,7 +4329,6 @@
       blCur = PHRASES[Math.floor(Math.random() * PHRASES.length)];
       document.getElementById('blind-reveal-jp').textContent = blCur.jp;
       document.getElementById('blind-reveal-romaji').textContent = blCur.romaji;
-      JoJoAudioEngine.speak(blCur.jp);
 
       const opts = [blCur];
       while (opts.length < 4) {
@@ -2313,6 +4348,8 @@
           revealBlind(false);
         }
       }, 1000);
+
+      try { JoJoAudioEngine.speak(blCur.jp); } catch (e) { console.warn('Blind drill TTS failed', e); }
 
       wrap.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
