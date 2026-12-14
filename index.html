@@ -4088,7 +4088,6 @@
       kbCur = BASIC_KANA[Math.floor(Math.random() * BASIC_KANA.length)];
       const useK = kbScript === 'katakana' || (kbScript === 'mixed' && Math.random() > 0.5);
       document.getElementById('kb-prompt').textContent = useK ? kbCur.k : kbCur.h;
-      JoJoAudioEngine.speak(kbCur.h, { rate: 1.0 });
 
       const opts = [kbCur];
       while (opts.length < 4) {
@@ -4112,6 +4111,7 @@
           b.style.background = '#fee2e2';
         }
       }));
+      try { JoJoAudioEngine.speak(kbCur.h, { rate: 1.0 }); } catch (e) { console.warn('Blitz TTS failed', e); }
     }
     document.getElementById('kb-prompt').addEventListener('click', () => { if (kbCur) JoJoAudioEngine.speak(kbCur.h, { rate: 1.0 }); });
     document.getElementById('kb-start-btn').addEventListener('click', startKanaBlitz);
@@ -4182,10 +4182,6 @@
       const bubble = document.getElementById('ms-npc-bubble');
       bubble.classList.toggle('tension-pulse', stressMode);
 
-      if (!step.jp.startsWith('（')) {
-        JoJoAudioEngine.speak(step.jp, { rate: stressMode ? 1.2 : JoJoAudioEngine.getRate() });
-      }
-
       const shuffled = [...step.choices].sort(() => Math.random() - 0.5);
       const wrap = document.getElementById('ms-choices');
       wrap.innerHTML = shuffled.map((c, i) => `
@@ -4216,6 +4212,10 @@
           showMissionFeedback(chosen.ok, chosen.fb);
         });
       });
+
+      if (!step.jp.startsWith('（')) {
+        try { JoJoAudioEngine.speak(step.jp, { rate: stressMode ? 1.2 : JoJoAudioEngine.getRate() }); } catch (e) { console.warn('Mission TTS failed', e); }
+      }
 
       const sBar = document.getElementById('ms-stress-bar');
       if (stressMode) {
