@@ -1,0 +1,2426 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JoJo JP" />
+  <meta name="theme-color" content="#140b29" />
+  <meta name="description" content="JoJo JP Agent — Japanese travel phrases, kana charts and scenario drills. Works offline." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+  <meta name="referrer" content="no-referrer" />
+  <title>JOJO 特工日文速成 // 三層保險發聲・CIA 旅遊口語特訓</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans+JP:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #140b29;
+      --bg-panel: #FFFDF5;
+      --bg-dark-panel: #221142;
+      --jojo-gold: #ffd400;
+      --jojo-magenta: #ff1e8e;
+      --jojo-cyan: #00f0ff;
+      --jojo-lime: #39ff14;
+      --ink: #000000;
+      --border-thick: 3.5px solid #000000;
+      --shadow-hard: 6px 6px 0px #000000;
+      --shadow-sm: 3px 3px 0px #000000;
+      --font-jp: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
+      --font-tc: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+      --font-display: 'Anton', 'Noto Sans TC', sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0 0 86px 0;
+      background-color: var(--bg-deep);
+      color: var(--ink);
+      font-family: var(--font-tc);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(rgba(255, 30, 142, 0.18) 2px, transparent 2px),
+        repeating-linear-gradient(-35deg, rgba(0, 240, 255, 0.045) 0px, rgba(0, 240, 255, 0.045) 2px, transparent 2px, transparent 18px);
+      background-size: 22px 22px, 100% 100%;
+    }
+
+    .jp-text { font-family: var(--font-jp); letter-spacing: 0.02em; }
+    .display-font { font-family: var(--font-display); letter-spacing: 0.05em; }
+    .hidden { display: none !important; }
+
+    /* Global Romaji Blackout */
+    body.hide-romaji .romaji-text { display: none !important; }
+
+    /* Manga Panels & Buttons */
+    .manga-panel {
+      background: var(--bg-panel);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      border-radius: 8px;
+      position: relative;
+    }
+    .manga-panel-dark {
+      background: var(--bg-dark-panel);
+      color: #FFFDF5;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .jojo-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-tc);
+      font-weight: 900;
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      border-radius: 6px;
+      padding: 9px 14px;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      user-select: none;
+      text-align: center;
+      font-size: 0.9rem;
+    }
+    .jojo-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+    .btn-gold { background: var(--jojo-gold); color: var(--ink); }
+    .btn-magenta { background: var(--jojo-magenta); color: #FFF; }
+    .btn-cyan { background: var(--jojo-cyan); color: var(--ink); }
+    .btn-white { background: #FFFDF5; color: var(--ink); }
+    .btn-dark { background: var(--ink); color: var(--jojo-gold); }
+
+    .tbc-btn {
+      background: var(--jojo-gold);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      letter-spacing: 0.8px;
+      padding: 10px 26px 10px 16px;
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      clip-path: polygon(0% 0%, 88% 0%, 100% 50%, 88% 100%, 0% 100%, 5% 50%);
+      cursor: pointer;
+      font-weight: 900;
+      transition: transform 0.12s;
+    }
+    .tbc-btn:hover { transform: translateX(3px); }
+    .tbc-btn:active { transform: scale(0.96); }
+
+    .mini-btn {
+      font-family: var(--font-tc);
+      font-size: 0.8rem;
+      padding: 6px 10px;
+      border: 2.5px solid var(--ink);
+      border-radius: 5px;
+      font-weight: 900;
+      cursor: pointer;
+      background: #FFF;
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .mini-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+    .mini-btn.play { background: var(--jojo-cyan); }
+    .mini-btn.slow { background: var(--jojo-gold); }
+    .mini-btn.shadow { background: var(--jojo-magenta); color: #FFF; }
+    .mini-btn.done.active { background: #22c55e; color: #FFF; }
+
+    /* Menacing SFX Typography */
+    .sfx-badge {
+      display: inline-block;
+      font-family: var(--font-jp);
+      font-weight: 900;
+      color: var(--jojo-magenta);
+      text-shadow: 2px 2px 0 var(--ink), -1px -1px 0 var(--ink);
+      transform: skew(-10deg) rotate(-4deg);
+      user-select: none;
+      pointer-events: none;
+    }
+    @keyframes menacingFloat {
+      0%, 100% { transform: translateY(0) skew(-10deg) rotate(-4deg); }
+      50% { transform: translateY(-5px) skew(-8deg) rotate(-2deg); }
+    }
+    .menacing-anim { animation: menacingFloat 2.2s ease-in-out infinite; }
+
+    @keyframes pulseDanger {
+      0%, 100% { box-shadow: 0 0 0 3px var(--jojo-magenta), 6px 6px 0 #000; }
+      50% { box-shadow: 0 0 18px 4px var(--jojo-magenta), 6px 6px 0 #000; }
+    }
+    .tension-pulse { animation: pulseDanger 1s infinite; }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, #2b1055 0%, #140b29 100%);
+      border-bottom: 4px solid var(--ink);
+      padding: 10px 14px;
+    }
+    .header-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand-title { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      background: var(--jojo-gold);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--jojo-magenta);
+      padding: 4px 10px;
+      font-weight: 900;
+      font-size: 1.1rem;
+      transform: skew(-8deg);
+    }
+    .brand-sub { color: #FFFDF5; font-weight: 900; font-size: 0.95rem; line-height: 1.2; }
+    .brand-sub span { color: var(--jojo-cyan); font-size: 0.74rem; display: block; }
+    .header-stats { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .stat-pill {
+      background: var(--ink);
+      color: var(--jojo-gold);
+      border: 2px solid var(--jojo-gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 900;
+    }
+    .stat-pill.cyan { color: var(--jojo-cyan); border-color: var(--jojo-cyan); }
+    .sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #0d061c;
+      color: var(--jojo-lime);
+      border: 2px solid var(--jojo-lime);
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+    }
+    .sync-badge.syncing { color: var(--jojo-gold); border-color: var(--jojo-gold); }
+    .sync-badge.offline { color: var(--jojo-magenta); border-color: var(--jojo-magenta); }
+    .sync-now-btn {
+      background: #2f185e;
+      color: #FFFDF5;
+      border: 2px solid var(--jojo-cyan);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .sync-now-btn:active { transform: scale(0.95); }
+
+    /* Sticky Audio Control Bar */
+    .audio-bar-sticky {
+      position: sticky;
+      top: 0;
+      z-index: 45;
+      background: #1d0e3a;
+      border-bottom: 4px solid var(--ink);
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.45);
+      padding: 8px 12px;
+      color: #FFFDF5;
+    }
+    .audio-bar-inner {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .audio-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .test-sound-btn {
+      background: var(--jojo-gold);
+      color: var(--ink);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--jojo-magenta);
+      border-radius: 6px;
+      padding: 7px 14px;
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .test-sound-btn:active { transform: translate(2px, 2px); box-shadow: none; }
+
+    .ctrl-select {
+      background: #2f185e;
+      color: #FFFDF5;
+      border: 2.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-family: var(--font-tc);
+      font-weight: 900;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+    .ctrl-chip {
+      background: #2f185e;
+      color: #FFFDF5;
+      border: 2.5px solid var(--ink);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-family: var(--font-tc);
+      font-weight: 900;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .ctrl-chip.on {
+      background: var(--jojo-cyan);
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .ctrl-chip.magenta-on {
+      background: var(--jojo-magenta);
+      color: #FFF;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    /* Live Audio Status & Equalizer */
+    .audio-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0d061c;
+      border: 2px solid var(--jojo-cyan);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      color: var(--jojo-cyan);
+      margin-left: auto;
+    }
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 4px;
+      background: var(--jojo-gold);
+      border-radius: 1px;
+    }
+    .eq-bars.playing span:nth-child(1) { animation: eqAnim 0.45s infinite alternate; }
+    .eq-bars.playing span:nth-child(2) { animation: eqAnim 0.35s 0.1s infinite alternate; }
+    .eq-bars.playing span:nth-child(3) { animation: eqAnim 0.5s 0.2s infinite alternate; }
+    .eq-bars.playing span:nth-child(4) { animation: eqAnim 0.4s 0.05s infinite alternate; }
+    @keyframes eqAnim {
+      from { height: 3px; background: var(--jojo-cyan); }
+      to { height: 12px; background: var(--jojo-magenta); }
+    }
+
+    /* Desktop & Mobile Nav */
+    .desktop-nav {
+      max-width: 1140px;
+      margin: 14px auto 0;
+      padding: 0 14px;
+      display: none;
+      gap: 10px;
+    }
+    .desktop-nav .nav-tab {
+      flex: 1;
+      background: var(--bg-dark-panel);
+      color: #FFFDF5;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 11px 8px;
+      font-weight: 900;
+      font-size: 0.92rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transform: skew(-5deg);
+      transition: all 0.12s;
+    }
+    .desktop-nav .nav-tab.active {
+      background: var(--jojo-gold);
+      color: var(--ink);
+      transform: skew(-5deg) translateY(-3px);
+      box-shadow: 5px 6px 0 var(--jojo-magenta);
+    }
+
+    .mobile-nav {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: #1a0b36;
+      border-top: 4px solid var(--ink);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      z-index: 50;
+      padding: 6px 4px;
+      gap: 4px;
+    }
+    .mobile-nav .nav-tab {
+      background: transparent;
+      border: 2px solid transparent;
+      color: #d8cbef;
+      font-size: 0.72rem;
+      font-weight: 900;
+      padding: 6px 2px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .mobile-nav .nav-tab .tab-icon { font-size: 1.15rem; }
+    .mobile-nav .nav-tab.active {
+      background: var(--jojo-gold);
+      color: var(--ink);
+      border-color: var(--ink);
+      box-shadow: 2px 2px 0 var(--jojo-magenta);
+    }
+
+    @media (min-width: 768px) {
+      .desktop-nav { display: flex; }
+      .mobile-nav { display: none; }
+      body { padding-bottom: 36px; }
+    }
+
+    /* Main Layout */
+    .main-container { max-width: 1140px; margin: 16px auto; padding: 0 14px; }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .section-banner {
+      background: var(--jojo-magenta);
+      color: #FFF;
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      padding: 14px 18px;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .section-banner h2 { margin: 0; font-size: 1.25rem; font-weight: 900; text-shadow: 2px 2px 0 var(--ink); }
+    .section-banner p { margin: 4px 0 0; font-size: 0.84rem; font-weight: 700; opacity: 0.96; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) {
+      .grid-2 { grid-template-columns: 1fr 1fr; }
+      .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* HQ Stand Stats */
+    .radar-wrap { display: flex; flex-direction: column; align-items: center; padding: 16px; }
+    .stat-bars { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .stat-bar-item { background: #F4EFE1; border: 2.5px solid var(--ink); border-radius: 6px; padding: 8px 10px; }
+    .stat-bar-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; font-weight: 900; margin-bottom: 5px; }
+    .rank-badge { background: var(--ink); color: var(--jojo-gold); padding: 1px 7px; border-radius: 4px; font-family: var(--font-display); font-size: 0.88rem; }
+    .bar-track { height: 8px; background: #DDD; border: 1.5px solid var(--ink); border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: linear-gradient(90deg, var(--jojo-magenta), var(--jojo-gold)); transition: width 0.35s ease; }
+
+    .protocol-card {
+      background: var(--bg-panel);
+      border: 3px solid var(--ink);
+      box-shadow: var(--shadow-sm);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+    }
+    .protocol-card h4 { margin: 0 0 4px; font-size: 0.95rem; color: var(--jojo-magenta); font-weight: 900; }
+    .protocol-card p { margin: 0; font-size: 0.83rem; line-height: 1.45; color: #222; }
+
+    /* Phrasebook & Slot Lab */
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .cat-pill {
+      background: #FFFDF5; color: var(--ink);
+      border: 2.5px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+      padding: 7px 12px; border-radius: 99px; font-size: 0.83rem; font-weight: 900; cursor: pointer;
+    }
+    .cat-pill.active { background: var(--jojo-gold); transform: translateY(-2px); box-shadow: 3px 3px 0 var(--jojo-magenta); }
+
+    .phrase-card {
+      background: var(--bg-panel);
+      border: var(--border-thick);
+      box-shadow: var(--shadow-hard);
+      border-radius: 8px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 9px;
+    }
+    .phrase-card.mastered { border-color: #16a34a; background: #f4fff6; }
+    .phrase-jp { font-family: var(--font-jp); font-size: 1.32rem; font-weight: 900; line-height: 1.35; }
+    .phrase-furi { font-family: var(--font-jp); font-size: 0.84rem; font-weight: 700; color: #6b21a8; margin-top: 2px; }
+    .phrase-romaji { font-size: 0.8rem; font-weight: 700; color: #555; font-family: monospace; margin-top: 2px; }
+    .phrase-meaning {
+      font-size: 0.98rem; font-weight: 900; background: var(--jojo-gold);
+      display: inline-block; padding: 2px 8px; border: 2px solid var(--ink); border-radius: 4px; margin-top: 4px;
+    }
+    .tactical-tip {
+      background: #f3ecff; border-left: 4px solid var(--jojo-magenta);
+      padding: 7px 10px; font-size: 0.81rem; line-height: 1.45; border-radius: 0 6px 6px 0;
+    }
+    .phrase-actions { display: flex; flex-wrap: wrap; gap: 6px; padding-top: 6px; border-top: 2px dashed #ccc; }
+    .shadow-indicator {
+      display: none; background: var(--ink); color: var(--jojo-gold);
+      padding: 6px 10px; border-radius: 6px; font-size: 0.82rem; font-weight: 900;
+      text-align: center; border: 2px solid var(--jojo-cyan);
+    }
+    .shadow-indicator.active { display: block; }
+
+    /* Slot-Substitution Lab */
+    .slot-lab {
+      background: var(--bg-dark-panel); color: #FFF;
+      border: var(--border-thick); box-shadow: var(--shadow-hard);
+      border-radius: 8px; padding: 14px; margin-bottom: 16px;
+    }
+    .frame-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .frame-tab {
+      background: #361c63; color: #FFF; border: 2px solid var(--ink);
+      padding: 6px 10px; border-radius: 6px; font-size: 0.8rem; font-weight: 900; cursor: pointer;
+    }
+    .frame-tab.active { background: var(--jojo-cyan); color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+    .slot-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .slot-chip {
+      background: #FFFDF5; color: var(--ink); border: 2.5px solid var(--ink);
+      padding: 7px 12px; border-radius: 6px; font-weight: 900; font-size: 0.86rem; cursor: pointer;
+    }
+    .slot-chip.selected { background: var(--jojo-gold); box-shadow: 3px 3px 0 var(--jojo-magenta); transform: translateY(-2px); }
+    .slot-output {
+      margin-top: 12px; background: #FFFDF5; color: var(--ink);
+      border: 3px solid var(--ink); border-radius: 8px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+    /* Kana Chart */
+    .kana-grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .kana-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kana-tile {
+      background: var(--bg-panel); border: 3px solid var(--ink); box-shadow: 3px 3px 0 var(--ink);
+      border-radius: 8px; padding: 10px 4px; text-align: center; cursor: pointer; transition: transform 0.1s;
+    }
+    .kana-tile:hover { background: #fff8c9; }
+    .kana-tile:active, .kana-tile.pop { background: var(--jojo-gold); transform: scale(1.06); box-shadow: 4px 4px 0 var(--jojo-magenta); }
+    .kana-tile.mastered-kana { background: #dcfce7; border-color: #16a34a; }
+    .kana-tile.empty { background: rgba(255,255,255,0.06); border: 2px dashed rgba(255,255,255,0.2); box-shadow: none; cursor: default; }
+    .kana-main { font-family: var(--font-jp); font-size: 1.5rem; font-weight: 900; line-height: 1.15; }
+    .kana-pair { font-family: var(--font-jp); font-size: 1.08rem; font-weight: 900; }
+    .kana-romaji { font-size: 0.76rem; font-weight: 900; color: var(--jojo-magenta); margin-top: 2px; }
+
+    .kana-detail-banner {
+      background: var(--jojo-gold); border: var(--border-thick); box-shadow: var(--shadow-hard);
+      border-radius: 8px; padding: 12px 16px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    }
+
+    /* Scenarios & Drills */
+    .npc-bubble {
+      background: #FFFDF5; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--jojo-magenta);
+      border-radius: 12px; padding: 16px; margin-bottom: 14px;
+    }
+    .stress-bar-wrap {
+      background: var(--ink); border: 3px solid var(--jojo-magenta);
+      border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; color: var(--jojo-gold);
+    }
+    .stress-track { height: 12px; background: #2b1348; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .stress-fill { height: 100%; background: linear-gradient(90deg, var(--jojo-cyan), var(--jojo-gold), var(--jojo-magenta)); transition: width 0.1s linear; }
+
+    .choice-row {
+      display: flex; gap: 8px; align-items: stretch; margin-bottom: 10px;
+    }
+    .choice-btn {
+      flex: 1; text-align: left; background: #FFFDF5; border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink); border-radius: 8px; padding: 11px 14px; cursor: pointer;
+    }
+    .choice-btn:hover { background: #fff9d6; }
+    .choice-btn.correct { background: #dcfce7; border-color: #16a34a; box-shadow: 4px 4px 0 #16a34a; }
+    .choice-btn.wrong { background: #fee2e2; border-color: #dc2626; box-shadow: 4px 4px 0 #dc2626; }
+
+    /* Classified Dossier Box for Blind Audio */
+    .dossier-box {
+      background: #0b0614; color: var(--jojo-gold); border: 4px solid var(--jojo-magenta);
+      border-radius: 10px; padding: 20px; text-align: center; margin-bottom: 14px;
+      position: relative;
+    }
+    .redacted-bar {
+      background: repeating-linear-gradient(45deg, #222, #222 8px, #111 8px, #111 16px);
+      color: var(--jojo-magenta); border: 2px dashed var(--jojo-magenta);
+      padding: 10px; border-radius: 6px; font-weight: 900; margin-top: 10px;
+    }
+
+    /* Toast & Modal */
+    .toast-box {
+      position: fixed; top: 132px; right: 14px;
+      background: var(--ink); color: var(--jojo-gold);
+      border: 3px solid var(--jojo-cyan); box-shadow: 4px 4px 0 var(--jojo-magenta);
+      padding: 10px 14px; border-radius: 8px; font-weight: 900; font-size: 0.85rem;
+      z-index: 100; display: none; max-width: 320px;
+    }
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(10, 5, 20, 0.78);
+      display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-card {
+      background: var(--bg-panel); border: 4px solid var(--ink);
+      box-shadow: 8px 8px 0 var(--jojo-magenta); border-radius: 10px;
+      padding: 20px; max-width: 400px; width: 100%;
+    }
+
+    /* PWA standalone safe areas (notch / gesture bar) */
+    .app-header { padding-top: calc(10px + env(safe-area-inset-top)); }
+    .audio-bar-sticky { top: 0; padding-top: calc(8px + env(safe-area-inset-top)); }
+    .mobile-nav { padding-bottom: calc(6px + env(safe-area-inset-bottom)); }
+    body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+    @media (min-width: 768px) { body { padding-bottom: calc(36px + env(safe-area-inset-bottom)); } }
+    .modal-overlay { padding-top: calc(16px + env(safe-area-inset-top)); padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+    /* Backup / Restore */
+    .backup-card { max-width: 520px; max-height: 88vh; overflow-y: auto; }
+    .backup-card textarea {
+      width: 100%; min-height: 92px; resize: vertical; box-sizing: border-box;
+      border: 3px solid var(--ink); border-radius: 6px; padding: 10px;
+      font-family: monospace; font-size: 0.78rem; background: #FFFDF5; color: var(--ink);
+    }
+    .backup-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+    .backup-msg { font-weight: 900; font-size: 0.85rem; min-height: 1.2em; margin-top: 8px; }
+    .backup-msg.error { color: #c4006b; }
+    .backup-msg.ok { color: #0a7a2f; }
+  </style>
+</head>
+<body>
+  <!-- Persistent Audio Element for Engine 1 (Unlocked on first user gesture) -->
+  <audio id="jp-tts-player" preload="none" referrerpolicy="no-referrer"></audio>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-title">
+        <div class="brand-logo">JOJO // JP</div>
+        <div class="brand-sub">
+          特工旅遊日文速成
+          <span>CIA / FSI 實戰口語特訓・三層保險發聲引擎</span>
+        </div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill" id="hdr-xp">XP: 0</div>
+        <div class="stat-pill cyan" id="hdr-combo">連擊: 0🔥</div>
+        <div class="sync-badge" id="local-save-badge" title="進度自動儲存喺呢部裝置">💾 SAVED LOCALLY</div>
+        <button class="sync-now-btn" id="btn-backup-open" title="備份或還原進度">💾 Backup / Restore</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sticky Audio Control Bar -->
+  <div class="audio-bar-sticky">
+    <div class="audio-bar-inner">
+      <div class="audio-row">
+        <button class="test-sound-btn" id="btn-test-audio">🔊 測試發聲 (TEST)</button>
+        <select id="audio-engine-select" class="ctrl-select" aria-label="發聲引擎選擇">
+          <option value="auto">引擎: 自動 (推薦)</option>
+          <option value="online">引擎: 線上真人語音</option>
+          <option value="webspeech">引擎: 瀏覽器內建TTS</option>
+        </select>
+        <select id="audio-speed-select" class="ctrl-select" aria-label="語速選擇">
+          <option value="0.75">0.75x 慢速</option>
+          <option value="1.0" selected>1.0x 標準</option>
+          <option value="1.2">1.2x 現地語速</option>
+        </select>
+        <button class="ctrl-chip on" id="btn-sfx-toggle">漫畫音效: ON</button>
+        <button class="ctrl-chip" id="btn-romaji-toggle">去羅馬音模式: 關</button>
+        <div class="audio-status-pill" id="audio-status-pill">
+          <div class="eq-bars" id="eq-bars"><span></span><span></span><span></span><span></span></div>
+          <span id="audio-status-text">準備就緒 (系統日語: 偵測中)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Navigation -->
+  <nav class="desktop-nav" aria-label="主要導覽">
+    <button class="nav-tab active" data-tab="hq">⭐ 特工總部</button>
+    <button class="nav-tab" data-tab="phrases">💬 實戰語塊庫</button>
+    <button class="nav-tab" data-tab="kana">あ 五十音圖</button>
+    <button class="nav-tab" data-tab="scenarios">🎭 5大場面實戰</button>
+    <button class="nav-tab" data-tab="drills">⚡ CIA特訓場</button>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="main-container">
+
+    <!-- ==================== TAB 1: HQ DASHBOARD ==================== -->
+    <section id="tab-hq" class="tab-section active">
+      <div class="section-banner">
+        <div>
+          <h2>⭐ 特工總部 // STAND 戰力雷達 & CIA 速成協議</h2>
+          <p>唔考 N1、唔背書面語！專攻日本旅遊高頻現代口語，配合三層保險日語發聲極速上口。</p>
+        </div>
+        <span class="sfx-badge menacing-anim" style="font-size:1.3rem;">ゴゴゴゴ</span>
+      </div>
+
+      <div class="grid-2">
+        <!-- Stand Stats Radar -->
+        <div class="manga-panel radar-wrap">
+          <div style="width:100%; display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:1.08rem;">📊 STAND 戰力雷達圖</strong>
+            <span id="hq-rank-overall" class="rank-badge" style="font-size:1rem;">RANK C</span>
+          </div>
+          <svg viewBox="0 0 300 260" width="100%" style="max-width:290px;">
+            <defs>
+              <linearGradient id="radarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ff1e8e" stop-opacity="0.72" />
+                <stop offset="100%" stop-color="#00f0ff" stop-opacity="0.72" />
+              </linearGradient>
+            </defs>
+            <polygon points="150,30 237,80 237,180 150,230 63,180 63,80" fill="#F4EFE1" stroke="#000" stroke-width="2.5"/>
+            <polygon points="150,63 208,97 208,163 150,197 92,163 92,97" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <polygon points="150,97 179,113 179,147 150,163 121,147 121,113" fill="none" stroke="#999" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <line x1="150" y1="130" x2="150" y2="30" stroke="#000" stroke-width="1.2"/>
+            <line x1="150" y1="130" x2="237" y2="80" stroke="#000" stroke-width="1.2"/>
+            <line x1="150" y1="130" x2="237" y2="180" stroke="#000" stroke-width="1.2"/>
+            <line x1="150" y1="130" x2="150" y2="230" stroke="#000" stroke-width="1.2"/>
+            <line x1="150" y1="130" x2="63" y2="180" stroke="#000" stroke-width="1.2"/>
+            <line x1="150" y1="130" x2="63" y2="80" stroke="#000" stroke-width="1.2"/>
+            <polygon id="radar-poly" points="150,90 185,110 185,150 150,170 115,150 115,110" fill="url(#radarGrad)" stroke="#000" stroke-width="3"/>
+            <text x="150" y="18" text-anchor="middle" font-size="11.5" font-weight="900" fill="#000">聽力反應</text>
+            <text x="246" y="76" text-anchor="start" font-size="11.5" font-weight="900" fill="#000">語塊掌握</text>
+            <text x="246" y="190" text-anchor="start" font-size="11.5" font-weight="900" fill="#000">五十音速度</text>
+            <text x="150" y="250" text-anchor="middle" font-size="11.5" font-weight="900" fill="#000">實戰場面</text>
+            <text x="54" y="190" text-anchor="end" font-size="11.5" font-weight="900" fill="#000">影子跟讀</text>
+            <text x="54" y="76" text-anchor="end" font-size="11.5" font-weight="900" fill="#000">去羅馬音耐力</text>
+          </svg>
+          <div class="stat-bars" id="hq-stat-bars"></div>
+        </div>
+
+        <!-- CIA Protocols + Quick Actions -->
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div class="manga-panel" style="padding:16px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <strong style="font-size:1.05rem;">🕵️ CIA / FBI / FSI 語言速成四大協議</strong>
+              <span class="sfx-badge" style="font-size:0.95rem;">ドドドド</span>
+            </div>
+            <div class="protocol-card">
+              <h4>1. 語塊模組化 (Chunking)</h4>
+              <p>唔背文法拆字，直接記住日本當地人日日講嘅「萬用句型框＋替換詞」，即學即講。</p>
+            </div>
+            <div class="protocol-card">
+              <h4>2. 影子跟讀法 (Shadowing)</h4>
+              <p>用「3x 影子跟讀循環」同步跟讀，直接訓練口腔肌肉記憶同自然語調。</p>
+            </div>
+            <div class="protocol-card">
+              <h4>3. 高壓限時反應 (Stress Inoculation)</h4>
+              <p>開啟 8 秒倒數高壓特工模式，喺緊張感下迫出條件反射，去到日本唔會呆咗。</p>
+            </div>
+            <div class="protocol-card" style="margin-bottom:0;">
+              <h4>4. 去羅馬音脫敏 (Script Immersion)</h4>
+              <p>一鍵開啟頂部「去羅馬音模式」，強迫大腦直連「假名＋聲音」，快速適應日本餐牌與招牌。</p>
+            </div>
+          </div>
+
+          <div class="manga-panel-dark" style="padding:16px; display:flex; flex-direction:column; gap:10px;">
+            <strong style="color:var(--jojo-gold); font-size:1rem;">🚀 特工快速出動</strong>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button class="tbc-btn" id="btn-go-drills">進入 CIA 特訓場 ➔</button>
+              <button class="jojo-btn btn-cyan" id="btn-go-scenarios">🎭 5大場面模擬</button>
+              <button class="jojo-btn btn-white" id="btn-reset-open" style="font-size:0.8rem; padding:7px 12px;">重置進度</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MODERN TRAVEL PHRASEBOOK ==================== -->
+    <section id="tab-phrases" class="tab-section">
+      <div class="section-banner" style="background:#7c3aed;">
+        <div>
+          <h2>💬 實戰語塊庫 // 30+ 現代旅遊口語・拒絕書面語</h2>
+          <p>每句均可點擊即時發聲、0.75x 慢速拆解，或啟動 3x 影子跟讀循環！</p>
+        </div>
+        <span class="sfx-badge" style="color:var(--jojo-gold); font-size:1.2rem;">オラオラ</span>
+      </div>
+
+      <!-- CIA Slot-Substitution Lab -->
+      <div class="slot-lab">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <strong style="color:var(--jojo-gold); font-size:1.05rem;">🔧 CIA 句型替換引擎 (Slot-Substitution Lab)</strong>
+          <span style="font-size:0.78rem; color:var(--jojo-cyan); font-weight:700;">點擊任何替換詞，即時組合並發聲！</span>
+        </div>
+        <div class="frame-tabs" id="slot-frame-tabs"></div>
+        <div class="slot-chips" id="slot-word-chips"></div>
+        <div class="slot-output">
+          <div>
+            <div class="jp-text" id="slot-out-jp" style="font-size:1.3rem; font-weight:900;"></div>
+            <div class="romaji-text" id="slot-out-romaji" style="font-size:0.82rem; color:#555; font-family:monospace;"></div>
+            <div id="slot-out-zh" style="font-size:0.9rem; font-weight:900; color:#7c3aed; margin-top:2px;"></div>
+          </div>
+          <button class="jojo-btn btn-cyan" id="slot-speak-btn">🔊 重播組合句</button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="cat-pills" id="phrase-cat-pills"></div>
+
+      <!-- Phrase Cards -->
+      <div class="grid-2" id="phrases-grid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: INTERACTIVE KANA CHART ==================== -->
+    <section id="tab-kana" class="tab-section">
+      <div class="section-banner" style="background:#0284c7;">
+        <div>
+          <h2>あ 互動五十音圖 // 平假名・片假名即時發聲</h2>
+          <p>點擊任何假名即刻發音＋顯示記憶法與旅遊實戰單字，仲有 30 秒極速閃擊戰！</p>
+        </div>
+        <span class="sfx-badge" style="color:var(--jojo-gold); font-size:1.2rem;">ゴゴゴゴ</span>
+      </div>
+
+      <div class="manga-panel-dark" style="padding:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button class="ctrl-chip on kana-script-btn" data-script="hiragana">平假名 (Hiragana)</button>
+        <button class="ctrl-chip kana-script-btn" data-script="katakana">片假名 (Katakana)</button>
+        <button class="ctrl-chip kana-script-btn" data-script="pair">平片對照 (Both)</button>
+        <div style="width:100%; height:1px; background:rgba(255,255,255,0.15);"></div>
+        <button class="ctrl-chip on kana-group-btn" data-group="seion">清音 (46)</button>
+        <button class="ctrl-chip kana-group-btn" data-group="dakuten">濁音・半濁音 (25)</button>
+        <button class="ctrl-chip kana-group-btn" data-group="yoon">拗音 (33)</button>
+        <button class="jojo-btn btn-gold" id="btn-open-blitz" style="margin-left:auto; padding:6px 12px; font-size:0.84rem;">⚡ 30秒極速五十音閃擊戰</button>
+      </div>
+
+      <!-- Kana Detail Banner -->
+      <div class="kana-detail-banner" id="kana-detail-banner">
+        <div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span class="jp-text" id="kd-char" style="font-size:1.5rem; font-weight:900; background:#000; color:var(--jojo-gold); padding:2px 10px; border-radius:6px;">あ / ア</span>
+            <strong id="kd-romaji" style="font-size:1.05rem; color:var(--jojo-magenta);">a</strong>
+            <span id="kd-hook" style="font-size:0.86rem; font-weight:700;">記憶點：似一個「安」字嘅草書</span>
+          </div>
+          <div style="margin-top:6px; font-size:0.92rem; font-weight:900;">
+            ✈️ 旅遊實戰單字：<span class="jp-text" id="kd-word" style="color:#4c1d95;">ありがとう (多謝)</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="jojo-btn btn-white" id="kd-play-kana" style="padding:7px 12px; font-size:0.82rem;">🔊 聽假名</button>
+          <button class="jojo-btn btn-cyan" id="kd-play-word" style="padding:7px 12px; font-size:0.82rem;">🔊 聽單字發音</button>
+          <button class="jojo-btn btn-white" id="kd-master-btn" style="padding:7px 12px; font-size:0.82rem;">⬜ 標記掌握</button>
+        </div>
+      </div>
+
+      <!-- Kana Grid -->
+      <div id="kana-grid-wrap"></div>
+
+      <!-- 30s Kana Blitz Panel -->
+      <div id="kana-blitz-panel" class="manga-panel hidden" style="padding:18px; margin-top:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <strong style="font-size:1.15rem;">⚡ 30秒極速五十音閃擊戰 (Kana Blitz)</strong>
+            <span id="kb-best-badge" style="margin-left:8px; background:#000; color:var(--jojo-gold); padding:2px 8px; border-radius:4px; font-size:0.78rem; font-weight:900;">🏆 個人紀錄: 0 題</span>
+          </div>
+          <button class="mini-btn" id="btn-close-blitz">✕ 返回五十音圖</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px;">
+          <button class="ctrl-chip on kb-script" data-s="hiragana">平假名</button>
+          <button class="ctrl-chip kb-script" data-s="katakana">片假名</button>
+          <button class="ctrl-chip kb-script" data-s="mixed">混合</button>
+          <button class="jojo-btn btn-magenta" id="kb-start-btn" style="margin-left:auto;">開始 30 秒閃擊！</button>
+        </div>
+        <div id="kb-arena" class="hidden" style="text-align:center;">
+          <div style="display:flex; justify-content:space-between; font-weight:900; margin-bottom:10px;">
+            <span>⏱️ 剩餘: <span id="kb-timer" style="color:var(--jojo-magenta); font-size:1.2rem;">30</span>s</span>
+            <span id="kb-combo" style="color:#7c3aed; font-size:1.1rem;">ORA! x0</span>
+            <span>🎯 得分: <span id="kb-score" style="color:#16a34a; font-size:1.2rem;">0</span></span>
+          </div>
+          <div id="kb-prompt" class="jp-text" style="font-size:3.5rem; font-weight:900; background:var(--jojo-gold); border:4px solid var(--ink); border-radius:10px; padding:16px; margin:0 auto 14px; max-width:240px; cursor:pointer;" title="點擊重播發音">あ</div>
+          <div id="kb-choices" class="grid-2" style="max-width:440px; margin:0 auto;"></div>
+        </div>
+        <div id="kb-result" class="hidden" style="text-align:center; padding:16px; background:#F4EFE1; border:3px solid var(--ink); border-radius:8px;">
+          <h3 style="margin:0 0 6px;">オラオラ！閃擊戰完成！</h3>
+          <p id="kb-result-text" style="font-weight:900; margin:0 0 12px;"></p>
+          <button class="jojo-btn btn-gold" id="kb-retry-btn">再挑戰一次</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 5 INTERACTIVE SCENARIOS ==================== -->
+    <section id="tab-scenarios" class="tab-section">
+      <div class="section-banner" style="background:#db2777;">
+        <div>
+          <h2>🎭 5大場面實戰模擬 // 自動日語對話・CIA 高壓模式</h2>
+          <p>店員講完即刻反應！每個選項都有 🔊 預聽鍵，教你用最自然現代日語打敗書面語陷阱。</p>
+        </div>
+        <span class="sfx-badge" style="color:var(--jojo-gold); font-size:1.2rem;">ドドドド</span>
+      </div>
+
+      <div class="manga-panel-dark" style="padding:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
+        <button class="ctrl-chip" id="btn-stress-toggle">🔥 CIA 高壓特工模式 (8秒倒數＋自動隱藏羅馬音): 關</button>
+        <span style="font-size:0.8rem; color:#ddd; margin-left:auto;">進入對話會自動播放店員日文語音！</span>
+      </div>
+
+      <div id="mission-list" class="grid-3"></div>
+
+      <div id="mission-stage" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
+          <strong id="ms-title" style="color:var(--jojo-gold); font-size:1.12rem;"></strong>
+          <button class="jojo-btn btn-white" id="ms-back-btn" style="padding:6px 12px; font-size:0.82rem;">← 返回 5 大場面</button>
+        </div>
+
+        <div id="ms-stress-bar" class="stress-bar-wrap hidden">
+          <div style="display:flex; justify-content:space-between; font-weight:900; font-size:0.9rem;">
+            <span>ゴゴゴゴ CIA 高壓倒數</span>
+            <span id="ms-timer-num">8.0s</span>
+          </div>
+          <div class="stress-track"><div class="stress-fill" id="ms-timer-fill" style="width:100%;"></div></div>
+        </div>
+
+        <div class="npc-bubble" id="ms-npc-bubble">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:6px;">
+            <span id="ms-npc-role" style="background:var(--ink); color:var(--jojo-cyan); padding:3px 10px; border-radius:4px; font-weight:900; font-size:0.82rem;"></span>
+            <div style="display:flex; gap:6px;">
+              <button class="mini-btn play" id="ms-replay-npc">🔊 重播店員</button>
+              <button class="mini-btn" id="ms-peek-btn">👀 睇中文意思</button>
+            </div>
+          </div>
+          <div id="ms-npc-jp" class="jp-text" style="font-size:1.32rem; font-weight:900; margin-bottom:4px;"></div>
+          <div id="ms-npc-romaji" class="romaji-text" style="font-size:0.82rem; color:#666; font-family:monospace;"></div>
+          <div id="ms-npc-zh" class="hidden" style="margin-top:8px; background:#fef3c7; border:2px solid var(--ink); padding:6px 10px; border-radius:6px; font-weight:900; font-size:0.88rem;"></div>
+        </div>
+
+        <div id="ms-choices"></div>
+
+        <div id="ms-feedback" class="manga-panel hidden" style="padding:14px; margin-top:12px;">
+          <div id="ms-fb-title" style="font-size:1.08rem; font-weight:900; margin-bottom:6px;"></div>
+          <div id="ms-fb-desc" style="font-size:0.88rem; line-height:1.5; margin-bottom:12px;"></div>
+          <button class="tbc-btn" id="ms-next-btn">TO BE CONTINUED ➔</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: CIA AUDIO DRILLS ==================== -->
+    <section id="tab-drills" class="tab-section">
+      <div class="section-banner" style="background:#ea580c;">
+        <div>
+          <h2>⚡ CIA 特訓場 // 極限盲聽反擊 & 影子跟讀連擊</h2>
+          <p>純聲音反應與漸進語速跟讀，迅速建立日本實戰條件反射！</p>
+        </div>
+        <span class="sfx-badge" style="color:var(--jojo-gold); font-size:1.2rem;">オラオラ！</span>
+      </div>
+
+      <div class="manga-panel-dark" style="padding:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="ctrl-chip on drill-tab-btn" data-mode="blind">🎧 模式 A：極限盲聽反擊</button>
+        <button class="ctrl-chip drill-tab-btn" data-mode="gauntlet">🎙️ 模式 B：影子跟讀連擊 (0.75x→1.2x)</button>
+      </div>
+
+      <!-- Mode A: Blind Audio Counterattack -->
+      <div id="drill-blind" class="manga-panel" style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <strong style="font-size:1.1rem;">🎧 模式 A：極限盲聽反擊 (Blind Audio Counterattack)</strong>
+            <span id="blind-best-badge" style="margin-left:6px; background:#000; color:var(--jojo-cyan); padding:2px 8px; border-radius:4px; font-size:0.76rem; font-weight:900;">🏆 最高分: 0</span>
+            <div style="font-size:0.82rem; color:#555; font-weight:700;">機密檔案遮蔽文字！純聽日文語音，喺 10 秒內選出正確意思。</div>
+          </div>
+          <button class="jojo-btn btn-magenta" id="blind-start-btn">開始 5 題盲聽特訓！</button>
+        </div>
+
+        <div id="blind-arena" class="hidden">
+          <div style="display:flex; justify-content:space-between; font-weight:900; margin-bottom:8px;">
+            <span>題數: <span id="blind-prog">1 / 5</span></span>
+            <span>⏱️ <span id="blind-timer" style="color:var(--jojo-magenta);">10</span>s</span>
+            <span>連擊: <span id="blind-combo" style="color:#7c3aed;">x1</span></span>
+          </div>
+          <div class="dossier-box">
+            <div style="font-size:0.78rem; letter-spacing:2px; color:var(--jojo-cyan); font-weight:900;">TOP SECRET // AUDIO ONLY</div>
+            <button class="jojo-btn btn-gold" id="blind-replay-btn" style="margin-top:10px; font-size:1.05rem;">🔊 重播機密語音</button>
+            <div id="blind-redacted" class="redacted-bar">██████████ [機密文字已遮蔽] ██████████</div>
+            <div id="blind-reveal" class="hidden" style="margin-top:12px;">
+              <div id="blind-reveal-jp" class="jp-text" style="font-size:1.3rem; font-weight:900; color:var(--jojo-cyan);"></div>
+              <div id="blind-reveal-romaji" class="romaji-text" style="font-size:0.82rem; color:#ddd; font-family:monospace;"></div>
+            </div>
+          </div>
+          <div id="blind-choices" class="grid-2"></div>
+        </div>
+      </div>
+
+      <!-- Mode B: Shadowing Gauntlet -->
+      <div id="drill-gauntlet" class="manga-panel hidden" style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <strong style="font-size:1.1rem;">🎙️ 模式 B：影子跟讀連擊 (Shadowing Gauntlet)</strong>
+            <span id="gt-best-badge" style="margin-left:6px; background:#000; color:var(--jojo-gold); padding:2px 8px; border-radius:4px; font-size:0.76rem; font-weight:900;">🔥 最高連擊: 0</span>
+            <div style="font-size:0.82rem; color:#555; font-weight:700;">5 句任務組，自動以 0.75x → 1.0x → 1.2x 漸進加速帶你開口跟讀！</div>
+          </div>
+          <button class="jojo-btn btn-cyan" id="gt-new-set">🎲 換一組 5 句任務</button>
+        </div>
+
+        <div style="background:#F4EFE1; border:3px solid var(--ink); border-radius:10px; padding:18px; text-align:center; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; font-weight:900; font-size:0.85rem; margin-bottom:8px;">
+            <span id="gt-progress">句數: 1 / 5</span>
+            <span id="gt-speed-badge" style="background:var(--ink); color:var(--jojo-gold); padding:2px 10px; border-radius:99px;">速度階段: 0.75x 慢速</span>
+          </div>
+          <div id="gt-cue" style="display:inline-block; background:var(--jojo-magenta); color:#FFF; padding:4px 14px; border-radius:99px; font-weight:900; font-size:0.88rem; margin-bottom:10px;">準備開始跟讀節拍</div>
+          <div id="gt-jp" class="jp-text" style="font-size:1.55rem; font-weight:900;"></div>
+          <div id="gt-furi" class="jp-text" style="font-size:0.88rem; color:#6b21a8; font-weight:700; margin-top:2px;"></div>
+          <div id="gt-romaji" class="romaji-text" style="font-size:0.8rem; color:#555; font-family:monospace;"></div>
+          <div id="gt-zh" style="font-size:1rem; font-weight:900; margin-top:8px;"></div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
+          <button class="jojo-btn btn-gold" id="gt-run-prog">🔊 自動 3 速漸進跟讀 (0.75x→1.0x→1.2x)</button>
+          <button class="jojo-btn btn-magenta" id="gt-complete-btn">✅ 完成跟讀 (+20 EXP)</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="mobile-nav" aria-label="手機導覽">
+    <button class="nav-tab active" data-tab="hq"><span class="tab-icon">⭐</span>總部</button>
+    <button class="nav-tab" data-tab="phrases"><span class="tab-icon">💬</span>語塊</button>
+    <button class="nav-tab" data-tab="kana"><span class="tab-icon">あ</span>五十音</button>
+    <button class="nav-tab" data-tab="scenarios"><span class="tab-icon">🎭</span>實戰</button>
+    <button class="nav-tab" data-tab="drills"><span class="tab-icon">⚡</span>特訓</button>
+  </nav>
+
+  <!-- Toast -->
+  <div id="toast" class="toast-box"></div>
+
+  <!-- Reset Confirm Modal -->
+  <div id="confirm-modal" class="modal-overlay">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px; font-size:1.15rem;">⚠️ 確認重置特工檔案？</h3>
+      <p style="margin:0 0 16px; font-size:0.9rem; line-height:1.5;">重置後所有本機存檔的 XP、Stand 戰力雷達、已掌握語塊與最高紀錄將會清空。</p>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="jojo-btn btn-white" id="modal-cancel">取消</button>
+        <button class="jojo-btn btn-magenta" id="modal-confirm">確定重置</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Backup / Restore Modal -->
+  <div id="backup-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="backup-title">
+    <div class="modal-card backup-card">
+      <h3 id="backup-title" style="margin:0 0 8px; font-size:1.15rem;">💾 Backup / Restore 特工檔案</h3>
+      <p style="margin:0 0 12px; font-size:0.9rem; line-height:1.5;">進度會自動儲存喺呢部裝置。換機或者清瀏覽器資料之前，複製下面嘅 Save Code，或者下載 .json 備份檔保存好。</p>
+      <label for="backup-code" style="font-weight:900; font-size:0.85rem;">Save Code（複製保存／貼上還原）</label>
+      <textarea id="backup-code" spellcheck="false" placeholder="撳「產生 Save Code」取得備份碼；或者貼上舊 Save Code 再撳「用 Save Code 還原」"></textarea>
+      <div class="backup-actions">
+        <button class="jojo-btn btn-gold" id="btn-backup-generate">產生 Save Code</button>
+        <button class="jojo-btn btn-cyan" id="btn-backup-copy">📋 複製</button>
+        <button class="jojo-btn btn-white" id="btn-backup-download">⬇️ 下載 .json</button>
+      </div>
+      <div class="backup-actions">
+        <button class="jojo-btn btn-magenta" id="btn-backup-restore-code">用 Save Code 還原</button>
+        <button class="jojo-btn btn-white" id="btn-backup-upload-btn">⬆️ 上載 .json 還原</button>
+        <input type="file" id="backup-file" accept=".json,application/json" hidden />
+        <button class="jojo-btn btn-white" id="btn-backup-close">關閉</button>
+      </div>
+      <div class="backup-msg" id="backup-msg" role="status"></div>
+    </div>
+  </div>
+
+  <script type="module">
+
+    // =========================================================================
+    // 1. TRIPLE-LAYER GUARANTEED AUDIO ENGINE (JoJoAudioEngine)
+    // =========================================================================
+    window.__utteranceStore = [];
+
+    const JoJoAudioEngine = (() => {
+      const audioEl = document.getElementById('jp-tts-player');
+      let audioCtx = null;
+      let unlocked = false;
+      let engineMode = 'auto'; // 'auto' | 'online' | 'webspeech'
+      let playbackRate = 1.0;
+      let sfxEnabled = true;
+      let jpVoices = [];
+      let currentWatchdog = null;
+      let activeToken = 0;
+
+      function getCtx() {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      }
+
+      function unlock() {
+        // Resume on every early gesture: mobile browsers may re-suspend the context.
+        getCtx();
+        if (unlocked) return;
+        unlocked = true;
+        // Prime persistent <audio> element safely
+        try {
+          audioEl.muted = false;
+          audioEl.volume = 1.0;
+        } catch (e) {}
+      }
+
+      // Bind first gesture unlock
+      ['pointerdown', 'click', 'touchstart'].forEach(evt => {
+        window.addEventListener(evt, unlock, { once: true, passive: true });
+      });
+
+      // Load Web Speech API Japanese voices
+      function refreshVoices() {
+        if (!('speechSynthesis' in window)) {
+          updateStatus('準備就緒 (無內建TTS・將使用線上日語)', false);
+          return;
+        }
+        const all = window.speechSynthesis.getVoices() || [];
+        const ja = all.filter(v => v.lang && (v.lang.toLowerCase().startsWith('ja')));
+        // Prioritize natural voices
+        const priority = ['google 日本語', 'nanami', 'keita', 'kyoko', 'otoya', 'o-ren', 'haruka'];
+        ja.sort((a, b) => {
+          const an = a.name.toLowerCase(), bn = b.name.toLowerCase();
+          const ai = priority.findIndex(p => an.includes(p));
+          const bi = priority.findIndex(p => bn.includes(p));
+          return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+        });
+        jpVoices = ja;
+        updateStatus(`準備就緒 (系統日語: ${jpVoices.length}個)`, false);
+      }
+
+      if ('speechSynthesis' in window) {
+        refreshVoices();
+        window.speechSynthesis.onvoiceschanged = refreshVoices;
+      }
+
+      function updateStatus(text, isPlaying) {
+        const txtEl = document.getElementById('audio-status-text');
+        const eqEl = document.getElementById('eq-bars');
+        if (txtEl) txtEl.textContent = text;
+        if (eqEl) eqEl.classList.toggle('playing', !!isPlaying);
+      }
+
+      function stopAll() {
+        activeToken++;
+        clearTimeout(currentWatchdog);
+        try {
+          audioEl.pause();
+          audioEl.removeAttribute('src');
+          audioEl.load();
+        } catch (e) {}
+        if ('speechSynthesis' in window && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        updateStatus(`準備就緒 (系統日語: ${jpVoices.length}個)`, false);
+      }
+
+      // Engine 3: Pure JS Web Audio API JoJo SFX Synthesizer
+      function playSFX(type) {
+        if (!sfxEnabled) return;
+        const ctx = getCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        try {
+          if (type === 'click') {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(520, now);
+            osc.frequency.exponentialRampToValueAtTime(140, now + 0.06);
+            g.gain.setValueAtTime(0.18, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.065);
+          } else if (type === 'dododo') {
+            [0, 0.09, 0.18].forEach(offset => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(95, now + offset);
+              osc.frequency.exponentialRampToValueAtTime(42, now + offset + 0.08);
+              g.gain.setValueAtTime(0.16, now + offset);
+              g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.085);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(now + offset); osc.stop(now + offset + 0.09);
+            });
+          } else if (type === 'win') {
+            [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'square';
+              osc.frequency.setValueAtTime(freq, now + i * 0.06);
+              g.gain.setValueAtTime(0.11, now + i * 0.06);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.14);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(now + i * 0.06); osc.stop(now + i * 0.06 + 0.15);
+            });
+          } else if (type === 'wrong') {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(170, now);
+            osc.frequency.linearRampToValueAtTime(110, now + 0.25);
+            g.gain.setValueAtTime(0.18, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.27);
+          } else if (type === 'tick') {
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(880, now);
+            g.gain.setValueAtTime(0.09, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            osc.connect(g).connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.045);
+          } else if (type === 'flourish') {
+            [392, 523.25, 659.25, 783.99].forEach((freq, i) => {
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(freq, now + i * 0.055);
+              g.gain.setValueAtTime(0.16, now + i * 0.055);
+              g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.055 + 0.16);
+              osc.connect(g).connect(ctx.destination);
+              osc.start(now + i * 0.055); osc.stop(now + i * 0.055 + 0.17);
+            });
+          }
+        } catch (e) {}
+      }
+
+      // Engine 1: Online Native Japanese TTS Cascade
+      function speakOnline(text, rate, token, onDone, onFail) {
+        const urls = [
+          { label: '線上日語(G)', url: `https://translate.google.com/translate_tts?ie=UTF-8&tl=ja&client=tw-ob&q=${encodeURIComponent(text)}` },
+          { label: '線上日語(Y)', url: `https://dict.youdao.com/dictvoice?le=jap&audio=${encodeURIComponent(text)}` }
+        ];
+
+        let idx = 0;
+        function tryNext() {
+          if (token !== activeToken) return;
+          if (idx >= urls.length) {
+            onFail();
+            return;
+          }
+          const item = urls[idx++];
+          let started = false;
+          clearTimeout(currentWatchdog);
+
+          audioEl.onplaying = () => {
+            if (token !== activeToken) return;
+            started = true;
+            clearTimeout(currentWatchdog);
+            updateStatus(`🔊 播放中 [${item.label}]`, true);
+          };
+          audioEl.onended = () => {
+            if (token !== activeToken) return;
+            clearTimeout(currentWatchdog);
+            updateStatus(`準備就緒 (系統日語: ${jpVoices.length}個)`, false);
+            if (onDone) onDone();
+          };
+          audioEl.onerror = () => {
+            if (token !== activeToken || started) return;
+            clearTimeout(currentWatchdog);
+            tryNext();
+          };
+
+          currentWatchdog = setTimeout(() => {
+            if (token !== activeToken || started) return;
+            try { audioEl.pause(); } catch (e) {}
+            tryNext();
+          }, 1500);
+
+          try {
+            audioEl.src = item.url;
+            audioEl.playbackRate = rate;
+            const p = audioEl.play();
+            if (p && typeof p.catch === 'function') {
+              p.catch(() => {
+                if (token !== activeToken || started) return;
+                clearTimeout(currentWatchdog);
+                tryNext();
+              });
+            }
+          } catch (e) {
+            clearTimeout(currentWatchdog);
+            tryNext();
+          }
+        }
+        tryNext();
+      }
+
+      // Engine 2: Bug-Fixed Web Speech API
+      function speakWebSpeech(text, rate, token, onDone, onFail) {
+        if (!('speechSynthesis' in window)) {
+          onFail();
+          return;
+        }
+        const synth = window.speechSynthesis;
+        const needCancel = synth.speaking || synth.pending;
+        if (needCancel) {
+          try { synth.cancel(); } catch (e) {}
+        }
+
+        setTimeout(() => {
+          if (token !== activeToken) return;
+          try { synth.resume(); } catch (e) {}
+
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'ja-JP';
+          utter.rate = rate;
+          if (jpVoices.length > 0) utter.voice = jpVoices[0];
+
+          // Prevent GC cutoff
+          window.__utteranceStore.push(utter);
+          if (window.__utteranceStore.length > 10) window.__utteranceStore.shift();
+
+          let started = false;
+          clearTimeout(currentWatchdog);
+
+          utter.onstart = () => {
+            if (token !== activeToken) return;
+            started = true;
+            clearTimeout(currentWatchdog);
+            const vName = utter.voice ? utter.voice.name.slice(0, 14) : 'ja-JP';
+            updateStatus(`🔊 播放中 [系統語音: ${vName}]`, true);
+          };
+          utter.onend = () => {
+            if (token !== activeToken) return;
+            clearTimeout(currentWatchdog);
+            updateStatus(`準備就緒 (系統日語: ${jpVoices.length}個)`, false);
+            if (onDone) onDone();
+          };
+          utter.onerror = () => {
+            if (token !== activeToken) return;
+            clearTimeout(currentWatchdog);
+            onFail();
+          };
+
+          currentWatchdog = setTimeout(() => {
+            if (token !== activeToken || started) return;
+            onFail();
+          }, 1600);
+
+          try {
+            synth.speak(utter);
+          } catch (e) {
+            clearTimeout(currentWatchdog);
+            onFail();
+          }
+        }, needCancel ? 60 : 10);
+      }
+
+      // Fix ambiguous Kanji/English readings for Japanese TTS engines
+      const TTS_PRONUNCIATION_FIXES = [
+        [/とりあえず生で/g, 'とりあえず、なまで'],
+        [/生で/g, 'なまで'],
+        [/生ビール/g, 'なまびーる'],
+        [/温め/g, 'あたため'],
+        [/降ります/g, 'おります'],
+        [/袋/g, 'ふくろ'],
+        [/お会計/g, 'おかいけい'],
+        [/二人/g, 'ふたり'],
+        [/一人/g, 'ひとり'],
+        [/ICカード/g, 'アイシーカード'],
+        [/Mサイズ/g, 'エムサイズ']
+      ];
+
+      function normalizeForTTS(str) {
+        let out = String(str || '').split('／')[0].trim();
+        for (const [pattern, replacement] of TTS_PRONUNCIATION_FIXES) {
+          out = out.replace(pattern, replacement);
+        }
+        return out;
+      }
+
+      function speak(text, opts = {}) {
+        unlock();
+        const cleanText = normalizeForTTS(text);
+        if (!cleanText) return;
+
+        stopAll();
+        const token = ++activeToken;
+        const rate = opts.rate || playbackRate;
+        const onEnd = opts.onEnd || null;
+
+        const handleAllFailed = () => {
+          if (token !== activeToken) return;
+          updateStatus('⚠️ 請檢查裝置音量或切換引擎', false);
+          showToast('🔇 無法播放語音：請確認裝置未靜音，或切換頂部發聲引擎！');
+          if (onEnd) setTimeout(onEnd, 900);
+        };
+
+        if (engineMode === 'webspeech') {
+          speakWebSpeech(cleanText, rate, token, onEnd, () => {
+            speakOnline(cleanText, rate, token, onEnd, handleAllFailed);
+          });
+        } else if (engineMode === 'online') {
+          speakOnline(cleanText, rate, token, onEnd, () => {
+            speakWebSpeech(cleanText, rate, token, onEnd, handleAllFailed);
+          });
+        } else {
+          // Auto: Online primary -> WebSpeech fallback
+          speakOnline(cleanText, rate, token, onEnd, () => {
+            speakWebSpeech(cleanText, rate, token, onEnd, handleAllFailed);
+          });
+        }
+      }
+
+      return {
+        speak,
+        stopAll,
+        playSFX,
+        setEngine(m) { engineMode = m; },
+        setRate(r) { playbackRate = parseFloat(r) || 1.0; },
+        setSFX(v) { sfxEnabled = !!v; },
+        getRate() { return playbackRate; }
+      };
+    })();
+
+    // =========================================================================
+    // 5. STATE & LOCAL PERSISTENCE (localStorage auto-save + Backup/Restore)
+    // =========================================================================
+    const STORAGE_KEY = 'jojo_jp_progress_v1';
+    const DEFAULT_STATE = {
+      xp: 0,
+      combo: 0,
+      mastered: [],
+      phraseCounts: {},
+      masteredKana: [],
+      kanaBestScore: 0,
+      scenarioRecords: {},
+      drillRecords: { blindBestScore: 0, shadowMaxCombo: 0 },
+      prefs: { engineMode: 'auto', playbackRate: 1.0, sfxEnabled: true, hideRomaji: false },
+      hideRomaji: false,
+      stats: { listening: 25, chunks: 25, kana: 20, scenarios: 20, shadowing: 20, noRomaji: 20 }
+    };
+
+    const isPlainObject = v => !!v && typeof v === 'object' && !Array.isArray(v);
+    const numOr = (v, fallback, min = 0, max = Infinity) =>
+      (typeof v === 'number' && Number.isFinite(v)) ? Math.min(max, Math.max(min, v)) : fallback;
+    const strArray = v => Array.isArray(v) ? v.filter(x => typeof x === 'string') : [];
+    const numRecord = v => {
+      if (!isPlainObject(v)) return {};
+      const out = {};
+      for (const [k, val] of Object.entries(v)) {
+        if (typeof val === 'number' && Number.isFinite(val)) out[k] = val;
+        else if (isPlainObject(val)) out[k] = val;
+      }
+      return out;
+    };
+
+    // Merge any saved/imported object onto defaults, sanitising every field.
+    function normalizeState(raw) {
+      const d = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      if (!isPlainObject(raw)) return d;
+      const prefs = isPlainObject(raw.prefs) ? raw.prefs : {};
+      const stats = isPlainObject(raw.stats) ? raw.stats : {};
+      const drills = isPlainObject(raw.drillRecords) ? raw.drillRecords : {};
+      return {
+        xp: numOr(raw.xp, d.xp),
+        combo: numOr(raw.combo, d.combo),
+        mastered: strArray(raw.mastered),
+        phraseCounts: numRecord(raw.phraseCounts),
+        masteredKana: strArray(raw.masteredKana),
+        kanaBestScore: numOr(raw.kanaBestScore, d.kanaBestScore),
+        scenarioRecords: numRecord(raw.scenarioRecords),
+        drillRecords: {
+          blindBestScore: numOr(drills.blindBestScore, 0),
+          shadowMaxCombo: numOr(drills.shadowMaxCombo, 0)
+        },
+        prefs: {
+          engineMode: ['auto', 'online', 'webspeech'].includes(prefs.engineMode) ? prefs.engineMode : 'auto',
+          playbackRate: [0.75, 1.0, 1.2].includes(Number(prefs.playbackRate)) ? Number(prefs.playbackRate) : 1.0,
+          sfxEnabled: prefs.sfxEnabled !== false,
+          hideRomaji: !!prefs.hideRomaji
+        },
+        hideRomaji: !!(raw.hideRomaji ?? prefs.hideRomaji),
+        stats: Object.fromEntries(Object.keys(d.stats).map(k => [k, numOr(stats[k], d.stats[k], 0, 100)]))
+      };
+    }
+
+    function updateSaveBadge(status) {
+      const el = document.getElementById('local-save-badge');
+      if (!el) return;
+      el.classList.remove('syncing', 'offline');
+      if (status === 'saving') {
+        el.classList.add('syncing');
+        el.textContent = '💾 SAVING...';
+      } else if (status === 'error') {
+        el.classList.add('offline');
+        el.textContent = '⚠️ SAVE FAILED';
+      } else {
+        const timeStr = new Date().toLocaleTimeString('zh-Hant', { hour: '2-digit', minute: '2-digit' });
+        el.textContent = `💾 SAVED LOCALLY (${timeStr})`;
+      }
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return normalizeState(null);
+        return normalizeState(JSON.parse(raw));
+      } catch (err) {
+        console.warn('Saved progress could not be read; starting fresh.', err);
+        return normalizeState(null);
+      }
+    }
+
+    let state = loadLocalState();
+    let saveDebounceTimer = null;
+
+    function writeLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateSaveBadge('saved');
+        return true;
+      } catch (err) {
+        console.warn('Local save failed.', err);
+        updateSaveBadge('error');
+        return false;
+      }
+    }
+
+    function saveState(immediate = false) {
+      updateHQ();
+      clearTimeout(saveDebounceTimer);
+      if (immediate) {
+        writeLocalState();
+      } else {
+        updateSaveBadge('saving');
+        saveDebounceTimer = setTimeout(writeLocalState, 300);
+      }
+    }
+
+    // Flush pending progress when the app is backgrounded or closed.
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') writeLocalState();
+    });
+    window.addEventListener('pagehide', writeLocalState);
+
+    // ---- Backup / Restore: compact unicode-safe Base64 save code + .json ----
+    const SAVE_CODE_PREFIX = 'JOJOJP1.';
+    const KNOWN_STATE_KEYS = Object.keys(DEFAULT_STATE);
+
+    function validateStateCandidate(candidate) {
+      if (!isPlainObject(candidate)) throw new Error('存檔格式唔啱：搵唔到進度資料。');
+      if (!KNOWN_STATE_KEYS.some(k => k in candidate)) throw new Error('存檔格式唔啱：唔係 JoJo JP Agent 嘅存檔。');
+      for (const k of ['xp', 'combo', 'kanaBestScore']) {
+        if (k in candidate && !(typeof candidate[k] === 'number' && Number.isFinite(candidate[k]) && candidate[k] >= 0)) {
+          throw new Error(`存檔損壞：${k} 唔係有效數字。`);
+        }
+      }
+      for (const k of ['mastered', 'masteredKana']) {
+        if (k in candidate && !Array.isArray(candidate[k])) throw new Error(`存檔損壞：${k} 唔係清單。`);
+      }
+      for (const k of ['phraseCounts', 'scenarioRecords', 'drillRecords', 'prefs', 'stats']) {
+        if (k in candidate && !isPlainObject(candidate[k])) throw new Error(`存檔損壞：${k} 格式唔啱。`);
+      }
+      return normalizeState(candidate);
+    }
+
+    function buildBackupEnvelope() {
+      return { app: 'jojo-jp-agent', version: 1, exportedAt: new Date().toISOString(), state };
+    }
+
+    function encodeSaveCode() {
+      const bytes = new TextEncoder().encode(JSON.stringify(buildBackupEnvelope()));
+      let bin = '';
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return SAVE_CODE_PREFIX + btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeSaveCode(text) {
+      const trimmed = String(text || '').trim();
+      if (!trimmed) throw new Error('請先貼上 Save Code。');
+      let parsed;
+      if (trimmed.startsWith('{')) {
+        try { parsed = JSON.parse(trimmed); } catch { throw new Error('JSON 格式唔啱，貼上嘅內容可能唔完整。'); }
+      } else {
+        const body = trimmed.startsWith(SAVE_CODE_PREFIX) ? trimmed.slice(SAVE_CODE_PREFIX.length) : trimmed;
+        let json;
+        try {
+          const b64 = body.replace(/-/g, '+').replace(/_/g, '/');
+          const bin = atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4));
+          json = new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0)));
+        } catch { throw new Error('Save Code 解碼失敗，可能複製漏咗字元。'); }
+        try { parsed = JSON.parse(json); } catch { throw new Error('Save Code 內容損壞，無法還原。'); }
+      }
+      if (isPlainObject(parsed) && 'state' in parsed) {
+        if (parsed.app !== 'jojo-jp-agent') throw new Error('呢個備份唔係 JoJo JP Agent 嘅存檔。');
+        if (parsed.version !== 1) throw new Error(`唔支援嘅存檔版本：${parsed.version}`);
+        return validateStateCandidate(parsed.state);
+      }
+      return validateStateCandidate(parsed);
+    }
+
+    function applyRestoredState(restored) {
+      state = restored;
+      refreshAllUI();
+      saveState(true);
+    }
+
+    function wireBackupModal() {
+      const modalEl = document.getElementById('backup-modal');
+      const codeEl = document.getElementById('backup-code');
+      const msgEl = document.getElementById('backup-msg');
+      if (!modalEl || !codeEl || !msgEl) return;
+      const setMsg = (text, ok) => {
+        msgEl.textContent = text;
+        msgEl.className = 'backup-msg ' + (ok ? 'ok' : 'error');
+      };
+      document.getElementById('btn-backup-open').addEventListener('click', () => {
+        JoJoAudioEngine.playSFX('click');
+        codeEl.value = encodeSaveCode();
+        setMsg('呢個就係你而家嘅 Save Code，複製保存好。', true);
+        modalEl.classList.add('open');
+      });
+      document.getElementById('btn-backup-close').addEventListener('click', () => modalEl.classList.remove('open'));
+      modalEl.addEventListener('click', e => { if (e.target === modalEl) modalEl.classList.remove('open'); });
+      document.getElementById('btn-backup-generate').addEventListener('click', () => {
+        codeEl.value = encodeSaveCode();
+        setMsg('已產生最新 Save Code。', true);
+      });
+      document.getElementById('btn-backup-copy').addEventListener('click', async () => {
+        if (!codeEl.value.trim()) codeEl.value = encodeSaveCode();
+        try {
+          await navigator.clipboard.writeText(codeEl.value);
+          setMsg('✅ Save Code 已複製。', true);
+        } catch {
+          codeEl.select();
+          setMsg('自動複製唔到，請長按上面文字手動複製。', false);
+        }
+      });
+      document.getElementById('btn-backup-download').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(buildBackupEnvelope(), null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'jojo-jp-agent-backup.json';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setMsg('✅ 已下載 jojo-jp-agent-backup.json。', true);
+      });
+      document.getElementById('btn-backup-restore-code').addEventListener('click', () => {
+        try {
+          applyRestoredState(decodeSaveCode(codeEl.value));
+          JoJoAudioEngine.playSFX('win');
+          setMsg('✅ 還原成功！進度已更新並儲存喺呢部裝置。', true);
+          showToast('💾 特工檔案還原成功！');
+        } catch (err) {
+          setMsg('❌ ' + err.message, false);
+        }
+      });
+      const fileEl = document.getElementById('backup-file');
+      document.getElementById('btn-backup-upload-btn').addEventListener('click', () => fileEl.click());
+      fileEl.addEventListener('change', async () => {
+        const file = fileEl.files && fileEl.files[0];
+        fileEl.value = '';
+        if (!file) return;
+        try {
+          applyRestoredState(decodeSaveCode(await file.text()));
+          JoJoAudioEngine.playSFX('win');
+          setMsg('✅ 還原成功！進度已更新並儲存喺呢部裝置。', true);
+          showToast('💾 特工檔案還原成功！');
+        } catch (err) {
+          setMsg('❌ ' + err.message, false);
+        }
+      });
+    }
+
+    // ---- Service worker (relative path; skipped on file:// or unsupported) ----
+    function registerServiceWorker() {
+      if (!('serviceWorker' in navigator)) return;
+      if (!/^https?:$/.test(window.location.protocol)) return;
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.warn('Service worker registration failed.', err);
+        });
+      });
+    }
+
+    function applyPrefsToUI() {
+      const p = state.prefs || DEFAULT_STATE.prefs;
+      state.hideRomaji = !!p.hideRomaji;
+      JoJoAudioEngine.setEngine(p.engineMode || 'auto');
+      JoJoAudioEngine.setRate(p.playbackRate || 1.0);
+      JoJoAudioEngine.setSFX(p.sfxEnabled !== false);
+
+      const engSel = document.getElementById('audio-engine-select');
+      const spdSel = document.getElementById('audio-speed-select');
+      const sfxBtn = document.getElementById('btn-sfx-toggle');
+      if (engSel) engSel.value = p.engineMode || 'auto';
+      if (spdSel) spdSel.value = String(p.playbackRate || 1.0);
+      if (sfxBtn) {
+        const on = p.sfxEnabled !== false;
+        sfxBtn.classList.toggle('on', on);
+        sfxBtn.textContent = `漫畫音效: ${on ? 'ON' : 'OFF'}`;
+      }
+      applyRomajiState();
+    }
+
+    function refreshAllUI() {
+      applyPrefsToUI();
+      updateHQ();
+      renderPhrases();
+      renderKanaChart();
+      updateKanaDetailMasterBtn();
+      renderMissionList();
+      const kbBest = document.getElementById('kb-best-badge');
+      if (kbBest) kbBest.textContent = `🏆 個人紀錄: ${state.kanaBestScore || 0} 題`;
+      const blBest = document.getElementById('blind-best-badge');
+      if (blBest) blBest.textContent = `🏆 最高分: ${(state.drillRecords && state.drillRecords.blindBestScore) || 0}`;
+      const gtBest = document.getElementById('gt-best-badge');
+      if (gtBest) gtBest.textContent = `🔥 最高連擊: ${(state.drillRecords && state.drillRecords.shadowMaxCombo) || 0}`;
+    }
+
+    function addXP(xp, statKey, delta) {
+      state.xp += xp;
+      state.combo += 1;
+      if (statKey && state.stats[statKey] !== undefined) {
+        state.stats[statKey] = Math.min(100, state.stats[statKey] + (delta || 5));
+      }
+      if (state.hideRomaji) {
+        state.stats.noRomaji = Math.min(100, state.stats.noRomaji + 3);
+      }
+      saveState();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
+    }
+
+    document.getElementById('audio-engine-select').addEventListener('change', e => {
+      JoJoAudioEngine.setEngine(e.target.value);
+      state.prefs.engineMode = e.target.value;
+      JoJoAudioEngine.playSFX('click');
+      saveState();
+      showToast('🔧 已切換並保存發聲引擎');
+    });
+    document.getElementById('audio-speed-select').addEventListener('change', e => {
+      JoJoAudioEngine.setRate(e.target.value);
+      state.prefs.playbackRate = parseFloat(e.target.value) || 1.0;
+      JoJoAudioEngine.playSFX('click');
+      saveState();
+      showToast(`🔊 語速已設為 ${e.target.value}x`);
+    });
+    document.getElementById('btn-sfx-toggle').addEventListener('click', function() {
+      const isOn = !this.classList.contains('on');
+      this.classList.toggle('on', isOn);
+      this.textContent = `漫畫音效: ${isOn ? 'ON' : 'OFF'}`;
+      JoJoAudioEngine.setSFX(isOn);
+      state.prefs.sfxEnabled = isOn;
+      saveState();
+      if (isOn) JoJoAudioEngine.playSFX('click');
+    });
+
+    function applyRomajiState() {
+      document.body.classList.toggle('hide-romaji', state.hideRomaji);
+      const btn = document.getElementById('btn-romaji-toggle');
+      btn.classList.toggle('magenta-on', state.hideRomaji);
+      btn.textContent = `去羅馬音模式: ${state.hideRomaji ? '開 (CIA脫敏)' : '關'}`;
+    }
+    document.getElementById('btn-romaji-toggle').addEventListener('click', () => {
+      state.hideRomaji = !state.hideRomaji;
+      state.prefs.hideRomaji = state.hideRomaji;
+      JoJoAudioEngine.playSFX('dododo');
+      applyRomajiState();
+      saveState();
+    });
+
+    function switchTab(tabId) {
+      JoJoAudioEngine.playSFX('dododo');
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-tab').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+    // =========================================================================
+    // 7. HQ STAND RADAR
+    // =========================================================================
+    function scoreToRank(v) { return v >= 90 ? 'S' : v >= 75 ? 'A' : v >= 60 ? 'B' : v >= 40 ? 'C' : v >= 25 ? 'D' : 'E'; }
+    function updateHQ() {
+      document.getElementById('hdr-xp').textContent = `XP: ${state.xp}`;
+      document.getElementById('hdr-combo').textContent = `連擊: ${state.combo}🔥`;
+      const chunkCalc = Math.min(100, 20 + Math.round((state.mastered.length / PHRASES.length) * 80));
+      state.stats.chunks = Math.max(state.stats.chunks, chunkCalc);
+
+      const dims = [
+        { key: 'listening', label: '聽力反應', angle: -90 },
+        { key: 'chunks', label: '語塊掌握', angle: -30 },
+        { key: 'kana', label: '五十音速度', angle: 30 },
+        { key: 'scenarios', label: '實戰場面', angle: 90 },
+        { key: 'shadowing', label: '影子跟讀', angle: 150 },
+        { key: 'noRomaji', label: '去羅馬音耐力', angle: 210 }
+      ];
+      let sum = 0;
+      const pts = dims.map(d => {
+        const v = state.stats[d.key] || 20;
+        sum += v;
+        const r = (v / 100) * 100;
+        const rad = (d.angle * Math.PI) / 180;
+        return `${(150 + r * Math.cos(rad)).toFixed(1)},${(130 + r * Math.sin(rad)).toFixed(1)}`;
+      });
+      document.getElementById('radar-poly').setAttribute('points', pts.join(' '));
+      document.getElementById('hq-rank-overall').textContent = 'RANK ' + scoreToRank(sum / 6);
+
+      document.getElementById('hq-stat-bars').innerHTML = dims.map(d => {
+        const v = state.stats[d.key];
+        return `<div class="stat-bar-item"><div class="stat-bar-head"><span>${d.label}</span><span class="rank-badge">${scoreToRank(v)}</span></div><div class="bar-track"><div class="bar-fill" style="width:${v}%"></div></div></div>`;
+      }).join('');
+    }
+
+    document.getElementById('btn-go-drills').addEventListener('click', () => switchTab('drills'));
+    document.getElementById('btn-go-scenarios').addEventListener('click', () => switchTab('scenarios'));
+    const modal = document.getElementById('confirm-modal');
+    document.getElementById('btn-reset-open').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('modal-cancel').addEventListener('click', () => modal.classList.remove('open'));
+    document.getElementById('modal-confirm').addEventListener('click', () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      refreshAllUI();
+      saveState(true);
+      modal.classList.remove('open');
+      showToast('🔄 特工檔案與本機進度已重置！');
+    });
+
+    // =========================================================================
+    // 8. PHRASEBOOK & CIA SLOT-SUBSTITUTION LAB
+    // =========================================================================
+    let activeFrameIdx = 0, activeSlotIdx = 0, activeCat = 'all';
+
+    function renderSlotLab(autoSpeak) {
+      const frame = SLOT_FRAMES[activeFrameIdx];
+      const slot = frame.slots[activeSlotIdx];
+      document.getElementById('slot-frame-tabs').innerHTML = SLOT_FRAMES.map((f, i) => `
+        <button class="frame-tab ${i === activeFrameIdx ? 'active' : ''}" data-fi="${i}">${f.label}</button>
+      `).join('');
+      document.getElementById('slot-word-chips').innerHTML = frame.slots.map((s, i) => `
+        <button class="slot-chip ${i === activeSlotIdx ? 'selected' : ''}" data-si="${i}">${s.jp} (${s.zh})</button>
+      `).join('');
+
+      document.querySelectorAll('#slot-frame-tabs button').forEach(b => b.addEventListener('click', () => {
+        activeFrameIdx = Number(b.dataset.fi);
+        activeSlotIdx = 0;
+        JoJoAudioEngine.playSFX('click');
+        renderSlotLab(true);
+      }));
+      document.querySelectorAll('#slot-word-chips button').forEach(b => b.addEventListener('click', () => {
+        activeSlotIdx = Number(b.dataset.si);
+        JoJoAudioEngine.playSFX('click');
+        renderSlotLab(true);
+      }));
+
+      const fullJp = slot.jp + frame.suffixJp;
+      document.getElementById('slot-out-jp').textContent = fullJp;
+      document.getElementById('slot-out-romaji').textContent = slot.romaji + frame.suffixRomaji;
+      document.getElementById('slot-out-zh').textContent = frame.zhTemplate.replace('{zh}', slot.zh);
+
+      if (autoSpeak) {
+        JoJoAudioEngine.speak(fullJp);
+        addXP(5, 'chunks', 2);
+      }
+    }
+    document.getElementById('slot-speak-btn').addEventListener('click', () => {
+      const f = SLOT_FRAMES[activeFrameIdx];
+      JoJoAudioEngine.speak(f.slots[activeSlotIdx].jp + f.suffixJp);
+    });
+
+    function renderCatPills() {
+      const wrap = document.getElementById('phrase-cat-pills');
+      wrap.innerHTML = CATEGORIES.map(c => `<button class="cat-pill ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">${c.label}</button>`).join('');
+      wrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        activeCat = b.dataset.cat;
+        JoJoAudioEngine.playSFX('click');
+        renderCatPills();
+        renderPhrases();
+      }));
+    }
+
+    function renderPhrases() {
+      const list = activeCat === 'all' ? PHRASES : PHRASES.filter(p => p.cat === activeCat);
+      document.getElementById('phrases-grid').innerHTML = list.map(p => {
+        const done = state.mastered.includes(p.id);
+        return `
+          <div class="phrase-card ${done ? 'mastered' : ''}">
+            <div>
+              <div class="phrase-jp">${p.jp}</div>
+              <div class="phrase-furi">${p.furi}</div>
+              <div class="phrase-romaji romaji-text">${p.romaji}</div>
+              <div class="phrase-meaning">${p.zh}</div>
+            </div>
+            <div class="tactical-tip"><strong>🕵️ 當地用法：</strong>${p.tip}</div>
+            <div class="shadow-indicator" id="sh-${p.id}">🎧 準備跟讀...</div>
+            <div class="phrase-actions">
+              <button class="mini-btn play" onclick="playPhrase('${p.id}', null)">🔊 播放</button>
+              <button class="mini-btn slow" onclick="playPhrase('${p.id}', 0.75)">🐢 0.75x慢速</button>
+              <button class="mini-btn shadow" onclick="runShadowLoop('${p.id}')">🔁 3x 影子跟讀</button>
+              <button class="mini-btn done ${done ? 'active' : ''}" onclick="toggleMastered('${p.id}')">${done ? '✅ 已掌握' : '⬜ 掌握'}</button>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    window.playPhrase = (id, rate) => {
+      const p = PHRASES.find(x => x.id === id);
+      if (p) {
+        JoJoAudioEngine.speak(p.jp, rate ? { rate } : {});
+        state.phraseCounts[id] = (state.phraseCounts[id] || 0) + 1;
+        saveState();
+      }
+    };
+    window.runShadowLoop = id => {
+      const p = PHRASES.find(x => x.id === id);
+      const ind = document.getElementById('sh-' + id);
+      if (!p || !ind) return;
+      ind.classList.add('active');
+      let round = 1;
+      function step() {
+        if (round > 3) {
+          ind.textContent = '✨ 3x 影子跟讀完成！(+15 XP)';
+          JoJoAudioEngine.playSFX('win');
+          state.phraseCounts[id] = (state.phraseCounts[id] || 0) + 3;
+          addXP(15, 'shadowing', 5);
+          setTimeout(() => ind.classList.remove('active'), 1800);
+          return;
+        }
+        ind.textContent = `🎧 第 ${round}/3 輪：聽 Listen...`;
+        JoJoAudioEngine.speak(p.jp, {
+          onEnd: () => {
+            ind.textContent = `🗣️ 第 ${round}/3 輪：大聲跟讀 Shadow!`;
+            setTimeout(() => { round++; step(); }, 1500);
+          }
+        });
+      }
+      step();
+    };
+    window.toggleMastered = id => {
+      if (state.mastered.includes(id)) state.mastered = state.mastered.filter(x => x !== id);
+      else { state.mastered.push(id); JoJoAudioEngine.playSFX('win'); addXP(10, 'chunks', 3); }
+      saveState();
+      renderPhrases();
+    };
+
+    // =========================================================================
+    // 9. INTERACTIVE KANA CHART & 30s KANA BLITZ
+    // =========================================================================
+    let kanaScript = 'hiragana', kanaGroup = 'seion', selectedKana = KANA_SEION[0];
+
+    function renderKanaChart() {
+      const data = kanaGroup === 'seion' ? KANA_SEION : (kanaGroup === 'dakuten' ? KANA_DAKUTEN : KANA_YOON);
+      const cls = kanaGroup === 'yoon' ? 'kana-grid-3' : 'kana-grid-5';
+      const wrap = document.getElementById('kana-grid-wrap');
+      const mKana = state.masteredKana || [];
+      wrap.innerHTML = `<div class="${cls}">${data.map((item, idx) => {
+        if (!item) return `<div class="kana-tile empty"></div>`;
+        const disp = kanaScript === 'hiragana' ? item.h : (kanaScript === 'katakana' ? item.k : `${item.h} / ${item.k}`);
+        const isDone = mKana.includes(item.h);
+        return `<div class="kana-tile ${isDone ? 'mastered-kana' : ''}" data-idx="${idx}"><div class="${kanaScript === 'pair' ? 'kana-pair' : 'kana-main'}">${disp}</div><div class="kana-romaji">${item.r}${isDone ? ' ✓' : ''}</div></div>`;
+      }).join('')}</div>`;
+
+      wrap.querySelectorAll('.kana-tile:not(.empty)').forEach(tile => {
+        tile.addEventListener('click', () => {
+          const item = data[Number(tile.dataset.idx)];
+          selectedKana = item;
+          tile.classList.add('pop');
+          setTimeout(() => tile.classList.remove('pop'), 240);
+          JoJoAudioEngine.speak(item.h, { rate: 0.95 });
+          document.getElementById('kd-char').textContent = `${item.h} / ${item.k}`;
+          document.getElementById('kd-romaji').textContent = item.r;
+          document.getElementById('kd-hook').textContent = `記憶點：${item.hook}`;
+          document.getElementById('kd-word').textContent = `${item.word} (${item.wordZh})`;
+          updateKanaDetailMasterBtn();
+        });
+      });
+    }
+
+    function updateKanaDetailMasterBtn() {
+      const btn = document.getElementById('kd-master-btn');
+      if (!btn || !selectedKana) return;
+      const done = (state.masteredKana || []).includes(selectedKana.h);
+      btn.textContent = done ? '✅ 已掌握假名' : '⬜ 標記掌握';
+      btn.style.background = done ? '#dcfce7' : '#FFFDF5';
+    }
+    document.getElementById('kd-master-btn').addEventListener('click', () => {
+      if (!selectedKana) return;
+      state.masteredKana = state.masteredKana || [];
+      if (state.masteredKana.includes(selectedKana.h)) {
+        state.masteredKana = state.masteredKana.filter(x => x !== selectedKana.h);
+      } else {
+        state.masteredKana.push(selectedKana.h);
+        JoJoAudioEngine.playSFX('win');
+        addXP(5, 'kana', 2);
+      }
+      updateKanaDetailMasterBtn();
+      renderKanaChart();
+      saveState();
+    });
+
+    document.querySelectorAll('.kana-script-btn').forEach(b => b.addEventListener('click', () => {
+      kanaScript = b.dataset.script;
+      JoJoAudioEngine.playSFX('click');
+      document.querySelectorAll('.kana-script-btn').forEach(x => x.classList.toggle('on', x === b));
+      renderKanaChart();
+    }));
+    document.querySelectorAll('.kana-group-btn').forEach(b => b.addEventListener('click', () => {
+      kanaGroup = b.dataset.group;
+      JoJoAudioEngine.playSFX('click');
+      document.querySelectorAll('.kana-group-btn').forEach(x => x.classList.toggle('on', x === b));
+      renderKanaChart();
+    }));
+    document.getElementById('kd-play-kana').addEventListener('click', () => JoJoAudioEngine.speak(selectedKana.h, { rate: 0.95 }));
+    document.getElementById('kd-play-word').addEventListener('click', () => JoJoAudioEngine.speak(selectedKana.word));
+
+    // 30s Kana Blitz
+    let kbScript = 'hiragana', kbTimerInt = null, kbTime = 30, kbScore = 0, kbCombo = 0, kbCur = null;
+    const BASIC_KANA = KANA_SEION.filter(Boolean);
+
+    document.getElementById('btn-open-blitz').addEventListener('click', () => {
+      JoJoAudioEngine.playSFX('dododo');
+      document.getElementById('kana-grid-wrap').classList.add('hidden');
+      document.getElementById('kana-detail-banner').classList.add('hidden');
+      document.getElementById('kana-blitz-panel').classList.remove('hidden');
+    });
+    document.getElementById('btn-close-blitz').addEventListener('click', () => {
+      clearInterval(kbTimerInt);
+      document.getElementById('kana-blitz-panel').classList.add('hidden');
+      document.getElementById('kana-grid-wrap').classList.remove('hidden');
+      document.getElementById('kana-detail-banner').classList.remove('hidden');
+    });
+    document.querySelectorAll('.kb-script').forEach(b => b.addEventListener('click', () => {
+      kbScript = b.dataset.s;
+      document.querySelectorAll('.kb-script').forEach(x => x.classList.toggle('on', x === b));
+    }));
+
+    function startKanaBlitz() {
+      clearInterval(kbTimerInt);
+      kbTime = 30; kbScore = 0; kbCombo = 0;
+      document.getElementById('kb-timer').textContent = kbTime;
+      document.getElementById('kb-score').textContent = kbScore;
+      document.getElementById('kb-combo').textContent = 'ORA! x0';
+      document.getElementById('kb-result').classList.add('hidden');
+      document.getElementById('kb-arena').classList.remove('hidden');
+      nextBlitzQ();
+      kbTimerInt = setInterval(() => {
+        kbTime--;
+        document.getElementById('kb-timer').textContent = kbTime;
+        if (kbTime <= 5 && kbTime > 0) JoJoAudioEngine.playSFX('tick');
+        if (kbTime <= 0) {
+          clearInterval(kbTimerInt);
+          JoJoAudioEngine.playSFX('win');
+          if (kbScore > (state.kanaBestScore || 0)) {
+            state.kanaBestScore = kbScore;
+            const kbBest = document.getElementById('kb-best-badge');
+            if (kbBest) kbBest.textContent = `🏆 個人紀錄: ${kbScore} 題`;
+          }
+          document.getElementById('kb-arena').classList.add('hidden');
+          document.getElementById('kb-result').classList.remove('hidden');
+          document.getElementById('kb-result-text').textContent = `30秒極速解碼 ${kbScore} 題！個人最高：${state.kanaBestScore} 題！獲得 +${kbScore * 5} XP！`;
+          addXP(kbScore * 5, 'kana', Math.min(20, kbScore * 2));
+        }
+      }, 1000);
+    }
+    function nextBlitzQ() {
+      kbCur = BASIC_KANA[Math.floor(Math.random() * BASIC_KANA.length)];
+      const useK = kbScript === 'katakana' || (kbScript === 'mixed' && Math.random() > 0.5);
+      document.getElementById('kb-prompt').textContent = useK ? kbCur.k : kbCur.h;
+      JoJoAudioEngine.speak(kbCur.h, { rate: 1.0 });
+
+      const opts = [kbCur];
+      while (opts.length < 4) {
+        const c = BASIC_KANA[Math.floor(Math.random() * BASIC_KANA.length)];
+        if (!opts.includes(c)) opts.push(c);
+      }
+      opts.sort(() => Math.random() - 0.5);
+      const wrap = document.getElementById('kb-choices');
+      wrap.innerHTML = opts.map(o => `<button class="jojo-btn btn-white" style="font-size:1.25rem; padding:14px;" data-r="${o.r}">${o.r}</button>`).join('');
+      wrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+        if (b.dataset.r === kbCur.r) {
+          kbScore++; kbCombo++;
+          JoJoAudioEngine.playSFX('click');
+          document.getElementById('kb-score').textContent = kbScore;
+          document.getElementById('kb-combo').textContent = `ORA! x${kbCombo}`;
+          nextBlitzQ();
+        } else {
+          kbCombo = 0;
+          JoJoAudioEngine.playSFX('wrong');
+          document.getElementById('kb-combo').textContent = 'ORA! x0';
+          b.style.background = '#fee2e2';
+        }
+      }));
+    }
+    document.getElementById('kb-prompt').addEventListener('click', () => { if (kbCur) JoJoAudioEngine.speak(kbCur.h, { rate: 1.0 }); });
+    document.getElementById('kb-start-btn').addEventListener('click', startKanaBlitz);
+    document.getElementById('kb-retry-btn').addEventListener('click', startKanaBlitz);
+
+    // =========================================================================
+    // 10. 5 INTERACTIVE SCENARIOS + CIA HIGH-PRESSURE MODE
+    // =========================================================================
+    let stressMode = false, activeMission = null, msStep = 0, stressInt = null, lastTickSec = 8;
+
+    document.getElementById('btn-stress-toggle').addEventListener('click', function() {
+      stressMode = !stressMode;
+      this.classList.toggle('magenta-on', stressMode);
+      this.textContent = `🔥 CIA 高壓特工模式 (8秒倒數＋自動隱藏羅馬音): ${stressMode ? '開' : '關'}`;
+      JoJoAudioEngine.playSFX('dododo');
+    });
+
+    function renderMissionList() {
+      const recs = state.scenarioRecords || {};
+      document.getElementById('mission-list').innerHTML = MISSIONS.map(m => {
+        const rec = recs[m.id];
+        const badge = rec && rec.completed
+          ? `<span style="background:#16a34a; color:#FFF; padding:2px 7px; border-radius:4px; font-size:0.74rem; font-weight:900; margin-left:6px;">✅ 已通關${rec.highPressure ? ' 🔥高壓' : ''}</span>`
+          : '';
+        return `
+        <div class="manga-panel" style="padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
+          <div>
+            <div>
+              <span style="background:#000; color:var(--jojo-gold); padding:2px 8px; border-radius:4px; font-size:0.78rem; font-weight:900;">${m.loc}</span>
+              ${badge}
+            </div>
+            <h3 style="margin:8px 0 6px; font-size:1.06rem;">${m.title}</h3>
+            <p style="margin:0; font-size:0.84rem; color:#333; line-height:1.45;">${m.desc}</p>
+          </div>
+          <button class="tbc-btn" onclick="startMission('${m.id}')">進入實戰 ➔</button>
+        </div>
+      `;
+      }).join('');
+    }
+
+    window.startMission = id => {
+      activeMission = MISSIONS.find(m => m.id === id);
+      msStep = 0;
+      JoJoAudioEngine.playSFX('dododo');
+      document.getElementById('mission-list').classList.add('hidden');
+      document.getElementById('mission-stage').classList.remove('hidden');
+      renderMissionStep();
+    };
+
+    document.getElementById('ms-back-btn').addEventListener('click', () => {
+      clearInterval(stressInt);
+      document.getElementById('mission-stage').classList.add('hidden');
+      document.getElementById('mission-list').classList.remove('hidden');
+    });
+
+    function renderMissionStep() {
+      clearInterval(stressInt);
+      const step = activeMission.steps[msStep];
+      document.getElementById('ms-title').textContent = `${activeMission.title} (${msStep + 1}/${activeMission.steps.length})`;
+      document.getElementById('ms-npc-role').textContent = step.role;
+      document.getElementById('ms-npc-jp').textContent = step.jp;
+      document.getElementById('ms-npc-romaji').textContent = stressMode ? '' : step.romaji;
+      const zhEl = document.getElementById('ms-npc-zh');
+      zhEl.textContent = step.zh;
+      zhEl.classList.add('hidden');
+      document.getElementById('ms-feedback').classList.add('hidden');
+
+      const bubble = document.getElementById('ms-npc-bubble');
+      bubble.classList.toggle('tension-pulse', stressMode);
+
+      if (!step.jp.startsWith('（')) {
+        JoJoAudioEngine.speak(step.jp, { rate: stressMode ? 1.2 : JoJoAudioEngine.getRate() });
+      }
+
+      const shuffled = [...step.choices].sort(() => Math.random() - 0.5);
+      const wrap = document.getElementById('ms-choices');
+      wrap.innerHTML = shuffled.map((c, i) => `
+        <div class="choice-row">
+          <button class="choice-btn" data-idx="${i}">
+            <div class="jp-text" style="font-size:1.1rem; font-weight:900;">${c.jp}</div>
+            ${stressMode ? '' : `<div class="romaji-text" style="font-size:0.78rem; color:#666; font-family:monospace;">${c.romaji}</div>`}
+          </button>
+          <button class="mini-btn play" style="padding:0 12px;" data-prev="${i}" title="預聽發音">🔊</button>
+        </div>
+      `).join('');
+
+      wrap.querySelectorAll('[data-prev]').forEach(btn => {
+        btn.addEventListener('click', e => {
+          e.stopPropagation();
+          JoJoAudioEngine.speak(shuffled[Number(btn.dataset.prev)].jp);
+        });
+      });
+
+      wrap.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearInterval(stressInt);
+          const chosen = shuffled[Number(btn.dataset.idx)];
+          wrap.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+          btn.classList.add(chosen.ok ? 'correct' : 'wrong');
+          JoJoAudioEngine.playSFX(chosen.ok ? 'win' : 'wrong');
+          setTimeout(() => JoJoAudioEngine.speak(chosen.jp), 180);
+          showMissionFeedback(chosen.ok, chosen.fb);
+        });
+      });
+
+      const sBar = document.getElementById('ms-stress-bar');
+      if (stressMode) {
+        sBar.classList.remove('hidden');
+        let t = 8.0; lastTickSec = 8;
+        document.getElementById('ms-timer-num').textContent = '8.0s';
+        document.getElementById('ms-timer-fill').style.width = '100%';
+        stressInt = setInterval(() => {
+          t = Math.max(0, t - 0.1);
+          document.getElementById('ms-timer-num').textContent = t.toFixed(1) + 's';
+          document.getElementById('ms-timer-fill').style.width = ((t / 8.0) * 100) + '%';
+          if (Math.ceil(t) < lastTickSec && t > 0) {
+            lastTickSec = Math.ceil(t);
+            JoJoAudioEngine.playSFX('tick');
+          }
+          if (t <= 0) {
+            clearInterval(stressInt);
+            JoJoAudioEngine.playSFX('wrong');
+            wrap.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+            showMissionFeedback(false, '⏱️ 時間到！高壓環境下要果斷開口！');
+          }
+        }, 100);
+      } else {
+        sBar.classList.add('hidden');
+      }
+    }
+
+    function showMissionFeedback(ok, text) {
+      const fb = document.getElementById('ms-feedback');
+      fb.classList.remove('hidden');
+      document.getElementById('ms-fb-title').innerHTML = ok
+        ? '<span style="color:#16a34a;">💥 オラァ！完美回應！ (+25 XP)</span>'
+        : '<span style="color:#dc2626;">💢 無駄無駄！中咗陷阱！</span>';
+      document.getElementById('ms-fb-desc').textContent = text;
+      if (ok) {
+        addXP(25, 'scenarios', 8);
+        if (stressMode) addXP(10, 'listening', 6);
+      } else {
+        state.combo = 0; saveState();
+      }
+      document.getElementById('ms-next-btn').textContent = msStep < activeMission.steps.length - 1 ? 'TO BE CONTINUED ➔' : '完成任務・返回列表 ➔';
+    }
+
+    document.getElementById('ms-next-btn').addEventListener('click', () => {
+      if (msStep < activeMission.steps.length - 1) { msStep++; renderMissionStep(); }
+      else {
+        state.scenarioRecords = state.scenarioRecords || {};
+        const prev = state.scenarioRecords[activeMission.id] || {};
+        state.scenarioRecords[activeMission.id] = {
+          completed: true,
+          highPressure: prev.highPressure || stressMode
+        };
+        saveState();
+        renderMissionList();
+        showToast('🏆 場面實戰完成！通關紀錄已儲存！');
+        document.getElementById('mission-stage').classList.add('hidden');
+        document.getElementById('mission-list').classList.remove('hidden');
+      }
+    });
+    document.getElementById('ms-replay-npc').addEventListener('click', () => {
+      if (activeMission) JoJoAudioEngine.speak(activeMission.steps[msStep].jp);
+    });
+    document.getElementById('ms-peek-btn').addEventListener('click', () => {
+      document.getElementById('ms-npc-zh').classList.toggle('hidden');
+    });
+
+    // =========================================================================
+    // 11. CIA AUDIO DRILLS (BLIND COUNTERATTACK & SHADOWING GAUNTLET)
+    // =========================================================================
+    document.querySelectorAll('.drill-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        JoJoAudioEngine.playSFX('click');
+        document.querySelectorAll('.drill-tab-btn').forEach(b => b.classList.toggle('on', b === btn));
+        const isBlind = btn.dataset.mode === 'blind';
+        document.getElementById('drill-blind').classList.toggle('hidden', !isBlind);
+        document.getElementById('drill-gauntlet').classList.toggle('hidden', isBlind);
+      });
+    });
+
+    // Mode A: Blind Audio Counterattack
+    let blRound = 0, blCombo = 1, blScore = 0, blCur = null, blTimerInt = null, blTime = 10;
+    document.getElementById('blind-start-btn').addEventListener('click', () => {
+      blRound = 0; blCombo = 1; blScore = 0;
+      document.getElementById('blind-arena').classList.remove('hidden');
+      nextBlindQ();
+    });
+    function nextBlindQ() {
+      clearInterval(blTimerInt);
+      if (blRound >= 5) {
+        document.getElementById('blind-arena').classList.add('hidden');
+        JoJoAudioEngine.playSFX('win');
+        state.drillRecords = state.drillRecords || { blindBestScore: 0, shadowMaxCombo: 0 };
+        if (blScore > (state.drillRecords.blindBestScore || 0)) {
+          state.drillRecords.blindBestScore = blScore;
+          const blBest = document.getElementById('blind-best-badge');
+          if (blBest) blBest.textContent = `🏆 最高分: ${blScore}`;
+          saveState();
+        }
+        showToast(`🏆 極限盲聽反擊完成！得分 ${blScore}！`);
+        return;
+      }
+      blRound++; blTime = 10;
+      document.getElementById('blind-prog').textContent = `${blRound} / 5`;
+      document.getElementById('blind-combo').textContent = `x${blCombo}`;
+      document.getElementById('blind-timer').textContent = blTime;
+      document.getElementById('blind-redacted').classList.remove('hidden');
+      document.getElementById('blind-reveal').classList.add('hidden');
+
+      blCur = PHRASES[Math.floor(Math.random() * PHRASES.length)];
+      document.getElementById('blind-reveal-jp').textContent = blCur.jp;
+      document.getElementById('blind-reveal-romaji').textContent = blCur.romaji;
+      JoJoAudioEngine.speak(blCur.jp);
+
+      const opts = [blCur];
+      while (opts.length < 4) {
+        const c = PHRASES[Math.floor(Math.random() * PHRASES.length)];
+        if (!opts.includes(c)) opts.push(c);
+      }
+      opts.sort(() => Math.random() - 0.5);
+      const wrap = document.getElementById('blind-choices');
+      wrap.innerHTML = opts.map(o => `<button class="jojo-btn btn-white" style="padding:14px;" data-id="${o.id}">${o.zh}</button>`).join('');
+
+      blTimerInt = setInterval(() => {
+        blTime--;
+        document.getElementById('blind-timer').textContent = blTime;
+        if (blTime <= 3 && blTime > 0) JoJoAudioEngine.playSFX('tick');
+        if (blTime <= 0) {
+          clearInterval(blTimerInt);
+          revealBlind(false);
+        }
+      }, 1000);
+
+      wrap.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          clearInterval(blTimerInt);
+          const ok = btn.dataset.id === blCur.id;
+          btn.style.background = ok ? '#dcfce7' : '#fee2e2';
+          revealBlind(ok);
+        });
+      });
+    }
+    function revealBlind(ok) {
+      document.querySelectorAll('#blind-choices button').forEach(b => b.disabled = true);
+      document.getElementById('blind-redacted').classList.add('hidden');
+      document.getElementById('blind-reveal').classList.remove('hidden');
+      JoJoAudioEngine.playSFX(ok ? 'win' : 'wrong');
+      if (ok) {
+        const gained = 15 * blCombo;
+        blScore += gained;
+        addXP(gained, 'listening', 6);
+        blCombo++;
+      } else { blCombo = 1; }
+      setTimeout(() => JoJoAudioEngine.speak(blCur.jp), 200);
+      setTimeout(nextBlindQ, 1800);
+    }
+    document.getElementById('blind-replay-btn').addEventListener('click', () => { if (blCur) JoJoAudioEngine.speak(blCur.jp); });
+
+    // Mode B: Shadowing Gauntlet (Progressive 0.75x -> 1.0x -> 1.2x)
+    let gtSet = [], gtIdx = 0;
+    function newGauntletSet() {
+      gtSet = [...PHRASES].sort(() => Math.random() - 0.5).slice(0, 5);
+      gtIdx = 0;
+      renderGauntletCard();
+    }
+    function renderGauntletCard() {
+      const item = gtSet[gtIdx];
+      if (!item) return;
+      document.getElementById('gt-progress').textContent = `句數: ${gtIdx + 1} / 5`;
+      document.getElementById('gt-speed-badge').textContent = '速度階段: 0.75x → 1.0x → 1.2x';
+      document.getElementById('gt-cue').textContent = '點擊下方啟動 3 速漸進跟讀';
+      document.getElementById('gt-jp').textContent = item.jp;
+      document.getElementById('gt-furi').textContent = item.furi;
+      document.getElementById('gt-romaji').textContent = item.romaji;
+      document.getElementById('gt-zh').textContent = item.zh;
+    }
+    document.getElementById('gt-new-set').addEventListener('click', () => { JoJoAudioEngine.playSFX('click'); newGauntletSet(); });
+    document.getElementById('gt-run-prog').addEventListener('click', () => {
+      const item = gtSet[gtIdx];
+      const speeds = [
+        { r: 0.75, label: '0.75x 慢速拆解' },
+        { r: 1.0, label: '1.0x 標準語速' },
+        { r: 1.2, label: '1.2x 現地高速' }
+      ];
+      let sIdx = 0;
+      function runSpeed() {
+        if (sIdx >= speeds.length) {
+          document.getElementById('gt-cue').textContent = '🔥 3 速漸進完成！點擊「完成跟讀」領取 EXP！';
+          JoJoAudioEngine.playSFX('win');
+          return;
+        }
+        const sp = speeds[sIdx++];
+        document.getElementById('gt-speed-badge').textContent = `速度階段: ${sp.label}`;
+        document.getElementById('gt-cue').textContent = `🎧 聽 (${sp.label})...`;
+        JoJoAudioEngine.speak(item.jp, {
+          rate: sp.r,
+          onEnd: () => {
+            document.getElementById('gt-cue').textContent = `🗣️ 大聲跟讀 Shadow NOW!`;
+            setTimeout(runSpeed, 1500);
+          }
+        });
+      }
+      runSpeed();
+    });
+    document.getElementById('gt-complete-btn').addEventListener('click', () => {
+      JoJoAudioEngine.playSFX('win');
+      state.drillRecords = state.drillRecords || { blindBestScore: 0, shadowMaxCombo: 0 };
+      const nextCombo = state.combo + 1;
+      if (nextCombo > (state.drillRecords.shadowMaxCombo || 0)) {
+        state.drillRecords.shadowMaxCombo = nextCombo;
+        const gtBest = document.getElementById('gt-best-badge');
+        if (gtBest) gtBest.textContent = `🔥 最高連擊: ${nextCombo}`;
+      }
+      addXP(20, 'shadowing', 7);
+      if (gtIdx < 4) {
+        gtIdx++;
+        renderGauntletCard();
+        showToast('💥 完成跟讀！(+20 EXP)');
+      } else {
+        showToast('🏆 5 句影子跟讀連擊全部擊破！換新任務組！');
+        newGauntletSet();
+      }
+    });
+
+    // =========================================================================
+    // 12. INIT
+    // =========================================================================
+    applyPrefsToUI();
+    updateHQ();
+    renderSlotLab(false);
+    renderCatPills();
+    renderPhrases();
+    renderKanaChart();
+    updateKanaDetailMasterBtn();
+    renderMissionList();
+    newGauntletSet();
+    wireBackupModal();
+    refreshAllUI();
+    updateSaveBadge('saved');
+    registerServiceWorker();
+  </script>
+</body>
+</html>
