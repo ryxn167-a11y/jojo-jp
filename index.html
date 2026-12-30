@@ -614,6 +614,7 @@
     .backup-msg.error { color: #c4006b; }
     .backup-msg.ok { color: #0a7a2f; }
   </style>
+  <link rel="stylesheet" href="./v3-styles.css" />
 </head>
 <body>
   <!-- Persistent Audio Element for Engine 1 (Unlocked on first user gesture) -->
@@ -626,14 +627,19 @@
         <div class="brand-logo">JOJO // JP</div>
         <div class="brand-sub">
           特工旅遊日文速成
-          <span>CIA / FSI 實戰口語特訓・三層保險發聲引擎</span>
+          <span>v3 Immersion・挖句・逐句拆解・三層保險發聲</span>
         </div>
       </div>
       <div class="header-stats">
         <div class="stat-pill" id="hdr-xp">XP: 0</div>
         <div class="stat-pill cyan" id="hdr-combo">連擊: 0🔥</div>
         <div class="sync-badge" id="local-save-badge" title="進度自動儲存喺呢部裝置">💾 SAVED LOCALLY</div>
-        <button class="sync-now-btn" id="btn-backup-open" title="備份或還原進度">💾 Backup / Restore</button>
+        <div class="header-actions-v3">
+          <button type="button" class="hdr-tool-btn gold" id="btn-pocket-open" title="開啟收藏速查清單">⭐ 口袋速查 (0)</button>
+          <button type="button" class="hdr-tool-btn" id="btn-register-toggle" title="切換禮貌形 / 普通形">🎩 禮貌 (です・ます)</button>
+          <button type="button" class="hdr-tool-btn cyan" id="btn-settings-open" title="集中管理發聲、羅馬音、備份設定">⚙️ 設定</button>
+          <button class="sync-now-btn" id="btn-backup-open" title="備份或還原進度">💾 Backup / Restore</button>
+        </div>
       </div>
     </div>
   </header>
@@ -663,12 +669,13 @@
     </div>
   </div>
 
-  <!-- Desktop Navigation -->
+  <!-- Desktop Navigation (6 tabs) -->
   <nav class="desktop-nav" aria-label="主要導覽">
     <button class="nav-tab active" data-tab="hq">⭐ 特工總部</button>
-    <button class="nav-tab" data-tab="phrases">💬 實戰語塊庫</button>
+    <button class="nav-tab" data-tab="phrases">💬 語塊・點菜</button>
+    <button class="nav-tab" data-tab="vocab">📚 詞彙・挖句</button>
     <button class="nav-tab" data-tab="kana">あ 五十音圖</button>
-    <button class="nav-tab" data-tab="scenarios">🎭 5大場面實戰</button>
+    <button class="nav-tab" data-tab="scenarios">🎭 8大場面實戰</button>
     <button class="nav-tab" data-tab="drills">⚡ CIA特訓場</button>
   </nav>
 
@@ -679,11 +686,14 @@
     <section id="tab-hq" class="tab-section active">
       <div class="section-banner">
         <div>
-          <h2>⭐ 特工總部 // STAND 戰力雷達 & CIA 速成協議</h2>
-          <p>唔考 N1、唔背書面語！專攻日本旅遊高頻現代口語，配合三層保險日語發聲極速上口。</p>
+          <h2>⭐ 特工總部 // 詞彙掌握・STAND 戰力雷達 & CIA 速成協議</h2>
+          <p>唔考 N1、唔背書面語！只練未識嘅字，由真實內容挖句，逐句拆解加循環聽。</p>
         </div>
         <span class="sfx-badge menacing-anim" style="font-size:1.3rem;">ゴゴゴゴ</span>
       </div>
+
+      <!-- v3 Hero Vocabulary Progress + KPI + Quick Launch -->
+      <div id="hq-vocab-hero"></div>
 
       <div class="grid-2">
         <!-- Stand Stats Radar -->
@@ -732,7 +742,7 @@
             </div>
             <div class="protocol-card">
               <h4>2. 影子跟讀法 (Shadowing)</h4>
-              <p>用「3x 影子跟讀循環」同步跟讀，直接訓練口腔肌肉記憶同自然語調。</p>
+              <p>用「3x 影子跟讀循環」同錄音對比同步跟讀，直接訓練口腔肌肉記憶同自然語調。</p>
             </div>
             <div class="protocol-card">
               <h4>3. 高壓限時反應 (Stress Inoculation)</h4>
@@ -748,7 +758,7 @@
             <strong style="color:var(--jojo-gold); font-size:1rem;">🚀 特工快速出動</strong>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
               <button class="tbc-btn" id="btn-go-drills">進入 CIA 特訓場 ➔</button>
-              <button class="jojo-btn btn-cyan" id="btn-go-scenarios">🎭 5大場面模擬</button>
+              <button class="jojo-btn btn-cyan" id="btn-go-scenarios">🎭 8大場面模擬</button>
               <button class="jojo-btn btn-white" id="btn-reset-open" style="font-size:0.8rem; padding:7px 12px;">重置進度</button>
             </div>
           </div>
@@ -756,39 +766,164 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 2: MODERN TRAVEL PHRASEBOOK ==================== -->
+    <!-- ==================== TAB 2: MODERN TRAVEL PHRASEBOOK & MENU BUILDER ==================== -->
     <section id="tab-phrases" class="tab-section">
       <div class="section-banner" style="background:#7c3aed;">
         <div>
-          <h2>💬 實戰語塊庫 // 30+ 現代旅遊口語・拒絕書面語</h2>
-          <p>每句均可點擊即時發聲、0.75x 慢速拆解，或啟動 3x 影子跟讀循環！</p>
+          <h2>💬 實戰語塊庫 // 48 句旅遊口語＋挖句包・餐牌點菜神器</h2>
+          <p>支援搜尋、收藏、禮貌／隨意切換、逐詞拆解、循環聽同全螢幕大字報！</p>
         </div>
         <span class="sfx-badge" style="color:var(--jojo-gold); font-size:1.2rem;">オラオラ</span>
       </div>
 
-      <!-- CIA Slot-Substitution Lab -->
-      <div class="slot-lab">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <strong style="color:var(--jojo-gold); font-size:1.05rem;">🔧 CIA 句型替換引擎 (Slot-Substitution Lab)</strong>
-          <span style="font-size:0.78rem; color:var(--jojo-cyan); font-weight:700;">點擊任何替換詞，即時組合並發聲！</span>
-        </div>
-        <div class="frame-tabs" id="slot-frame-tabs"></div>
-        <div class="slot-chips" id="slot-word-chips"></div>
-        <div class="slot-output">
-          <div>
-            <div class="jp-text" id="slot-out-jp" style="font-size:1.3rem; font-weight:900;"></div>
-            <div class="romaji-text" id="slot-out-romaji" style="font-size:0.82rem; color:#555; font-family:monospace;"></div>
-            <div id="slot-out-zh" style="font-size:0.9rem; font-weight:900; color:#7c3aed; margin-top:2px;"></div>
-          </div>
-          <button class="jojo-btn btn-cyan" id="slot-speak-btn">🔊 重播組合句</button>
-        </div>
+      <div class="subtab-bar">
+        <button class="subtab-btn active" data-phrase-subtab="list">💬 語塊庫 & 句型替換</button>
+        <button class="subtab-btn" data-phrase-subtab="menu">🍜 餐牌點菜神器</button>
       </div>
 
-      <!-- Category Filter Pills -->
-      <div class="cat-pills" id="phrase-cat-pills"></div>
+      <div id="phrase-list-panel">
+        <!-- CIA Slot-Substitution Lab -->
+        <div class="slot-lab">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="color:var(--jojo-gold); font-size:1.05rem;">🔧 CIA 句型替換引擎 (Slot-Substitution Lab)</strong>
+            <span class="v3-badge" id="slot-reg-badge">禮貌形</span>
+          </div>
+          <div class="frame-tabs" id="slot-frame-tabs"></div>
+          <div class="slot-chips" id="slot-word-chips"></div>
+          <div class="slot-output">
+            <div>
+              <div class="jp-text" id="slot-out-jp" style="font-size:1.3rem; font-weight:900;"></div>
+              <div class="romaji-text" id="slot-out-romaji" style="font-size:0.82rem; color:#555; font-family:monospace;"></div>
+              <div id="slot-out-zh" style="font-size:0.9rem; font-weight:900; color:#7c3aed; margin-top:2px;"></div>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="jojo-btn btn-cyan" id="slot-speak-btn">🔊 重播組合句</button>
+              <button class="jojo-btn btn-gold" id="slot-bigtext-btn">📢 大字報</button>
+            </div>
+          </div>
+        </div>
 
-      <!-- Phrase Cards -->
-      <div class="grid-2" id="phrases-grid"></div>
+        <!-- Search & Filter Toolbar -->
+        <div class="filter-toolbar">
+          <input type="search" id="phrase-search-input" class="search-input-v3" placeholder="🔍 搜尋短句或單字（日文／假名／羅馬字／廣東話意思）..." />
+          <div class="filter-chip-row">
+            <button type="button" class="ctrl-chip" id="pf-unmastered">⬜ 只睇未掌握</button>
+            <button type="button" class="ctrl-chip" id="pf-favorites">⭐ 只睇收藏</button>
+            <button type="button" class="ctrl-chip" id="pf-unknown-words">🔴 只睇含未學詞</button>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="cat-pills" id="phrase-cat-pills"></div>
+
+        <!-- Phrase Cards -->
+        <div class="grid-2" id="phrases-grid"></div>
+      </div>
+
+      <!-- Menu Order Builder Panel -->
+      <div id="phrase-menu-panel" class="hidden">
+        <div class="menu-builder-output">
+          <div style="font-size:0.8rem; font-weight:900; color:#6b21a8; margin-bottom:4px;">🍜 即時組合點菜句（跟頂部「禮貌／隨意」切換）</div>
+          <div id="menu-out-jp" class="jp-text" style="font-size:1.5rem; font-weight:900;"></div>
+          <div id="menu-out-furi" class="phrase-furi"></div>
+          <div id="menu-out-romaji" class="phrase-romaji romaji-text"></div>
+          <div id="menu-out-zh" class="phrase-meaning" style="margin-top:6px;"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:12px;">
+            <button type="button" class="jojo-btn btn-cyan" id="menu-speak-btn">🔊 播音</button>
+            <button type="button" class="jojo-btn btn-gold" id="menu-bigtext-btn">📢 大字報俾店員睇</button>
+            <button type="button" class="jojo-btn btn-white" id="menu-clear-mods">↺ 清空要求</button>
+          </div>
+        </div>
+
+        <div class="manga-panel" style="padding:14px; margin-bottom:14px;">
+          <strong>1. 揀菜式／飲品</strong>
+          <div id="menu-items-chips" class="menu-chip-group"></div>
+          <div style="margin-top:12px;"><strong>2. 揀數量</strong></div>
+          <div id="menu-qty-chips" class="menu-chip-group"></div>
+          <div style="margin-top:12px;"><strong>3. 揀客製化要求（可複選：唔辣、走蔥、少飯等）</strong></div>
+          <div id="menu-mod-chips" class="menu-chip-group"></div>
+        </div>
+
+        <h3 style="color:var(--jojo-gold); margin:10px 0;">⚡ 餐廳高頻快捷句（埋單／分開計／加單）</h3>
+        <div id="menu-quick-actions" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3 (NEW): VOCABULARY MODEL & SENTENCE MINING ==================== -->
+    <section id="tab-vocab" class="tab-section">
+      <div class="section-banner" style="background:#0f766e;">
+        <div>
+          <h2>📚 詞彙總覽 & 挖句包匯入 // Immersion Sentence Mining</h2>
+          <p>一撳標記識／唔識，自動過濾已知句子；貼上外部 AI 整理好嘅挖句包 JSON 即學即操（唔 call 任何外部 API）。</p>
+        </div>
+        <span class="sfx-badge" style="color:var(--jojo-gold); font-size:1.2rem;">ゴゴゴゴ</span>
+      </div>
+
+      <div class="subtab-bar">
+        <button class="subtab-btn active" data-vocab-subtab="explorer">📚 詞彙總覽</button>
+        <button class="subtab-btn" data-vocab-subtab="mining">⛏️ 匯入挖句包</button>
+      </div>
+
+      <!-- Sub-tab A: Vocabulary Explorer -->
+      <div id="vocab-explorer-panel">
+        <div class="filter-toolbar">
+          <div class="filter-chip-row">
+            <button type="button" class="ctrl-chip on" data-vf="all">全部 (<span id="vf-count-all">0</span>)</button>
+            <button type="button" class="ctrl-chip" data-vf="unknown">🔴 未學 (<span id="vf-count-unknown">0</span>)</button>
+            <button type="button" class="ctrl-chip" data-vf="learning">🟡 學習中 (<span id="vf-count-learning">0</span>)</button>
+            <button type="button" class="ctrl-chip" data-vf="known">✅ 已識 (<span id="vf-count-known">0</span>)</button>
+          </div>
+          <input type="search" id="vocab-search-input" class="search-input-v3" placeholder="🔍 搜尋詞彙（日文／假名／羅馬字／廣東話意思）..." />
+        </div>
+        <div id="vocab-grid" class="vocab-grid"></div>
+      </div>
+
+      <!-- Sub-tab B: Sentence Mining Pack Importer -->
+      <div id="vocab-mining-panel" class="hidden">
+        <div class="manga-panel" style="padding:16px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <strong style="font-size:1.08rem;">⛏️ 匯入挖句包（固定 JSON 格式）</strong>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="jojo-btn btn-gold" id="btn-mining-load-demo">🎁 載入示範挖句包（5 句）</button>
+              <button type="button" class="jojo-btn btn-white" id="btn-mining-upload">⬆️ 上載 .json 檔案</button>
+              <input type="file" id="mining-file-input" accept=".json,application/json" hidden />
+            </div>
+          </div>
+          <p style="margin:0 0 8px; font-size:0.83rem; color:#444;">貼上由外部 AI（芳 / Gemini）預先整理好嘅 JSON（須含 <code>packName</code>、<code>source</code>、<code>lines[]</code>，每句含 <code>japanese</code>、<code>kana</code>、<code>romaji</code>、<code>cantonese</code>、<code>words[]</code>，可選 <code>note</code>）：</p>
+          <textarea id="mining-json-input" class="mining-textarea" spellcheck="false" placeholder='{
+  "packName": "便利店實戰 01",
+  "source": "YouTube 頻道名或者影片標題",
+  "lines": [
+    {
+      "japanese": "日文原句",
+      "kana": "假名讀音",
+      "romaji": "羅馬字",
+      "cantonese": "成句廣東話意思",
+      "words": [
+        { "japanese": "詞", "kana": "假名", "romaji": "羅馬字", "cantonese": "廣東話意思" }
+      ],
+      "note": "可選：用法或者敬語提示，廣東話"
+    }
+  ]
+}'></textarea>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button type="button" class="jojo-btn btn-cyan" id="btn-mining-validate">🔍 驗證格式並篩選未學詞</button>
+            <button type="button" class="jojo-btn btn-white" id="btn-mining-clear">清空</button>
+          </div>
+          <div id="mining-feedback-box"></div>
+        </div>
+
+        <div id="mining-preview-area" class="manga-panel hidden" style="padding:16px; margin-bottom:14px; background:#f8fafc;">
+          <strong id="mining-preview-title" style="font-size:1.05rem;"></strong>
+          <div id="mining-preview-list"></div>
+          <div style="margin-top:12px;">
+            <button type="button" class="jojo-btn btn-magenta" id="btn-mining-confirm">✅ 確認匯入</button>
+          </div>
+        </div>
+
+        <h3 style="color:var(--jojo-gold); margin:14px 0 8px;">📦 已匯入嘅挖句包（刪除唔影響詞彙掌握狀態）</h3>
+        <div id="mining-packs-list"></div>
+      </div>
     </section>
 
     <!-- ==================== TAB 3: INTERACTIVE KANA CHART ==================== -->
@@ -866,18 +1001,19 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 4: 5 INTERACTIVE SCENARIOS ==================== -->
+    <!-- ==================== TAB 4: 8 INTERACTIVE SCENARIOS ==================== -->
     <section id="tab-scenarios" class="tab-section">
       <div class="section-banner" style="background:#db2777;">
         <div>
-          <h2>🎭 5大場面實戰模擬 // 自動日語對話・CIA 高壓模式</h2>
-          <p>店員講完即刻反應！每個選項都有 🔊 預聽鍵，教你用最自然現代日語打敗書面語陷阱。</p>
+          <h2>🎭 8大場面實戰模擬 // 自動日語對話・CIA 高壓 & 盲聽模式</h2>
+          <p>店員講完即刻反應！原有 5 個加新增 3 個旅遊場景（溫泉旅館／拉麵店／的士），每個選項都有 🔊 預聽鍵。</p>
         </div>
         <span class="sfx-badge" style="color:var(--jojo-gold); font-size:1.2rem;">ドドドド</span>
       </div>
 
       <div class="manga-panel-dark" style="padding:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; align-items:center; gap:10px;">
         <button class="ctrl-chip" id="btn-stress-toggle">🔥 CIA 高壓特工模式 (8秒倒數＋自動隱藏羅馬音): 關</button>
+        <button class="ctrl-chip" id="btn-scenario-blind-toggle">🎧 盲聽模式 (遮蔽店員文字): 關</button>
         <span style="font-size:0.8rem; color:#ddd; margin-left:auto;">進入對話會自動播放店員日文語音！</span>
       </div>
 
@@ -886,7 +1022,7 @@
       <div id="mission-stage" class="hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:8px;">
           <strong id="ms-title" style="color:var(--jojo-gold); font-size:1.12rem;"></strong>
-          <button class="jojo-btn btn-white" id="ms-back-btn" style="padding:6px 12px; font-size:0.82rem;">← 返回 5 大場面</button>
+          <button class="jojo-btn btn-white" id="ms-back-btn" style="padding:6px 12px; font-size:0.82rem;">← 返回 8 大場面</button>
         </div>
 
         <div id="ms-stress-bar" class="stress-bar-wrap hidden">
@@ -924,24 +1060,132 @@
     <section id="tab-drills" class="tab-section">
       <div class="section-banner" style="background:#ea580c;">
         <div>
-          <h2>⚡ CIA 特訓場 // 極限盲聽反擊 & 影子跟讀連擊</h2>
-          <p>純聲音反應與漸進語速跟讀，迅速建立日本實戰條件反射！</p>
+          <h2>⚡ CIA 特訓場 // SRS・每日訓練・聽寫・錄音對比・價錢・盲聽</h2>
+          <p>結合詞彙模型嘅間隔重複、聽寫砌句、錄音對比同漸進跟讀，練出日本實戰條件反射！</p>
         </div>
         <span class="sfx-badge" style="color:var(--jojo-gold); font-size:1.2rem;">オラオラ！</span>
       </div>
 
-      <div class="manga-panel-dark" style="padding:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:8px;">
-        <button class="ctrl-chip on drill-tab-btn" data-mode="blind">🎧 模式 A：極限盲聽反擊</button>
-        <button class="ctrl-chip drill-tab-btn" data-mode="gauntlet">🎙️ 模式 B：影子跟讀連擊 (0.75x→1.2x)</button>
+      <div class="manga-panel-dark drill-tabs-v3" style="padding:12px; margin-bottom:14px; display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="ctrl-chip on drill-tab-btn" data-mode="srs">🃏 SRS 句子卡</button>
+        <button class="ctrl-chip drill-tab-btn" data-mode="daily">⏱️ 每日訓練 (15分/3分)</button>
+        <button class="ctrl-chip drill-tab-btn" data-mode="dictation">📝 聽寫特訓</button>
+        <button class="ctrl-chip drill-tab-btn" data-mode="recorder">🎙️ 錄音對比</button>
+        <button class="ctrl-chip drill-tab-btn" data-mode="yen">💴 練聽價錢</button>
+        <button class="ctrl-chip drill-tab-btn" data-mode="blind">🎧 極限盲聽反擊</button>
+        <button class="ctrl-chip drill-tab-btn" data-mode="gauntlet">🔥 3速影子跟讀</button>
       </div>
 
-      <!-- Mode A: Blind Audio Counterattack -->
-      <div id="drill-blind" class="manga-panel" style="padding:18px;">
+      <!-- Mode 1: Real SRS Sentence Cards -->
+      <div id="drill-srs" class="manga-panel" style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+          <div>
+            <strong style="font-size:1.1rem;">🃏 SRS 間隔重複句子卡</strong>
+            <div id="srs-queue-info" style="font-size:0.84rem; color:#555; font-weight:700; margin-top:2px;">計算隊列中...</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="ctrl-chip" id="srs-review-all-btn">全部複習: 關（只練未識／學習中）</button>
+            <button class="jojo-btn btn-magenta" id="srs-start-btn">▶️ 開始 SRS 複習</button>
+          </div>
+        </div>
+        <div style="font-size:0.8rem; color:#444; background:#f3ecff; border-left:4px solid #7c3aed; padding:8px 10px; border-radius:0 6px 6px 0; margin-bottom:10px;">
+          到期卡優先，新詞連埋成句上下文一齊出。如果一句入面全部詞都已經標咗「已識」，預設唔會再出（開咗「全部複習」先會出）。
+        </div>
+        <div id="srs-arena" class="hidden"></div>
+      </div>
+
+      <!-- Mode 2: Daily 15-min Maintenance & 3-min Quick Task -->
+      <div id="drill-daily" class="manga-panel hidden" style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <div>
+            <strong style="font-size:1.1rem;">⏱️ 每日 15 分鐘維持模式</strong>
+            <div id="daily-total-summary" style="font-size:0.84rem; color:#6b21a8; font-weight:900; margin-top:2px;">今日維持進度：已用 00:00 / 15:00（0%）</div>
+          </div>
+          <button class="mini-btn" id="btn-daily-reset-timer">↺ 重置今日計時器</button>
+        </div>
+        <div id="daily-segments-grid" class="grid-3" style="margin-bottom:18px;"></div>
+
+        <div style="background:#fff9db; border:3px solid var(--ink); border-radius:10px; padding:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <strong style="font-size:1.05rem;">⚡ 今日 3 分鐘必操任務</strong>
+              <span id="quick3-status-badge" class="v3-badge learning" style="margin-left:6px;">⏳ 今日未完成</span>
+              <div style="font-size:0.82rem; color:#444; margin-top:2px;">自動揀 5 句含未學詞嘅句子，快速過一次就保持到學習手感！</div>
+            </div>
+            <button class="jojo-btn btn-magenta" id="btn-start-quick3">🚀 開始 3 分鐘任務</button>
+          </div>
+          <div id="quick3-arena" class="hidden" style="margin-top:12px;"></div>
+        </div>
+      </div>
+
+      <!-- Mode 3: Dictation Drill -->
+      <div id="drill-dictation" class="manga-panel hidden" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
-            <strong style="font-size:1.1rem;">🎧 模式 A：極限盲聽反擊 (Blind Audio Counterattack)</strong>
+            <strong style="font-size:1.1rem;">📝 聽寫特訓（先播音・答完先睇拆解）</strong>
+            <div style="font-size:0.82rem; color:#555; font-weight:700;">答錯嗰句嘅詞彙會自動降返做「學習中」，之後優先再操。</div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="ctrl-chip on" data-dict-mode="meaning">揀廣東話意思</button>
+            <button class="ctrl-chip" data-dict-mode="assemble">逐詞砌返成句</button>
+            <button class="jojo-btn btn-magenta" id="dict-start-btn">▶️ 開始聽寫</button>
+          </div>
+        </div>
+        <div id="dictation-arena" class="hidden"></div>
+      </div>
+
+      <!-- Mode 4: Local Recording Shadowing Comparator -->
+      <div id="drill-recorder" class="manga-panel hidden" style="padding:18px;">
+        <div style="margin-bottom:12px;">
+          <strong style="font-size:1.1rem;">🎙️ 錄音 Shadowing 對比（只存裝置・絕不上傳）</strong>
+          <div style="font-size:0.82rem; color:#555; font-weight:700;">用瀏覽器 MediaRecorder 錄低自己把聲，同原音逐句對比語調同節奏。</div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label for="rec-sentence-select" style="display:block; font-weight:900; font-size:0.84rem; margin-bottom:4px;">揀選要跟讀對比嘅句子：</label>
+          <select id="rec-sentence-select" class="search-input-v3"></select>
+        </div>
+        <div class="srs-card" style="background:#F4EFE1;">
+          <div id="rec-jp" class="jp-text" style="font-size:1.5rem; font-weight:900;"></div>
+          <div id="rec-furi" class="phrase-furi"></div>
+          <div id="rec-romaji" class="phrase-romaji romaji-text"></div>
+          <div id="rec-zh" class="phrase-meaning" style="margin-top:6px;"></div>
+          <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-top:14px;">
+            <button type="button" class="jojo-btn btn-cyan" id="rec-play-native">🔊 播原音</button>
+            <button type="button" class="jojo-btn btn-gold" id="rec-toggle-btn">🎙️ 開始錄音</button>
+            <button type="button" class="jojo-btn btn-white" id="rec-play-user" disabled>▶️ 播我把聲</button>
+            <button type="button" class="jojo-btn btn-magenta" id="rec-compare-btn" disabled>🔁 對比播放 (原音→我)</button>
+          </div>
+          <audio id="rec-user-audio" controls class="hidden" style="width:100%; max-width:420px; margin:12px auto 0; display:block;"></audio>
+          <div id="rec-status-box" class="warn-box" style="margin-top:12px; text-align:left;">未錄音：揀一句，再撳「開始錄音」。</div>
+        </div>
+      </div>
+
+      <!-- Mode 5: Yen Price Listening -->
+      <div id="drill-yen" class="manga-panel hidden" style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <strong style="font-size:1.1rem;">💴 練聽日圓價錢（百円 → 萬円）</strong>
+            <span id="yen-best-badge" style="margin-left:6px; background:#000; color:var(--jojo-gold); padding:2px 8px; border-radius:4px; font-size:0.76rem; font-weight:900;">🏆 最高分: 0</span>
+            <div style="font-size:0.82rem; color:#555; font-weight:700;">專練さんびゃく、ろっぴゃく、はっぴゃく、さんぜん、はっせん等易聽錯音變！</div>
+          </div>
+          <button class="jojo-btn btn-magenta" id="yen-start-btn">▶️ 開始聽價錢</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <button class="ctrl-chip on" data-yen-tier="hundreds">百円 (¥100–¥990)</button>
+          <button class="ctrl-chip" data-yen-tier="thousands">千円 (¥1,000–¥9,900)</button>
+          <button class="ctrl-chip" data-yen-tier="man">萬円 (¥10,000–¥50,000)</button>
+          <button class="ctrl-chip" data-yen-tier="mixed">混合實戰</button>
+        </div>
+        <div id="yen-arena" class="hidden"></div>
+      </div>
+
+      <!-- Mode A: Blind Audio Counterattack (Preserved) -->
+      <div id="drill-blind" class="manga-panel hidden" style="padding:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
+          <div>
+            <strong style="font-size:1.1rem;">🎧 極限盲聽反擊 (Blind Audio Counterattack)</strong>
             <span id="blind-best-badge" style="margin-left:6px; background:#000; color:var(--jojo-cyan); padding:2px 8px; border-radius:4px; font-size:0.76rem; font-weight:900;">🏆 最高分: 0</span>
-            <div style="font-size:0.82rem; color:#555; font-weight:700;">機密檔案遮蔽文字！純聽日文語音，喺 10 秒內選出正確意思。</div>
+            <div style="font-size:0.82rem; color:#555; font-weight:700;">機密檔案遮蔽文字！純聽日文語音，喺 10 秒內選出正確意思（已包含挖句包）。</div>
           </div>
           <button class="jojo-btn btn-magenta" id="blind-start-btn">開始 5 題盲聽特訓！</button>
         </div>
@@ -965,13 +1209,13 @@
         </div>
       </div>
 
-      <!-- Mode B: Shadowing Gauntlet -->
+      <!-- Mode B: Shadowing Gauntlet (Preserved) -->
       <div id="drill-gauntlet" class="manga-panel hidden" style="padding:18px;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:12px;">
           <div>
-            <strong style="font-size:1.1rem;">🎙️ 模式 B：影子跟讀連擊 (Shadowing Gauntlet)</strong>
+            <strong style="font-size:1.1rem;">🎙️ 影子跟讀連擊 (Shadowing Gauntlet)</strong>
             <span id="gt-best-badge" style="margin-left:6px; background:#000; color:var(--jojo-gold); padding:2px 8px; border-radius:4px; font-size:0.76rem; font-weight:900;">🔥 最高連擊: 0</span>
-            <div style="font-size:0.82rem; color:#555; font-weight:700;">5 句任務組，自動以 0.75x → 1.0x → 1.2x 漸進加速帶你開口跟讀！</div>
+            <div style="font-size:0.82rem; color:#555; font-weight:700;">5 句任務組，自動以 0.75x → 1.0x → 1.2x 漸進加速帶你開口跟讀（已包含挖句包）！</div>
           </div>
           <button class="jojo-btn btn-cyan" id="gt-new-set">🎲 換一組 5 句任務</button>
         </div>
@@ -997,11 +1241,12 @@
 
   </main>
 
-  <!-- Mobile Bottom Navigation -->
+  <!-- Mobile Bottom Navigation (6 tabs) -->
   <nav class="mobile-nav" aria-label="手機導覽">
     <button class="nav-tab active" data-tab="hq"><span class="tab-icon">⭐</span>總部</button>
     <button class="nav-tab" data-tab="phrases"><span class="tab-icon">💬</span>語塊</button>
-    <button class="nav-tab" data-tab="kana"><span class="tab-icon">あ</span>五十音</button>
+    <button class="nav-tab" data-tab="vocab"><span class="tab-icon">📚</span>詞彙</button>
+    <button class="nav-tab" data-tab="kana"><span class="tab-icon">あ</span>假名</button>
     <button class="nav-tab" data-tab="scenarios"><span class="tab-icon">🎭</span>實戰</button>
     <button class="nav-tab" data-tab="drills"><span class="tab-icon">⚡</span>特訓</button>
   </nav>
@@ -1013,7 +1258,7 @@
   <div id="confirm-modal" class="modal-overlay">
     <div class="modal-card">
       <h3 style="margin:0 0 8px; font-size:1.15rem;">⚠️ 確認重置特工檔案？</h3>
-      <p style="margin:0 0 16px; font-size:0.9rem; line-height:1.5;">重置後所有本機存檔的 XP、Stand 戰力雷達、已掌握語塊與最高紀錄將會清空。</p>
+      <p style="margin:0 0 16px; font-size:0.9rem; line-height:1.5;">重置後所有本機存檔的 XP、Stand 戰力雷達、已掌握語塊、詞彙狀態、挖句包與最高紀錄將會清空。</p>
       <div style="display:flex; gap:10px; justify-content:flex-end;">
         <button class="jojo-btn btn-white" id="modal-cancel">取消</button>
         <button class="jojo-btn btn-magenta" id="modal-confirm">確定重置</button>
@@ -1021,12 +1266,11 @@
     </div>
   </div>
 
-
   <!-- Backup / Restore Modal -->
   <div id="backup-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="backup-title">
     <div class="modal-card backup-card">
       <h3 id="backup-title" style="margin:0 0 8px; font-size:1.15rem;">💾 Backup / Restore 特工檔案</h3>
-      <p style="margin:0 0 12px; font-size:0.9rem; line-height:1.5;">進度會自動儲存喺呢部裝置。換機或者清瀏覽器資料之前，複製下面嘅 Save Code，或者下載 .json 備份檔保存好。</p>
+      <p style="margin:0 0 12px; font-size:0.9rem; line-height:1.5;">進度會自動儲存喺呢部裝置（連埋詞彙狀態、挖句包、SRS 進度、收藏同每日紀錄）。換機或者清瀏覽器資料之前，複製下面嘅 Save Code，或者下載 .json 備份檔保存好。</p>
       <label for="backup-code" style="font-weight:900; font-size:0.85rem;">Save Code（複製保存／貼上還原）</label>
       <textarea id="backup-code" spellcheck="false" placeholder="撳「產生 Save Code」取得備份碼；或者貼上舊 Save Code 再撳「用 Save Code 還原」"></textarea>
       <div class="backup-actions">
@@ -1044,6 +1288,149 @@
     </div>
   </div>
 
+  <!-- Line Breakdown & Loop Ear Training Modal -->
+  <div id="breakdown-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="bd-title">
+    <div class="modal-card breakdown-card">
+      <div class="modal-head">
+        <h3 id="bd-title">🔍 逐句拆解 ＋ 循環聽耳訓練</h3>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="mini-btn" id="bd-fav-btn">☆ 收藏</button>
+          <button type="button" class="mini-btn bigtext" id="bd-bigtext-btn">📢 大字報</button>
+          <button type="button" class="mini-btn" id="bd-close-btn">✕ 關閉</button>
+        </div>
+      </div>
+      <div style="background:#F4EFE1; border:3px solid var(--ink); border-radius:8px; padding:12px;">
+        <div id="bd-meta-badges" class="phrase-badges" style="margin-bottom:6px;"></div>
+        <div id="bd-jp" class="jp-text" style="font-size:1.5rem; font-weight:900;"></div>
+        <div id="bd-furi" class="phrase-furi"></div>
+        <div id="bd-romaji" class="phrase-romaji romaji-text"></div>
+        <div id="bd-zh" class="phrase-meaning" style="margin-top:6px;"></div>
+        <div id="bd-note" class="tactical-tip" style="margin-top:8px;"></div>
+      </div>
+
+      <div class="loop-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong style="color:var(--jojo-gold);">🔁 循環播放模式（保留 TTS 發音修正）</strong>
+          <button type="button" class="mini-btn play" id="bd-play-once">🔊 播放一次</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px;">
+          <span style="font-size:0.8rem; font-weight:900;">重複次數：</span>
+          <button type="button" class="ctrl-chip" data-loop-count="1">1 次</button>
+          <button type="button" class="ctrl-chip on" data-loop-count="3">3 次</button>
+          <button type="button" class="ctrl-chip" data-loop-count="5">5 次</button>
+          <button type="button" class="ctrl-chip" data-loop-count="0">無限 ∞</button>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:10px;">
+          <span style="font-size:0.8rem; font-weight:900;">語速：</span>
+          <button type="button" class="ctrl-chip on" data-loop-speed="1">正常 1.0x</button>
+          <button type="button" class="ctrl-chip" data-loop-speed="0.75">慢速 0.75x</button>
+          <button type="button" class="jojo-btn btn-gold" id="bd-loop-toggle" style="margin-left:auto;">▶️ 開始循環播放</button>
+        </div>
+        <div id="bd-loop-banner" class="loop-live-banner">準備就緒：揀重複次數同速度，再撳「開始循環播放」。</div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-top:12px;">
+        <strong>🧩 逐詞拆解（撳任何一詞切換已識／未學）</strong>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="mini-btn done active" id="bd-mark-all-known">✅ 全句標已識</button>
+          <button type="button" class="mini-btn breakdown" id="bd-go-dictation">📝 聽寫呢句</button>
+          <button type="button" class="mini-btn shadow" id="bd-go-record">🎙️ 錄音對比</button>
+        </div>
+      </div>
+      <div id="bd-word-grid" class="bd-word-grid"></div>
+    </div>
+  </div>
+
+  <!-- Big-Text Display Modal (大字報) -->
+  <div id="bigtext-modal" class="modal-overlay bigtext-overlay" role="dialog" aria-modal="true" aria-label="大字報顯示">
+    <div class="bigtext-card">
+      <div style="width:100%; display:flex; justify-content:space-between; align-items:center;">
+        <span class="v3-badge" style="background:var(--jojo-gold);">📢 大字報・遞俾店員睇</span>
+        <button type="button" class="jojo-btn btn-dark" id="bigtext-close">✕ 關閉</button>
+      </div>
+      <div>
+        <div id="bigtext-jp" class="bigtext-jp"></div>
+        <div id="bigtext-furi" class="bigtext-furi"></div>
+        <div id="bigtext-romaji" class="bigtext-romaji romaji-text"></div>
+        <div style="margin-top:14px;"><span id="bigtext-zh" class="bigtext-zh"></span></div>
+      </div>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; justify-content:center;">
+        <button type="button" class="jojo-btn btn-cyan" id="bigtext-play" style="font-size:1.15rem; padding:12px 24px;">🔊 播放發音</button>
+        <button type="button" class="jojo-btn btn-gold" id="bigtext-slow" style="font-size:1.05rem; padding:12px 20px;">🐢 0.75x 慢速</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pocket Quick-Ref Modal (口袋速查) -->
+  <div id="pocket-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="pocket-title">
+    <div class="modal-card wide-modal-card">
+      <div class="modal-head">
+        <h3 id="pocket-title">⭐ 口袋速查（收藏清單）</h3>
+        <button type="button" class="mini-btn" id="pocket-close">✕ 關閉</button>
+      </div>
+      <input type="search" id="pocket-search" class="search-input-v3" placeholder="搜尋收藏短句（日文／假名／羅馬字／廣東話）..." style="margin-bottom:10px;" />
+      <div id="pocket-list"></div>
+    </div>
+  </div>
+
+  <!-- Centralized Settings Modal (設定區) -->
+  <div id="settings-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card wide-modal-card">
+      <div class="modal-head">
+        <h3 id="settings-title">⚙️ 設定區</h3>
+        <button type="button" class="mini-btn" id="btn-settings-close">✕ 關閉</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label"><strong>發聲引擎</strong><span>離線推薦用「瀏覽器內建TTS」或「自動」</span></div>
+        <select id="set-engine-select" class="ctrl-select">
+          <option value="auto">自動 (推薦)</option>
+          <option value="online">線上真人語音</option>
+          <option value="webspeech">瀏覽器內建TTS</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label"><strong>預設語速</strong><span>影響所有短句同測試播音速度</span></div>
+        <select id="set-speed-select" class="ctrl-select">
+          <option value="0.75">0.75x 慢速</option>
+          <option value="1.0">1.0x 標準</option>
+          <option value="1.2">1.2x 現地語速</option>
+        </select>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label"><strong>測試發聲</strong><span>確認瀏覽器同裝置音量正常</span></div>
+        <button type="button" class="jojo-btn btn-gold" id="set-test-audio">🔊 測試發聲</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label"><strong>禮貌 / 隨意切換</strong><span>です・ます形 對 普通形（冇隨意形照出禮貌形）</span></div>
+        <button type="button" class="jojo-btn btn-gold" id="set-register-btn">禮貌 (です・ます)</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label"><strong>去羅馬音模式</strong><span>隱藏羅馬音，訓練直讀假名</span></div>
+        <button type="button" class="jojo-btn btn-white" id="set-romaji-btn">顯示中</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label"><strong>音高提示顯示</strong><span>顯示日文高低音下降位置（＼）</span></div>
+        <button type="button" class="jojo-btn btn-cyan" id="set-pitch-btn">顯示 ON</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label"><strong>漫畫音效</strong><span>按掣同答題嘅 JoJo 合成音效</span></div>
+        <button type="button" class="jojo-btn btn-cyan" id="set-sfx-btn">開啟 ON</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label"><strong>備份 / 還原進度</strong><span>Save Code 同 .json（包含詞彙、挖句包、SRS、收藏）</span></div>
+        <button type="button" class="jojo-btn btn-cyan" id="set-backup-btn">💾 Backup / Restore</button>
+      </div>
+      <div class="settings-row">
+        <div class="settings-label"><strong>重置全部進度</strong><span>清空本機存檔（建議先備份）</span></div>
+        <button type="button" class="jojo-btn btn-magenta" id="set-reset-btn">重置進度</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- v3 Modules (local relative paths, offline-ready) -->
+  <script src="./v3-data.js"></script>
+  <script src="./v3-core.js"></script>
+  <script src="./v3-ui.js"></script>
   <script type="module">
 
     // =========================================================================
@@ -1063,12 +1450,16 @@
       let activeToken = 0;
 
       function getCtx() {
-        if (!audioCtx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) audioCtx = new AC();
-        }
-        if (audioCtx && audioCtx.state === 'suspended') {
-          audioCtx.resume().catch(() => {});
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) audioCtx = new AC();
+          }
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+        } catch (e) {
+          audioCtx = null;
         }
         return audioCtx;
       }
@@ -1357,7 +1748,7 @@
       }
 
       function speak(text, opts = {}) {
-        unlock();
+        try { unlock(); } catch (e) {}
         const cleanText = normalizeForTTS(text);
         if (!cleanText) return;
 
@@ -1365,27 +1756,36 @@
         const token = ++activeToken;
         const rate = opts.rate || playbackRate;
         const onEnd = opts.onEnd || null;
+        const onError = opts.onError || null;
 
         const handleAllFailed = () => {
           if (token !== activeToken) return;
           updateStatus('⚠️ 請檢查裝置音量或切換引擎', false);
           showToast('🔇 無法播放語音：請確認裝置未靜音，或切換頂部發聲引擎！');
-          if (onEnd) setTimeout(onEnd, 900);
+          if (onError) {
+            onError('瀏覽器阻擋咗自動播放，或者目前離線且冇可用日語語音。');
+          } else if (onEnd) {
+            setTimeout(onEnd, 900);
+          }
         };
 
-        if (engineMode === 'webspeech') {
-          speakWebSpeech(cleanText, rate, token, onEnd, () => {
-            speakOnline(cleanText, rate, token, onEnd, handleAllFailed);
-          });
-        } else if (engineMode === 'online') {
-          speakOnline(cleanText, rate, token, onEnd, () => {
-            speakWebSpeech(cleanText, rate, token, onEnd, handleAllFailed);
-          });
-        } else {
-          // Auto: Online primary -> WebSpeech fallback
-          speakOnline(cleanText, rate, token, onEnd, () => {
-            speakWebSpeech(cleanText, rate, token, onEnd, handleAllFailed);
-          });
+        try {
+          if (engineMode === 'webspeech') {
+            speakWebSpeech(cleanText, rate, token, onEnd, () => {
+              speakOnline(cleanText, rate, token, onEnd, handleAllFailed);
+            });
+          } else if (engineMode === 'online') {
+            speakOnline(cleanText, rate, token, onEnd, () => {
+              speakWebSpeech(cleanText, rate, token, onEnd, handleAllFailed);
+            });
+          } else {
+            // Auto: Online primary -> WebSpeech fallback
+            speakOnline(cleanText, rate, token, onEnd, () => {
+              speakWebSpeech(cleanText, rate, token, onEnd, handleAllFailed);
+            });
+          }
+        } catch (e) {
+          handleAllFailed();
         }
       }
 
@@ -3437,6 +3837,14 @@
     // =========================================================================
     // 5. STATE & LOCAL PERSISTENCE (localStorage auto-save + Backup/Restore)
     // =========================================================================
+    function getAllCategoriesList() {
+      return [...CATEGORIES, { id: 'mined', label: '⛏️ 挖句包' }];
+    }
+    function getAllMissionsList() {
+      const extra = (window.JOJO_V3_DATA && window.JOJO_V3_DATA.EXTRA_MISSIONS) || [];
+      return [...MISSIONS, ...extra];
+    }
+
     const STORAGE_KEY = 'jojo_jp_progress_v1';
     const DEFAULT_STATE = {
       xp: 0,
@@ -3446,10 +3854,16 @@
       masteredKana: [],
       kanaBestScore: 0,
       scenarioRecords: {},
-      drillRecords: { blindBestScore: 0, shadowMaxCombo: 0 },
-      prefs: { engineMode: 'auto', playbackRate: 1.0, sfxEnabled: true, hideRomaji: false },
+      drillRecords: { blindBestScore: 0, shadowMaxCombo: 0, yenBestScore: 0, dictationBestScore: 0 },
+      prefs: { engineMode: 'auto', playbackRate: 1.0, sfxEnabled: true, hideRomaji: false, register: 'polite', showPitch: true },
       hideRomaji: false,
-      stats: { listening: 25, chunks: 25, kana: 20, scenarios: 20, shadowing: 20, noRomaji: 20 }
+      stats: { listening: 25, chunks: 25, kana: 20, scenarios: 20, shadowing: 20, noRomaji: 20 },
+      wordStatus: {},
+      minedPacks: [],
+      srsCards: {},
+      favorites: [],
+      streak: { count: 0, best: 0, lastActiveDate: '' },
+      dailyTraining: { date: '', srsSec: 0, shadowSec: 0, listenSec: 0, quick3Done: false, quick3Ids: [] }
     };
 
     const isPlainObject = v => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -3473,7 +3887,7 @@
       const prefs = isPlainObject(raw.prefs) ? raw.prefs : {};
       const stats = isPlainObject(raw.stats) ? raw.stats : {};
       const drills = isPlainObject(raw.drillRecords) ? raw.drillRecords : {};
-      return {
+      const base = {
         xp: numOr(raw.xp, d.xp),
         combo: numOr(raw.combo, d.combo),
         mastered: strArray(raw.mastered),
@@ -3483,17 +3897,25 @@
         scenarioRecords: numRecord(raw.scenarioRecords),
         drillRecords: {
           blindBestScore: numOr(drills.blindBestScore, 0),
-          shadowMaxCombo: numOr(drills.shadowMaxCombo, 0)
+          shadowMaxCombo: numOr(drills.shadowMaxCombo, 0),
+          yenBestScore: numOr(drills.yenBestScore, 0),
+          dictationBestScore: numOr(drills.dictationBestScore, 0)
         },
         prefs: {
           engineMode: ['auto', 'online', 'webspeech'].includes(prefs.engineMode) ? prefs.engineMode : 'auto',
           playbackRate: [0.75, 1.0, 1.2].includes(Number(prefs.playbackRate)) ? Number(prefs.playbackRate) : 1.0,
           sfxEnabled: prefs.sfxEnabled !== false,
-          hideRomaji: !!prefs.hideRomaji
+          hideRomaji: !!prefs.hideRomaji,
+          register: prefs.register === 'casual' ? 'casual' : 'polite',
+          showPitch: prefs.showPitch !== false
         },
         hideRomaji: !!(raw.hideRomaji ?? prefs.hideRomaji),
         stats: Object.fromEntries(Object.keys(d.stats).map(k => [k, numOr(stats[k], d.stats[k], 0, 100)]))
       };
+      if (window.JoJoV3Core && window.JoJoV3Core.mergeV3State) {
+        return window.JoJoV3Core.mergeV3State(base, raw);
+      }
+      return Object.assign(d, base);
     }
 
     function updateSaveBadge(status) {
@@ -3572,6 +3994,9 @@
       }
       for (const k of ['phraseCounts', 'scenarioRecords', 'drillRecords', 'prefs', 'stats']) {
         if (k in candidate && !isPlainObject(candidate[k])) throw new Error(`存檔損壞：${k} 格式唔啱。`);
+      }
+      if (window.JoJoV3Core && window.JoJoV3Core.validateV3CandidateFields) {
+        window.JoJoV3Core.validateV3CandidateFields(candidate);
       }
       return normalizeState(candidate);
     }
@@ -3719,7 +4144,9 @@
     function refreshAllUI() {
       applyPrefsToUI();
       updateHQ();
+      renderCatPills();
       renderPhrases();
+      renderSlotLab(false);
       renderKanaChart();
       updateKanaDetailMasterBtn();
       renderMissionList();
@@ -3729,6 +4156,9 @@
       if (blBest) blBest.textContent = `🏆 最高分: ${(state.drillRecords && state.drillRecords.blindBestScore) || 0}`;
       const gtBest = document.getElementById('gt-best-badge');
       if (gtBest) gtBest.textContent = `🔥 最高連擊: ${(state.drillRecords && state.drillRecords.shadowMaxCombo) || 0}`;
+      const yenBest = document.getElementById('yen-best-badge');
+      if (yenBest) yenBest.textContent = `🏆 最高分: ${(state.drillRecords && state.drillRecords.yenBestScore) || 0}`;
+      if (window.JoJoV3UI) window.JoJoV3UI.renderAll();
     }
 
     function addXP(xp, statKey, delta) {
@@ -3740,6 +4170,7 @@
       if (state.hideRomaji) {
         state.stats.noRomaji = Math.min(100, state.stats.noRomaji + 3);
       }
+      if (window.JoJoV3Core) window.JoJoV3Core.recordDailyActivity(true);
       saveState();
     }
 
@@ -3752,11 +4183,20 @@
       toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2400);
     }
 
+    const testAudioBtn = document.getElementById('btn-test-audio');
+    if (testAudioBtn) {
+      testAudioBtn.addEventListener('click', () => {
+        JoJoAudioEngine.playSFX('click');
+        try { JoJoAudioEngine.speak('ありがとうございます！準備できました。'); } catch (e) {}
+      });
+    }
+
     document.getElementById('audio-engine-select').addEventListener('change', e => {
       JoJoAudioEngine.setEngine(e.target.value);
       state.prefs.engineMode = e.target.value;
       JoJoAudioEngine.playSFX('click');
       saveState();
+      if (window.JoJoV3UI) window.JoJoV3UI.syncSettingsModal();
       showToast('🔧 已切換並保存發聲引擎');
     });
     document.getElementById('audio-speed-select').addEventListener('change', e => {
@@ -3764,6 +4204,7 @@
       state.prefs.playbackRate = parseFloat(e.target.value) || 1.0;
       JoJoAudioEngine.playSFX('click');
       saveState();
+      if (window.JoJoV3UI) window.JoJoV3UI.syncSettingsModal();
       showToast(`🔊 語速已設為 ${e.target.value}x`);
     });
     document.getElementById('btn-sfx-toggle').addEventListener('click', function() {
@@ -3773,6 +4214,7 @@
       JoJoAudioEngine.setSFX(isOn);
       state.prefs.sfxEnabled = isOn;
       saveState();
+      if (window.JoJoV3UI) window.JoJoV3UI.syncSettingsModal();
       if (isOn) JoJoAudioEngine.playSFX('click');
     });
 
@@ -3787,6 +4229,7 @@
       state.prefs.hideRomaji = state.hideRomaji;
       JoJoAudioEngine.playSFX('dododo');
       applyRomajiState();
+      if (window.JoJoV3UI) window.JoJoV3UI.syncSettingsModal();
       saveState();
     });
 
@@ -3807,7 +4250,7 @@
     function updateHQ() {
       document.getElementById('hdr-xp').textContent = `XP: ${state.xp}`;
       document.getElementById('hdr-combo').textContent = `連擊: ${state.combo}🔥`;
-      const chunkCalc = Math.min(100, 20 + Math.round((state.mastered.length / PHRASES.length) * 80));
+      const chunkCalc = Math.min(100, 20 + Math.round((state.mastered.length / Math.max(1, PHRASES.length)) * 80));
       state.stats.chunks = Math.max(state.stats.chunks, chunkCalc);
 
       const dims = [
@@ -3833,6 +4276,10 @@
         const v = state.stats[d.key];
         return `<div class="stat-bar-item"><div class="stat-bar-head"><span>${d.label}</span><span class="rank-badge">${scoreToRank(v)}</span></div><div class="bar-track"><div class="bar-fill" style="width:${v}%"></div></div></div>`;
       }).join('');
+      if (window.JoJoV3UI) {
+        window.JoJoV3UI.renderHQV3();
+        window.JoJoV3UI.updateHeaderV3();
+      }
     }
 
     document.getElementById('btn-go-drills').addEventListener('click', () => switchTab('drills'));
@@ -3853,9 +4300,22 @@
     // =========================================================================
     let activeFrameIdx = 0, activeSlotIdx = 0, activeCat = 'all';
 
-    function renderSlotLab(autoSpeak) {
+    function getCurrentSlotText() {
       const frame = SLOT_FRAMES[activeFrameIdx];
       const slot = frame.slots[activeSlotIdx];
+      const isCasual = state.prefs && state.prefs.register === 'casual';
+      const casList = (window.JOJO_V3_DATA && window.JOJO_V3_DATA.SLOT_CASUAL_SUFFIXES) || [];
+      const cas = isCasual && casList[activeFrameIdx] ? casList[activeFrameIdx] : null;
+      return {
+        jp: slot.jp + (cas ? cas.suffixJp : frame.suffixJp),
+        romaji: slot.romaji + (cas ? cas.suffixRomaji : frame.suffixRomaji),
+        zh: frame.zhTemplate.replace('{zh}', slot.zh),
+        isCasual: !!cas
+      };
+    }
+
+    function renderSlotLab(autoSpeak) {
+      const frame = SLOT_FRAMES[activeFrameIdx];
       document.getElementById('slot-frame-tabs').innerHTML = SLOT_FRAMES.map((f, i) => `
         <button class="frame-tab ${i === activeFrameIdx ? 'active' : ''}" data-fi="${i}">${f.label}</button>
       `).join('');
@@ -3875,24 +4335,44 @@
         renderSlotLab(true);
       }));
 
-      const fullJp = slot.jp + frame.suffixJp;
-      document.getElementById('slot-out-jp').textContent = fullJp;
-      document.getElementById('slot-out-romaji').textContent = slot.romaji + frame.suffixRomaji;
-      document.getElementById('slot-out-zh').textContent = frame.zhTemplate.replace('{zh}', slot.zh);
+      const out = getCurrentSlotText();
+      document.getElementById('slot-out-jp').textContent = out.jp;
+      document.getElementById('slot-out-romaji').textContent = out.romaji;
+      document.getElementById('slot-out-zh').textContent = out.zh;
+      const regBadge = document.getElementById('slot-reg-badge');
+      if (regBadge) {
+        regBadge.textContent = out.isCasual ? '隨意形' : '禮貌形';
+        regBadge.className = 'v3-badge ' + (out.isCasual ? 'casual' : '');
+      }
 
       if (autoSpeak) {
-        JoJoAudioEngine.speak(fullJp);
+        try { JoJoAudioEngine.speak(out.jp); } catch (e) {}
         addXP(5, 'chunks', 2);
       }
     }
     document.getElementById('slot-speak-btn').addEventListener('click', () => {
-      const f = SLOT_FRAMES[activeFrameIdx];
-      JoJoAudioEngine.speak(f.slots[activeSlotIdx].jp + f.suffixJp);
+      try { JoJoAudioEngine.speak(getCurrentSlotText().jp); } catch (e) {}
     });
+    const slotBigBtn = document.getElementById('slot-bigtext-btn');
+    if (slotBigBtn) {
+      slotBigBtn.addEventListener('click', () => {
+        const out = getCurrentSlotText();
+        if (window.JoJoV3UI) {
+          window.JoJoV3UI.openBigText({ jp: out.jp, furi: '', romaji: out.romaji, zh: out.zh });
+        }
+      });
+    }
 
     function renderCatPills() {
       const wrap = document.getElementById('phrase-cat-pills');
-      wrap.innerHTML = CATEGORIES.map(c => `<button class="cat-pill ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">${c.label}</button>`).join('');
+      const cats = getAllCategoriesList();
+      const minedCnt = window.JoJoV3Core
+        ? window.JoJoV3Core.getAllSentences({ includeUnqueuedMined: false }).filter(s => s.isMined).length
+        : 0;
+      wrap.innerHTML = cats.map(c => {
+        const label = c.id === 'mined' ? `${c.label} (${minedCnt})` : c.label;
+        return `<button class="cat-pill ${activeCat === c.id ? 'active' : ''}" data-cat="${c.id}">${label}</button>`;
+      }).join('');
       wrap.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
         activeCat = b.dataset.cat;
         JoJoAudioEngine.playSFX('click');
@@ -3902,8 +4382,18 @@
     }
 
     function renderPhrases() {
+      const grid = document.getElementById('phrases-grid');
+      if (window.JoJoV3UI) {
+        const list = window.JoJoV3UI.getFilteredPhrases(activeCat);
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="empty-state-box">搵唔到符合條件嘅短句。試下清空搜尋字或者切換分類／篩選！</div>`;
+          return;
+        }
+        grid.innerHTML = list.map(p => window.JoJoV3UI.buildPhraseCardHtml(p)).join('');
+        return;
+      }
       const list = activeCat === 'all' ? PHRASES : PHRASES.filter(p => p.cat === activeCat);
-      document.getElementById('phrases-grid').innerHTML = list.map(p => {
+      grid.innerHTML = list.map(p => {
         const done = state.mastered.includes(p.id);
         return `
           <div class="phrase-card ${done ? 'mastered' : ''}">
@@ -3926,17 +4416,19 @@
     }
 
     window.playPhrase = (id, rate) => {
-      const p = PHRASES.find(x => x.id === id);
+      const p = window.JoJoV3Core ? window.JoJoV3Core.findSentenceById(id) : PHRASES.find(x => x.id === id);
       if (p) {
-        JoJoAudioEngine.speak(p.jp, rate ? { rate } : {});
+        const txt = window.JoJoV3Core ? window.JoJoV3Core.getSentenceDisplay(p).jp : p.jp;
+        JoJoAudioEngine.speak(txt, rate ? { rate } : {});
         state.phraseCounts[id] = (state.phraseCounts[id] || 0) + 1;
         saveState();
       }
     };
     window.runShadowLoop = id => {
-      const p = PHRASES.find(x => x.id === id);
+      const p = window.JoJoV3Core ? window.JoJoV3Core.findSentenceById(id) : PHRASES.find(x => x.id === id);
       const ind = document.getElementById('sh-' + id);
       if (!p || !ind) return;
+      const txt = window.JoJoV3Core ? window.JoJoV3Core.getSentenceDisplay(p).jp : p.jp;
       ind.classList.add('active');
       let round = 1;
       function step() {
@@ -3949,10 +4441,13 @@
           return;
         }
         ind.textContent = `🎧 第 ${round}/3 輪：聽 Listen...`;
-        JoJoAudioEngine.speak(p.jp, {
+        JoJoAudioEngine.speak(txt, {
           onEnd: () => {
             ind.textContent = `🗣️ 第 ${round}/3 輪：大聲跟讀 Shadow!`;
             setTimeout(() => { round++; step(); }, 1500);
+          },
+          onError: () => {
+            ind.textContent = '⚠️ 語音播放失敗，已停止。';
           }
         });
       }
@@ -4043,7 +4538,9 @@
       JoJoAudioEngine.playSFX('dododo');
       document.getElementById('kana-grid-wrap').classList.add('hidden');
       document.getElementById('kana-detail-banner').classList.add('hidden');
-      document.getElementById('kana-blitz-panel').classList.remove('hidden');
+      const bp = document.getElementById('kana-blitz-panel');
+      bp.classList.remove('hidden');
+      bp.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
     document.getElementById('btn-close-blitz').addEventListener('click', () => {
       clearInterval(kbTimerInt);
@@ -4063,8 +4560,10 @@
       document.getElementById('kb-score').textContent = kbScore;
       document.getElementById('kb-combo').textContent = 'ORA! x0';
       document.getElementById('kb-result').classList.add('hidden');
-      document.getElementById('kb-arena').classList.remove('hidden');
+      const kbArena = document.getElementById('kb-arena');
+      kbArena.classList.remove('hidden');
       nextBlitzQ();
+      kbArena.scrollIntoView({ behavior: 'smooth', block: 'start' });
       kbTimerInt = setInterval(() => {
         kbTime--;
         document.getElementById('kb-timer').textContent = kbTime;
@@ -4118,9 +4617,9 @@
     document.getElementById('kb-retry-btn').addEventListener('click', startKanaBlitz);
 
     // =========================================================================
-    // 10. 5 INTERACTIVE SCENARIOS + CIA HIGH-PRESSURE MODE
+    // 10. 8 INTERACTIVE SCENARIOS + CIA HIGH-PRESSURE & BLIND MODE
     // =========================================================================
-    let stressMode = false, activeMission = null, msStep = 0, stressInt = null, lastTickSec = 8;
+    let stressMode = false, scenarioBlindMode = false, activeMission = null, msStep = 0, stressInt = null, lastTickSec = 8;
 
     document.getElementById('btn-stress-toggle').addEventListener('click', function() {
       stressMode = !stressMode;
@@ -4128,10 +4627,28 @@
       this.textContent = `🔥 CIA 高壓特工模式 (8秒倒數＋自動隱藏羅馬音): ${stressMode ? '開' : '關'}`;
       JoJoAudioEngine.playSFX('dododo');
     });
+    const blindToggleBtn = document.getElementById('btn-scenario-blind-toggle');
+    if (blindToggleBtn) {
+      blindToggleBtn.addEventListener('click', function() {
+        scenarioBlindMode = !scenarioBlindMode;
+        this.classList.toggle('on', scenarioBlindMode);
+        this.textContent = `🎧 盲聽模式 (遮蔽店員文字): ${scenarioBlindMode ? '開' : '關'}`;
+        JoJoAudioEngine.playSFX('click');
+        if (activeMission && !document.getElementById('mission-stage').classList.contains('hidden')) {
+          const step = activeMission.steps[msStep];
+          const jpEl = document.getElementById('ms-npc-jp');
+          const roEl = document.getElementById('ms-npc-romaji');
+          if (jpEl) jpEl.textContent = scenarioBlindMode ? '████ [盲聽中・撳「睇店員文字」或作答後顯示] ████' : step.jp;
+          if (roEl) roEl.textContent = (stressMode || scenarioBlindMode) ? '' : step.romaji;
+        }
+      });
+    }
 
     function renderMissionList() {
       const recs = state.scenarioRecords || {};
-      document.getElementById('mission-list').innerHTML = MISSIONS.map(m => {
+      const allM = getAllMissionsList();
+      const esc = window.JoJoV3Core ? window.JoJoV3Core.escapeHtml : (s => String(s || ''));
+      document.getElementById('mission-list').innerHTML = allM.map(m => {
         const rec = recs[m.id];
         const badge = rec && rec.completed
           ? `<span style="background:#16a34a; color:#FFF; padding:2px 7px; border-radius:4px; font-size:0.74rem; font-weight:900; margin-left:6px;">✅ 已通關${rec.highPressure ? ' 🔥高壓' : ''}</span>`
@@ -4140,25 +4657,28 @@
         <div class="manga-panel" style="padding:16px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;">
           <div>
             <div>
-              <span style="background:#000; color:var(--jojo-gold); padding:2px 8px; border-radius:4px; font-size:0.78rem; font-weight:900;">${m.loc}</span>
+              <span style="background:#000; color:var(--jojo-gold); padding:2px 8px; border-radius:4px; font-size:0.78rem; font-weight:900;">${esc(m.loc)}</span>
               ${badge}
             </div>
-            <h3 style="margin:8px 0 6px; font-size:1.06rem;">${m.title}</h3>
-            <p style="margin:0; font-size:0.84rem; color:#333; line-height:1.45;">${m.desc}</p>
+            <h3 style="margin:8px 0 6px; font-size:1.06rem;">${esc(m.title)}</h3>
+            <p style="margin:0; font-size:0.84rem; color:#333; line-height:1.45;">${esc(m.desc)}</p>
           </div>
-          <button class="tbc-btn" onclick="startMission('${m.id}')">進入實戰 ➔</button>
+          <button class="tbc-btn" onclick="startMission('${esc(m.id)}')">進入實戰 ➔</button>
         </div>
       `;
       }).join('');
     }
 
     window.startMission = id => {
-      activeMission = MISSIONS.find(m => m.id === id);
+      activeMission = getAllMissionsList().find(m => m.id === id);
+      if (!activeMission) return;
       msStep = 0;
       JoJoAudioEngine.playSFX('dododo');
       document.getElementById('mission-list').classList.add('hidden');
-      document.getElementById('mission-stage').classList.remove('hidden');
+      const stage = document.getElementById('mission-stage');
+      stage.classList.remove('hidden');
       renderMissionStep();
+      stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
     };
 
     document.getElementById('ms-back-btn').addEventListener('click', () => {
@@ -4170,12 +4690,13 @@
     function renderMissionStep() {
       clearInterval(stressInt);
       const step = activeMission.steps[msStep];
+      const esc = window.JoJoV3Core ? window.JoJoV3Core.escapeHtml : (s => String(s || ''));
       document.getElementById('ms-title').textContent = `${activeMission.title} (${msStep + 1}/${activeMission.steps.length})`;
       document.getElementById('ms-npc-role').textContent = step.role;
-      document.getElementById('ms-npc-jp').textContent = step.jp;
-      document.getElementById('ms-npc-romaji').textContent = stressMode ? '' : step.romaji;
+      document.getElementById('ms-npc-jp').textContent = scenarioBlindMode ? '████ [盲聽中・撳「👀 睇中文/原文」顯示] ████' : step.jp;
+      document.getElementById('ms-npc-romaji').textContent = (stressMode || scenarioBlindMode) ? '' : step.romaji;
       const zhEl = document.getElementById('ms-npc-zh');
-      zhEl.textContent = step.zh;
+      zhEl.textContent = scenarioBlindMode ? `${step.jp} ／ ${step.zh}` : step.zh;
       zhEl.classList.add('hidden');
       document.getElementById('ms-feedback').classList.add('hidden');
 
@@ -4187,8 +4708,8 @@
       wrap.innerHTML = shuffled.map((c, i) => `
         <div class="choice-row">
           <button class="choice-btn" data-idx="${i}">
-            <div class="jp-text" style="font-size:1.1rem; font-weight:900;">${c.jp}</div>
-            ${stressMode ? '' : `<div class="romaji-text" style="font-size:0.78rem; color:#666; font-family:monospace;">${c.romaji}</div>`}
+            <div class="jp-text" style="font-size:1.1rem; font-weight:900;">${esc(c.jp)}</div>
+            ${stressMode ? '' : `<div class="romaji-text" style="font-size:0.78rem; color:#666; font-family:monospace;">${esc(c.romaji)}</div>`}
           </button>
           <button class="mini-btn play" style="padding:0 12px;" data-prev="${i}" title="預聽發音">🔊</button>
         </div>
@@ -4197,7 +4718,7 @@
       wrap.querySelectorAll('[data-prev]').forEach(btn => {
         btn.addEventListener('click', e => {
           e.stopPropagation();
-          JoJoAudioEngine.speak(shuffled[Number(btn.dataset.prev)].jp);
+          try { JoJoAudioEngine.speak(shuffled[Number(btn.dataset.prev)].jp); } catch (err) {}
         });
       });
 
@@ -4207,8 +4728,12 @@
           const chosen = shuffled[Number(btn.dataset.idx)];
           wrap.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
           btn.classList.add(chosen.ok ? 'correct' : 'wrong');
+          if (scenarioBlindMode) {
+            document.getElementById('ms-npc-jp').textContent = step.jp;
+            document.getElementById('ms-npc-romaji').textContent = stressMode ? '' : step.romaji;
+          }
           JoJoAudioEngine.playSFX(chosen.ok ? 'win' : 'wrong');
-          setTimeout(() => JoJoAudioEngine.speak(chosen.jp), 180);
+          setTimeout(() => { try { JoJoAudioEngine.speak(chosen.jp); } catch (err) {} }, 180);
           showMissionFeedback(chosen.ok, chosen.fb);
         });
       });
@@ -4235,6 +4760,10 @@
             clearInterval(stressInt);
             JoJoAudioEngine.playSFX('wrong');
             wrap.querySelectorAll('.choice-btn').forEach(b => b.disabled = true);
+            if (scenarioBlindMode) {
+              document.getElementById('ms-npc-jp').textContent = step.jp;
+              document.getElementById('ms-npc-romaji').textContent = '';
+            }
             showMissionFeedback(false, '⏱️ 時間到！高壓環境下要果斷開口！');
           }
         }, 100);
@@ -4253,6 +4782,7 @@
       if (ok) {
         addXP(25, 'scenarios', 8);
         if (stressMode) addXP(10, 'listening', 6);
+        if (window.JoJoV3Core) window.JoJoV3Core.recordDailyActivity(true);
       } else {
         state.combo = 0; saveState();
       }
@@ -4268,6 +4798,7 @@
           completed: true,
           highPressure: prev.highPressure || stressMode
         };
+        if (window.JoJoV3Core) window.JoJoV3Core.recordDailyActivity(true);
         saveState();
         renderMissionList();
         showToast('🏆 場面實戰完成！通關紀錄已儲存！');
@@ -4276,24 +4807,34 @@
       }
     });
     document.getElementById('ms-replay-npc').addEventListener('click', () => {
-      if (activeMission) JoJoAudioEngine.speak(activeMission.steps[msStep].jp);
+      if (activeMission) { try { JoJoAudioEngine.speak(activeMission.steps[msStep].jp); } catch (e) {} }
     });
     document.getElementById('ms-peek-btn').addEventListener('click', () => {
-      document.getElementById('ms-npc-zh').classList.toggle('hidden');
+      const zhEl = document.getElementById('ms-npc-zh');
+      zhEl.classList.toggle('hidden');
+      if (scenarioBlindMode && activeMission && !zhEl.classList.contains('hidden')) {
+        const step = activeMission.steps[msStep];
+        document.getElementById('ms-npc-jp').textContent = step.jp;
+        document.getElementById('ms-npc-romaji').textContent = stressMode ? '' : step.romaji;
+      }
     });
 
     // =========================================================================
     // 11. CIA AUDIO DRILLS (BLIND COUNTERATTACK & SHADOWING GAUNTLET)
     // =========================================================================
-    document.querySelectorAll('.drill-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        JoJoAudioEngine.playSFX('click');
-        document.querySelectorAll('.drill-tab-btn').forEach(b => b.classList.toggle('on', b === btn));
-        const isBlind = btn.dataset.mode === 'blind';
-        document.getElementById('drill-blind').classList.toggle('hidden', !isBlind);
-        document.getElementById('drill-gauntlet').classList.toggle('hidden', isBlind);
-      });
-    });
+    function getDrillPool() {
+      if (window.JoJoV3Core && window.JoJoV3Core.getAllSentences) {
+        const list = window.JoJoV3Core.getAllSentences({ includeUnqueuedMined: false });
+        if (list.length > 0) return list;
+      }
+      return PHRASES;
+    }
+    function getDrillDisplay(item) {
+      if (window.JoJoV3Core && window.JoJoV3Core.getSentenceDisplay) {
+        return window.JoJoV3Core.getSentenceDisplay(item);
+      }
+      return { jp: item.jp, furi: item.furi, romaji: item.romaji };
+    }
 
     // Mode A: Blind Audio Counterattack
     let blRound = 0, blCombo = 1, blScore = 0, blCur = null, blTimerInt = null, blTime = 10;
@@ -4316,9 +4857,12 @@
           if (blBest) blBest.textContent = `🏆 最高分: ${blScore}`;
           saveState();
         }
+        if (window.JoJoV3Core) window.JoJoV3Core.recordDailyActivity(true);
+        saveState();
         showToast(`🏆 極限盲聽反擊完成！得分 ${blScore}！`);
         return;
       }
+      const pool = getDrillPool();
       blRound++; blTime = 10;
       document.getElementById('blind-prog').textContent = `${blRound} / 5`;
       document.getElementById('blind-combo').textContent = `x${blCombo}`;
@@ -4326,18 +4870,22 @@
       document.getElementById('blind-redacted').classList.remove('hidden');
       document.getElementById('blind-reveal').classList.add('hidden');
 
-      blCur = PHRASES[Math.floor(Math.random() * PHRASES.length)];
-      document.getElementById('blind-reveal-jp').textContent = blCur.jp;
-      document.getElementById('blind-reveal-romaji').textContent = blCur.romaji;
+      blCur = pool[Math.floor(Math.random() * pool.length)];
+      const curDisp = getDrillDisplay(blCur);
+      document.getElementById('blind-reveal-jp').textContent = curDisp.jp;
+      document.getElementById('blind-reveal-romaji').textContent = curDisp.romaji;
 
       const opts = [blCur];
-      while (opts.length < 4) {
-        const c = PHRASES[Math.floor(Math.random() * PHRASES.length)];
-        if (!opts.includes(c)) opts.push(c);
+      let guard = 0;
+      while (opts.length < 4 && opts.length < pool.length && guard < 100) {
+        guard++;
+        const c = pool[Math.floor(Math.random() * pool.length)];
+        if (!opts.some(o => o.id === c.id)) opts.push(c);
       }
       opts.sort(() => Math.random() - 0.5);
       const wrap = document.getElementById('blind-choices');
-      wrap.innerHTML = opts.map(o => `<button class="jojo-btn btn-white" style="padding:14px;" data-id="${o.id}">${o.zh}</button>`).join('');
+      const esc = window.JoJoV3Core ? window.JoJoV3Core.escapeHtml : (s => String(s || ''));
+      wrap.innerHTML = opts.map(o => `<button class="jojo-btn btn-white" style="padding:14px;" data-id="${esc(o.id)}">${esc(o.zh)}</button>`).join('');
 
       blTimerInt = setInterval(() => {
         blTime--;
@@ -4349,7 +4897,7 @@
         }
       }, 1000);
 
-      try { JoJoAudioEngine.speak(blCur.jp); } catch (e) { console.warn('Blind drill TTS failed', e); }
+      try { JoJoAudioEngine.speak(curDisp.jp); } catch (e) { console.warn('Blind drill TTS failed', e); }
 
       wrap.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -4370,33 +4918,48 @@
         blScore += gained;
         addXP(gained, 'listening', 6);
         blCombo++;
-      } else { blCombo = 1; }
-      setTimeout(() => JoJoAudioEngine.speak(blCur.jp), 200);
+      } else {
+        blCombo = 1;
+        if (window.JoJoV3Core && blCur && blCur.words) {
+          window.JoJoV3Core.downgradeWordsToLearning(blCur.words);
+        }
+      }
+      const curDisp = getDrillDisplay(blCur);
+      setTimeout(() => { try { JoJoAudioEngine.speak(curDisp.jp); } catch (e) {} }, 200);
       setTimeout(nextBlindQ, 1800);
     }
-    document.getElementById('blind-replay-btn').addEventListener('click', () => { if (blCur) JoJoAudioEngine.speak(blCur.jp); });
+    document.getElementById('blind-replay-btn').addEventListener('click', () => { if (blCur) JoJoAudioEngine.speak(getDrillDisplay(blCur).jp); });
 
     // Mode B: Shadowing Gauntlet (Progressive 0.75x -> 1.0x -> 1.2x)
     let gtSet = [], gtIdx = 0;
     function newGauntletSet() {
-      gtSet = [...PHRASES].sort(() => Math.random() - 0.5).slice(0, 5);
+      const pool = getDrillPool();
+      gtSet = [...pool].sort(() => Math.random() - 0.5).slice(0, 5);
       gtIdx = 0;
       renderGauntletCard();
     }
     function renderGauntletCard() {
       const item = gtSet[gtIdx];
       if (!item) return;
+      const disp = getDrillDisplay(item);
       document.getElementById('gt-progress').textContent = `句數: ${gtIdx + 1} / 5`;
       document.getElementById('gt-speed-badge').textContent = '速度階段: 0.75x → 1.0x → 1.2x';
       document.getElementById('gt-cue').textContent = '點擊下方啟動 3 速漸進跟讀';
-      document.getElementById('gt-jp').textContent = item.jp;
-      document.getElementById('gt-furi').textContent = item.furi;
-      document.getElementById('gt-romaji').textContent = item.romaji;
+      document.getElementById('gt-jp').textContent = disp.jp;
+      document.getElementById('gt-furi').textContent = disp.furi;
+      document.getElementById('gt-romaji').textContent = disp.romaji;
       document.getElementById('gt-zh').textContent = item.zh;
     }
-    document.getElementById('gt-new-set').addEventListener('click', () => { JoJoAudioEngine.playSFX('click'); newGauntletSet(); });
+    document.getElementById('gt-new-set').addEventListener('click', () => {
+      JoJoAudioEngine.playSFX('click');
+      newGauntletSet();
+      document.getElementById('drill-gauntlet').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     document.getElementById('gt-run-prog').addEventListener('click', () => {
       const item = gtSet[gtIdx];
+      if (!item) return;
+      const disp = getDrillDisplay(item);
+      document.getElementById('drill-gauntlet').scrollIntoView({ behavior: 'smooth', block: 'start' });
       const speeds = [
         { r: 0.75, label: '0.75x 慢速拆解' },
         { r: 1.0, label: '1.0x 標準語速' },
@@ -4412,13 +4975,20 @@
         const sp = speeds[sIdx++];
         document.getElementById('gt-speed-badge').textContent = `速度階段: ${sp.label}`;
         document.getElementById('gt-cue').textContent = `🎧 聽 (${sp.label})...`;
-        JoJoAudioEngine.speak(item.jp, {
-          rate: sp.r,
-          onEnd: () => {
-            document.getElementById('gt-cue').textContent = `🗣️ 大聲跟讀 Shadow NOW!`;
-            setTimeout(runSpeed, 1500);
-          }
-        });
+        try {
+          JoJoAudioEngine.speak(disp.jp, {
+            rate: sp.r,
+            onEnd: () => {
+              document.getElementById('gt-cue').textContent = `🗣️ 大聲跟讀 Shadow NOW!`;
+              setTimeout(runSpeed, 1500);
+            },
+            onError: () => {
+              document.getElementById('gt-cue').textContent = '⚠️ 語音播放失敗，已停止自動連播。';
+            }
+          });
+        } catch (e) {
+          document.getElementById('gt-cue').textContent = '⚠️ 語音播放失敗，已停止自動連播。';
+        }
       }
       runSpeed();
     });
@@ -4431,6 +5001,7 @@
         const gtBest = document.getElementById('gt-best-badge');
         if (gtBest) gtBest.textContent = `🔥 最高連擊: ${nextCombo}`;
       }
+      if (window.JoJoV3Core) window.JoJoV3Core.recordDailyActivity(true);
       addXP(20, 'shadowing', 7);
       if (gtIdx < 4) {
         gtIdx++;
@@ -4445,6 +5016,29 @@
     // =========================================================================
     // 12. INIT
     // =========================================================================
+    const sharedAppApi = {
+      getState: () => state,
+      getPhrases: () => PHRASES,
+      saveState,
+      addXP,
+      showToast,
+      switchTab,
+      audio: JoJoAudioEngine,
+      renderPhrases,
+      renderSlotLab,
+      refreshAllUI,
+      onV3Changed: () => {
+        renderCatPills();
+        renderPhrases();
+        updateHQ();
+        if (window.JoJoV3UI) window.JoJoV3UI.renderAll();
+      }
+    };
+    window.JoJoApp = sharedAppApi;
+
+    if (window.JoJoV3Core) window.JoJoV3Core.attachApp(sharedAppApi);
+    if (window.JoJoV3UI) window.JoJoV3UI.init(sharedAppApi);
+
     applyPrefsToUI();
     updateHQ();
     renderSlotLab(false);

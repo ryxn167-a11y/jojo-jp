@@ -1,12 +1,16 @@
 // JoJo JP Agent service worker
 // Bump CACHE_VERSION on every release so old caches are cleared cleanly.
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const APP_CACHE = `jojo-jp-app-${CACHE_VERSION}`;
 const RUNTIME_CACHE = `jojo-jp-runtime-${CACHE_VERSION}`;
 
 const APP_SHELL = [
   './',
   './index.html',
+  './v3-styles.css',
+  './v3-data.js',
+  './v3-core.js',
+  './v3-ui.js',
   './manifest.json',
   './icons/icon-192.png',
   './icons/icon-512.png',
